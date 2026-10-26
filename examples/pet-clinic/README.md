@@ -1,7 +1,7 @@
 # PetClinic Global — a multi-region Spring PetClinic on CockroachDB
 
 Spring's classic [PetClinic](https://github.com/spring-projects/spring-petclinic), rebuilt on Spring Boot 4.1
-and the [CockroachDB Spring Boot Starter](https://github.com/cockroachlabs/cockroachdb-spring-boot-starter)
+(Java 17+) and the [CockroachDB Spring Boot Starter](https://github.com/cockroachlabs/cockroachdb-spring-boot-starter)
 as a **global** app: three clinics on three continents sharing one CockroachDB cluster.
 
 | Clinic | City | CockroachDB region | App instance |
@@ -52,7 +52,7 @@ EXPLAIN ANALYZE SELECT * FROM appointments
 
 ## Running it
 
-Requirements: Java 25, and Docker or Podman. With Podman, give the VM at least 6 GiB of memory
+Requirements: Java 17 or newer (CI tests 17, 21 and 25), and Docker or Podman. With Podman, give the VM at least 6 GiB of memory
 (`podman machine set --memory 8192`); nine nodes do not fit in the 2 GiB default.
 
 ```bash

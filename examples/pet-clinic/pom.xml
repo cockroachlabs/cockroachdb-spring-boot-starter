@@ -15,7 +15,10 @@
 	<description>Global multi-region Spring PetClinic on CockroachDB</description>
 	<url/>
 	<licenses>
-		<license/>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0</url>
+		</license>
 	</licenses>
 	<developers>
 		<developer/>
@@ -27,7 +30,7 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>25</java.version>
+		<java.version>17</java.version>
 		<cockroachdb-starter.version>0.1.2</cockroachdb-starter.version>
 		<node.version>v22.11.0</node.version>
 		<frontend-maven-plugin.version>1.15.1</frontend-maven-plugin.version>

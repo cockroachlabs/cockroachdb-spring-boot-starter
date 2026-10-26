@@ -48,7 +48,7 @@ class OwnerController {
 	String processFindForm(@RequestParam(defaultValue = "") String lastName, Model model) {
 		List<Owner> results = ownerService.findByLastName(lastName);
 		if (results.size() == 1 && !lastName.isBlank()) {
-			return "redirect:/owners/" + results.getFirst().getId();
+			return "redirect:/owners/" + results.get(0).getId();
 		}
 		model.addAttribute("lastName", lastName);
 		model.addAttribute("owners", results);

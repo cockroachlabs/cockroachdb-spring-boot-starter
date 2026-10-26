@@ -21,6 +21,7 @@ x-roach: &roach
 services:
   roach-nyc-1:
     <<: *roach
+    container_name: roach-nyc-1
     hostname: roach-nyc-1
     command: >-
       start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
@@ -30,6 +31,7 @@ services:
     volumes: [roach-nyc-1:/cockroach/cockroach-data]
   roach-nyc-2:
     <<: *roach
+    container_name: roach-nyc-2
     hostname: roach-nyc-2
     command: >-
       start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
@@ -39,6 +41,7 @@ services:
     volumes: [roach-nyc-2:/cockroach/cockroach-data]
   roach-nyc-3:
     <<: *roach
+    container_name: roach-nyc-3
     hostname: roach-nyc-3
     command: >-
       start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
@@ -48,6 +51,7 @@ services:
     volumes: [roach-nyc-3:/cockroach/cockroach-data]
   roach-sfo-1:
     <<: *roach
+    container_name: roach-sfo-1
     hostname: roach-sfo-1
     command: >-
       start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
@@ -57,6 +61,7 @@ services:
     volumes: [roach-sfo-1:/cockroach/cockroach-data]
   roach-sfo-2:
     <<: *roach
+    container_name: roach-sfo-2
     hostname: roach-sfo-2
     command: >-
       start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
@@ -66,6 +71,7 @@ services:
     volumes: [roach-sfo-2:/cockroach/cockroach-data]
   roach-sfo-3:
     <<: *roach
+    container_name: roach-sfo-3
     hostname: roach-sfo-3
     command: >-
       start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
@@ -75,6 +81,7 @@ services:
     volumes: [roach-sfo-3:/cockroach/cockroach-data]
   roach-lon-1:
     <<: *roach
+    container_name: roach-lon-1
     hostname: roach-lon-1
     command: >-
       start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
@@ -84,6 +91,7 @@ services:
     volumes: [roach-lon-1:/cockroach/cockroach-data]
   roach-lon-2:
     <<: *roach
+    container_name: roach-lon-2
     hostname: roach-lon-2
     command: >-
       start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
@@ -93,6 +101,7 @@ services:
     volumes: [roach-lon-2:/cockroach/cockroach-data]
   roach-lon-3:
     <<: *roach
+    container_name: roach-lon-3
     hostname: roach-lon-3
     command: >-
       start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
@@ -104,6 +113,7 @@ services:
   # SQL load balancer across all nine nodes on 26256; stats on 8404.
   haproxy:
     image: ${HAPROXY_IMAGE:-docker.io/library/haproxy:3.2-alpine}
+    container_name: haproxy
     hostname: haproxy
     networks: [roachnet]
     restart: unless-stopped

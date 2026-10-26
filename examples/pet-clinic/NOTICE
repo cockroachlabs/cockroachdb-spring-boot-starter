@@ -1,0 +1,8 @@
+PetClinic Global: a multi-region Spring PetClinic on CockroachDB
+Copyright 2026 The Cockroach Authors.
+
+This product includes software developed at Cockroach Labs, Inc.
+
+This product is modeled on Spring PetClinic
+(https://github.com/spring-projects/spring-petclinic), licensed under the
+Apache License, Version 2.0, and includes the Spring logo from that project.

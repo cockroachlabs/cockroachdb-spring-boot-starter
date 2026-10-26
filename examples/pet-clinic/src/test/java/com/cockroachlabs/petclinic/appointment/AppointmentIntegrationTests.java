@@ -74,7 +74,7 @@ class AppointmentIntegrationTests {
 		bookingService.book(sfo.getId(), DR_ORTEGA, JEAN_COLEMAN, MAX, slot, "Follow-up", "test");
 
 		// Immediately afterwards the follower read may still show the slot free...
-		Thread.sleep(Duration.ofSeconds(6));
+		Thread.sleep(Duration.ofSeconds(6).toMillis());
 		// ...but after the follower-read window it must be taken.
 		Availability availability = availabilityService.availability(sfo.getId(), day);
 		assertThat(availability.freeCount()).isEqualTo(2L * availability.times().size() - 1);

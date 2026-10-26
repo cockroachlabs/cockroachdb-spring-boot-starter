@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body}, 'owners')}">
+<body>
+<h2 class="page-title" th:text="${owner.isNew()} ? 'New owner' : 'Edit owner'">Owner</h2>
+<form th:object="${owner}" method="post" class="panel max-w-2xl space-y-4">
+  <div th:each="f : ${ {'firstName','lastName','address','city','telephone'} }">
+    <label class="field-label" th:for="${f}"
+           th:text="${#strings.capitalize(#strings.replace(f, 'Name', ' name'))}">Field</label>
+    <input class="field" th:id="${f}" th:name="${f}" th:value="*{__${f}__}"
+           th:classappend="${#fields.hasErrors(f)} ? 'is-invalid'">
+    <p class="field-error" th:if="${#fields.hasErrors(f)}" th:errors="*{__${f}__}"></p>
+  </div>
+  <div>
+    <label class="field-label" for="clinicId">Clinic</label>
+    <select class="field" id="clinicId" th:field="*{clinicId}">
+      <option th:each="clinic : ${clinics}" th:value="${clinic.id}"
+              th:text="${clinic.name + ' (' + clinic.city + ', ' + clinic.region + ')'}"></option>
+    </select>
+    <p class="mt-2 text-sm text-ink-soft" th:unless="${owner.isNew()}">
+      Changing the clinic updates <code>crdb_region</code>, which physically moves this owner's and their pets' rows
+      to the new region.
+    </p>
+  </div>
+  <button class="btn btn-primary" type="submit" th:text="${owner.isNew()} ? 'Add owner' : 'Update owner'">Save</button>
+</form>
+</body>
+</html>

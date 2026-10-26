@@ -1,0 +1,137 @@
+# 9-node, 3-region CockroachDB cluster for the global PetClinic demo.
+#
+#   New York      -> region us-east1      (roach-nyc-1..3, SQL 26257-26259)
+#   San Francisco -> region us-west1      (roach-sfo-1..3, SQL 26260-26262)
+#   London        -> region europe-west1  (roach-lon-1..3, SQL 26263-26265)
+#
+# HAProxy load balancer across all nodes: SQL on 26256, stats at :8404/stats
+#
+# DB Console: http://localhost:8091 (each node also on 8092-8099).
+#
+# Prefer ./cluster.sh up -- it drives Docker Compose, Podman Compose, or plain
+# Podman/Docker (no compose provider needed) from the same settings.
+#
+# Insecure mode: local development only.
+
+x-roach: &roach
+  image: ${COCKROACH_IMAGE:-docker.io/cockroachdb/cockroach:v26.3.3}
+  networks: [roachnet]
+  restart: unless-stopped
+
+services:
+  roach-nyc-1:
+    <<: *roach
+    hostname: roach-nyc-1
+    command: >-
+      start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
+      --advertise-addr=roach-nyc-1 --locality=region=us-east1,zone=us-east1-a
+      --cache=64MiB --max-sql-memory=128MiB
+    ports: ["26257:26257", "8091:8080"]
+    volumes: [roach-nyc-1:/cockroach/cockroach-data]
+  roach-nyc-2:
+    <<: *roach
+    hostname: roach-nyc-2
+    command: >-
+      start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
+      --advertise-addr=roach-nyc-2 --locality=region=us-east1,zone=us-east1-b
+      --cache=64MiB --max-sql-memory=128MiB
+    ports: ["26258:26257", "8092:8080"]
+    volumes: [roach-nyc-2:/cockroach/cockroach-data]
+  roach-nyc-3:
+    <<: *roach
+    hostname: roach-nyc-3
+    command: >-
+      start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
+      --advertise-addr=roach-nyc-3 --locality=region=us-east1,zone=us-east1-c
+      --cache=64MiB --max-sql-memory=128MiB
+    ports: ["26259:26257", "8093:8080"]
+    volumes: [roach-nyc-3:/cockroach/cockroach-data]
+  roach-sfo-1:
+    <<: *roach
+    hostname: roach-sfo-1
+    command: >-
+      start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
+      --advertise-addr=roach-sfo-1 --locality=region=us-west1,zone=us-west1-a
+      --cache=64MiB --max-sql-memory=128MiB
+    ports: ["26260:26257", "8094:8080"]
+    volumes: [roach-sfo-1:/cockroach/cockroach-data]
+  roach-sfo-2:
+    <<: *roach
+    hostname: roach-sfo-2
+    command: >-
+      start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
+      --advertise-addr=roach-sfo-2 --locality=region=us-west1,zone=us-west1-b
+      --cache=64MiB --max-sql-memory=128MiB
+    ports: ["26261:26257", "8095:8080"]
+    volumes: [roach-sfo-2:/cockroach/cockroach-data]
+  roach-sfo-3:
+    <<: *roach
+    hostname: roach-sfo-3
+    command: >-
+      start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
+      --advertise-addr=roach-sfo-3 --locality=region=us-west1,zone=us-west1-c
+      --cache=64MiB --max-sql-memory=128MiB
+    ports: ["26262:26257", "8096:8080"]
+    volumes: [roach-sfo-3:/cockroach/cockroach-data]
+  roach-lon-1:
+    <<: *roach
+    hostname: roach-lon-1
+    command: >-
+      start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
+      --advertise-addr=roach-lon-1 --locality=region=europe-west1,zone=europe-west1-a
+      --cache=64MiB --max-sql-memory=128MiB
+    ports: ["26263:26257", "8097:8080"]
+    volumes: [roach-lon-1:/cockroach/cockroach-data]
+  roach-lon-2:
+    <<: *roach
+    hostname: roach-lon-2
+    command: >-
+      start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
+      --advertise-addr=roach-lon-2 --locality=region=europe-west1,zone=europe-west1-b
+      --cache=64MiB --max-sql-memory=128MiB
+    ports: ["26264:26257", "8098:8080"]
+    volumes: [roach-lon-2:/cockroach/cockroach-data]
+  roach-lon-3:
+    <<: *roach
+    hostname: roach-lon-3
+    command: >-
+      start --insecure --join=roach-nyc-1,roach-sfo-1,roach-lon-1
+      --advertise-addr=roach-lon-3 --locality=region=europe-west1,zone=europe-west1-c
+      --cache=64MiB --max-sql-memory=128MiB
+    ports: ["26265:26257", "8099:8080"]
+    volumes: [roach-lon-3:/cockroach/cockroach-data]
+
+  # SQL load balancer across all nine nodes on 26256; stats on 8404.
+  haproxy:
+    image: ${HAPROXY_IMAGE:-docker.io/library/haproxy:3.2-alpine}
+    hostname: haproxy
+    networks: [roachnet]
+    restart: unless-stopped
+    ports: ["26256:26257", "8404:8404"]
+    volumes: ["./docker/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"]
+    depends_on: [roach-nyc-1, roach-nyc-2, roach-nyc-3, roach-sfo-1, roach-sfo-2, roach-sfo-3, roach-lon-1, roach-lon-2, roach-lon-3]
+
+  # One-shot: initialize the cluster and create the multi-region database.
+  # Run with: compose run --rm roach-init  (cluster.sh does this for you)
+  roach-init:
+    image: ${COCKROACH_IMAGE:-docker.io/cockroachdb/cockroach:v26.3.3}
+    profiles: [init]
+    networks: [roachnet]
+    restart: "no"
+    depends_on: [roach-nyc-1, roach-nyc-2, roach-nyc-3, roach-sfo-1, roach-sfo-2, roach-sfo-3, roach-lon-1, roach-lon-2, roach-lon-3]
+    volumes: ["./docker/init-cluster.sh:/init-cluster.sh:ro"]
+    entrypoint: [/bin/bash, /init-cluster.sh]
+
+networks:
+  roachnet: {}
+
+volumes:
+  roach-nyc-1: {}
+  roach-nyc-2: {}
+  roach-nyc-3: {}
+  roach-sfo-1: {}
+  roach-sfo-2: {}
+  roach-sfo-3: {}
+  roach-lon-1: {}
+  roach-lon-2: {}
+  roach-lon-3: {}

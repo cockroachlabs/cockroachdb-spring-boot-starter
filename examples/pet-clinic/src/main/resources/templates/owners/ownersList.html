@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body}, 'owners')}">
+<body>
+<h2 class="page-title">Owners</h2>
+<p class="mb-4" th:if="${owners.isEmpty()}">No owners found<span th:if="${!lastName.isBlank()}"> matching "<span th:text="${lastName}"></span>"</span>.</p>
+<div class="panel mb-4 overflow-x-auto p-0" th:unless="${owners.isEmpty()}">
+  <table class="data-table">
+    <thead class="bg-lavender-soft"><tr><th>Name</th><th>Address</th><th>City</th><th>Telephone</th><th>Pets</th><th>Clinic</th><th>Home region</th></tr></thead>
+    <tbody>
+    <tr th:each="owner : ${owners}" class="hover:bg-lavender-soft/60">
+      <td class="font-semibold whitespace-nowrap"><a th:href="@{/owners/{id}(id=${owner.id})}" th:text="${owner.firstName + ' ' + owner.lastName}">name</a></td>
+      <td th:text="${owner.address}"></td>
+      <td th:text="${owner.city}"></td>
+      <td class="whitespace-nowrap" th:text="${owner.telephone}"></td>
+      <td><span th:each="pet, s : ${owner.pets}" th:text="${pet.name + (s.last ? '' : ', ')}"></span></td>
+      <td th:text="${clinicsById[owner.clinicId].city}"></td>
+      <td><span class="badge" th:text="${owner.region}"></span></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+<a class="btn btn-outline" th:href="@{/owners/new}">Add owner</a>
+</body>
+</html>

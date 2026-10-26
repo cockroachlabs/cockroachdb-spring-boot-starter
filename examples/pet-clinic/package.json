@@ -1,0 +1,13 @@
+{
+  "name": "cockroachdb-spring-boot-pet-clinic",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i src/main/css/global.css -o src/main/resources/static/css/global.css --minify",
+    "watch:css": "tailwindcss -i src/main/css/global.css -o src/main/resources/static/css/global.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

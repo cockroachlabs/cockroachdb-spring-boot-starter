@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body}, 'error')}">
+<body>
+<div class="panel mx-auto max-w-xl text-center">
+  <span class="logo-mark mb-3 size-12 text-magenta" aria-hidden="true"></span>
+  <h2 class="page-title">Something happened...</h2>
+  <p class="mb-6 text-ink-soft" th:text="${message ?: error}">Unexpected error</p>
+  <a class="btn btn-primary" th:href="@{/}">Back home</a>
+</div>
+</body>
+</html>

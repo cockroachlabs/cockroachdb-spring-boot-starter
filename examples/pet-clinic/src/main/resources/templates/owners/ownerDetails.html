@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body}, 'owners')}">
+<body>
+
+<div class="mb-6 overflow-hidden rounded-xl border border-emerald-300 bg-white shadow-sm" th:if="${receipt}">
+  <div class="flex items-center gap-2 bg-emerald-50 px-5 py-3">
+    <span class="flex size-6 items-center justify-center rounded-full bg-emerald-500 text-sm font-bold text-white" aria-hidden="true">&check;</span>
+    <h3 class="text-lg text-emerald-900">Booked!</h3>
+  </div>
+  <div class="px-5 py-4">
+    <p>
+      <span th:text="${receipt.petName}">Pet</span> sees Dr. <span th:text="${receipt.appointment.vet.lastName}">Vet</span> at
+      <strong th:text="${#temporals.format(receipt.appointment.startsAt.atZone(clinicsById[receipt.appointment.clinicId].zoneId), 'EEE d MMM HH:mm z')}"></strong>.
+    </p>
+    <dl class="mt-4 grid gap-3 border-t border-lavender pt-4 text-sm sm:grid-cols-3">
+      <div>
+        <dt class="text-xs font-semibold tracking-wide text-ink-soft uppercase">Transaction</dt>
+        <dd>Serializable read-write (no <code>AS OF SYSTEM TIME</code>) in
+          <strong th:text="${receipt.took.toMillis()}">0</strong> ms</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-semibold tracking-wide text-ink-soft uppercase">Leaseholder</dt>
+        <dd>New row homed in <span class="badge" th:text="${receipt.appointment.region}"></span>;
+          the leaseholder that decided the booking is at <code class="whitespace-nowrap" th:text="${receipt.leaseholderLocality}"></code></dd>
+      </div>
+      <div>
+        <dt class="text-xs font-semibold tracking-wide text-ink-soft uppercase">Gateway</dt>
+        <dd>Your SQL gateway is in <span class="badge" th:text="${receipt.gatewayRegion}"></span></dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<h2 class="page-title">Owner information</h2>
+<div class="panel mb-4 max-w-xl p-0">
+  <table class="data-table">
+    <tr><th class="w-36">Name</th><td th:text="${owner.firstName + ' ' + owner.lastName}"></td></tr>
+    <tr><th>Address</th><td th:text="${owner.address}"></td></tr>
+    <tr><th>City</th><td th:text="${owner.city}"></td></tr>
+    <tr><th>Telephone</th><td th:text="${owner.telephone}"></td></tr>
+    <tr><th>Clinic</th><td th:text="${clinic.name + ', ' + clinic.city}"></td></tr>
+    <tr><th class="border-b-0">Home region</th><td class="border-b-0"><span class="badge" th:text="${owner.region}"></span></td></tr>
+  </table>
+</div>
+<div class="flex flex-wrap gap-2">
+  <a class="btn btn-outline" th:href="@{/owners/{id}/edit(id=${owner.id})}">Edit owner</a>
+  <a class="btn btn-outline" th:href="@{/owners/{id}/pets/new(id=${owner.id})}">Add new pet</a>
+</div>
+
+<h3 class="mt-10 mb-4 text-xl">Pets and appointments</h3>
+<div class="panel mb-4" th:each="pet : ${owner.pets}">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <h4 class="text-lg" th:text="${pet.name}">Pet</h4>
+      <p class="text-sm text-ink-soft">
+        <span th:text="${pet.type.name}">type</span>, born <span th:text="${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}"></span>
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <a class="btn btn-sm btn-ghost" th:href="@{/owners/{o}/pets/{p}/edit(o=${owner.id},p=${pet.id})}">Edit pet</a>
+      <a class="btn btn-sm btn-primary" th:href="@{/owners/{o}/pets/{p}/visits/new(o=${owner.id},p=${pet.id})}">Book appointment</a>
+    </div>
+  </div>
+  <div class="mt-4 overflow-x-auto" th:with="petAppointments=${appointmentsByPet.getOrDefault(pet.id, {})}">
+    <p class="text-sm text-ink-soft" th:if="${petAppointments.isEmpty()}">No appointments yet.</p>
+    <table class="data-table" th:unless="${petAppointments.isEmpty()}">
+      <thead><tr><th>When (clinic time)</th><th>Clinic</th><th>Vet</th><th>Reason</th><th>Booked by</th></tr></thead>
+      <tbody>
+      <tr th:each="a : ${petAppointments}" th:with="c=${clinicsById[a.clinicId]}">
+        <td class="whitespace-nowrap" th:text="${#temporals.format(a.startsAt.atZone(c.zoneId), 'EEE d MMM yyyy HH:mm z')}"></td>
+        <td th:text="${c.city}"></td>
+        <td th:text="${a.vet.name}"></td>
+        <td th:text="${a.description}"></td>
+        <td class="font-mono" th:text="${a.bookedBy}"></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

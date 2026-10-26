@@ -1,0 +1,93 @@
+spring:
+  application:
+    name: petclinic
+  # The default profile is the New York clinic. Run one instance per region:
+  #   ./mvnw spring-boot:run -Dspring-boot.run.profiles=nyc|sfo|lon
+  profiles:
+    default: nyc
+  datasource:
+    # stringtype=unspecified lets plain strings bind to crdb_internal_region columns.
+    url: jdbc:postgresql://localhost:${petclinic.db-port}/petclinic?sslmode=disable&stringtype=unspecified&ApplicationName=petclinic-${petclinic.clinic}
+    username: root
+    password: ""
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.CockroachDialect
+        # pgjdbc doesn't implement Connection.createClob(); without this Hibernate
+        # probes it at startup and logs a SQLFeatureNotSupportedException.
+        # (Alternative: hibernate.temp.use_jdbc_metadata_defaults: false)
+        jdbc:
+          lob:
+            non_contextual_creation: true
+  flyway:
+    # Migrations run from whichever instance starts first; the rest see them applied.
+    #
+    # Flyway detects the CockroachDB version by reading crdb_internal, which
+    # CockroachDB v26 blocks by default. Only Flyway's own connection opts back
+    # in via allow_unsafe_internals; the app's connections stay restricted.
+    # (No stringtype=unspecified here: it breaks Flyway's own metadata queries.)
+    url: jdbc:postgresql://localhost:${petclinic.db-port}/petclinic?sslmode=disable&ApplicationName=petclinic-flyway&options=-c%20allow_unsafe_internals%3Dtrue
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+  thymeleaf:
+    cache: false
+
+cockroachdb:
+  retry:
+    max-retries: 5
+    delay: 50
+  # Region routing is done per row (crdb_region) by the app, not per session.
+  region:
+    resolver: context
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    com.cockroachlabs: info
+
+---
+spring:
+  config:
+    activate:
+      on-profile: nyc
+server:
+  port: 8081
+petclinic:
+  clinic: nyc
+  region: us-east1
+  db-port: 26257
+
+---
+spring:
+  config:
+    activate:
+      on-profile: sfo
+server:
+  port: 8082
+petclinic:
+  clinic: sfo
+  region: us-west1
+  db-port: 26260
+
+---
+spring:
+  config:
+    activate:
+      on-profile: lon
+server:
+  port: 8083
+petclinic:
+  clinic: lon
+  region: europe-west1
+  db-port: 26263

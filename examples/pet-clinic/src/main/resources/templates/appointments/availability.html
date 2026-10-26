@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body}, 'availability')}">
+<body th:with="a=${availability}, c=${availability.clinic},
+               baseUrl=${pet != null} ? @{/owners/{o}/pets/{p}/visits/new(o=${owner.id},p=${pet.id})} : @{/clinics/{code}/availability(code=${c.code})}">
+
+<h2 class="page-title">
+  <span th:if="${pet}">Book an appointment for <span th:text="${pet.name}"></span></span>
+  <span th:unless="${pet}">Availability</span>
+</h2>
+
+<div class="alert alert-warning" th:if="${error}" th:text="${error}"></div>
+
+<nav class="mb-4 flex gap-1 overflow-x-auto border-b border-lavender">
+  <a th:each="other : ${clinics}"
+     class="-mb-px border-b-2 px-4 py-2 text-sm font-semibold whitespace-nowrap no-underline"
+     th:classappend="${other.id == c.id} ? 'border-cockroach text-cockroach' : 'border-transparent text-ink-soft hover:text-ink'"
+     th:href="${pet != null} ? @{/owners/{o}/pets/{p}/visits/new(o=${owner.id},p=${pet.id},clinicId=${other.id},date=${a.date})}
+                             : @{/clinics/{code}/availability(code=${other.code},date=${a.date})}"
+     th:text="${other.city}">City</a>
+</nav>
+
+<div class="mb-4 flex flex-wrap items-center gap-2">
+  <a class="btn btn-sm btn-ghost" aria-label="Previous day" th:href="@{${baseUrl}(clinicId=${pet != null} ? ${c.id} : null,date=${a.date.minusDays(1)})}">&larr;</a>
+  <strong class="font-display" th:text="${#temporals.format(a.date, 'EEEE d MMMM yyyy')}"></strong>
+  <a class="btn btn-sm btn-ghost" aria-label="Next day" th:href="@{${baseUrl}(clinicId=${pet != null} ? ${c.id} : null,date=${a.date.plusDays(1)})}">&rarr;</a>
+  <span class="text-sm text-ink-soft sm:ml-2" th:text="${c.name + ' · ' + c.timeZone}"></span>
+</div>
+
+<div class="mb-6 rounded-lg border-l-4 border-link bg-lavender/50 px-4 py-3 text-sm leading-relaxed">
+  <strong class="text-link">Follower read</strong> &mdash; served <code>AS OF SYSTEM TIME follower_read_timestamp()</code>
+  by the replica nearest to your gateway (<span class="badge" th:text="${instance.gatewayRegion()}"></span>),
+  even though <span th:text="${c.city}"></span>'s data is homed in <span class="badge" th:text="${c.region}"></span>.
+  Data as of <strong th:text="${#temporals.format(a.readAt.atZone(c.zoneId), 'HH:mm:ss')}"></strong>
+  (<span th:text="${#numbers.formatDecimal(a.staleness().toMillis() / 1000.0, 1, 1)}"></span>s stale),
+  read in <strong th:text="${a.readTook.toMillis()}"></strong> ms.
+  <strong th:text="${a.freeCount()}"></strong> slots free.
+</div>
+
+<form th:action="${pet != null} ? @{/owners/{o}/pets/{p}/visits/new(o=${owner.id},p=${pet.id})} : null" method="post">
+  <input type="hidden" name="clinicId" th:value="${c.id}">
+  <div class="panel mb-4 grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-end" th:if="${pet}">
+    <div>
+      <label class="field-label" for="description">Reason for visit</label>
+      <input class="field" id="description" name="description" value="Check-up">
+    </div>
+    <p class="text-sm text-ink-soft">
+      Pressing a slot books it in a fresh serializable transaction against the <strong class="text-ink">leaseholder</strong>,
+      which re-checks that nobody took it since this page was read.
+    </p>
+  </div>
+
+  <!-- Wide screens: vets down the side, times across the top. The vet column stays put while the grid scrolls. -->
+  <div class="panel hidden overflow-x-auto p-0 md:block">
+    <table class="w-full border-collapse text-center text-xs">
+      <thead>
+      <tr class="bg-lavender-soft">
+        <th class="sticky left-0 z-10 bg-lavender-soft px-3 py-2 text-left font-semibold">Vet</th>
+        <th class="min-w-14 px-1 py-2 font-mono font-medium text-ink-soft" th:each="t : ${a.times}" th:text="${t}"></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="vet : ${a.vets}" class="border-t border-lavender">
+        <th class="sticky left-0 z-10 bg-white px-3 py-2 text-left text-sm font-semibold whitespace-nowrap" th:text="${'Dr. ' + vet.lastName}"></th>
+        <td th:each="t : ${a.times}" th:with="slot=${a.slot(vet, t)}" class="p-1"
+            th:classappend="${slot.free} ? 'bg-emerald-50' : 'bg-ink/5 text-ink/40'">
+          <button th:if="${slot.free and pet != null}" type="submit" name="slot"
+                  th:value="${vet.id + '|' + slot.startsAt()}"
+                  class="btn btn-sm w-full bg-emerald-600 px-1 text-white hover:bg-emerald-700">Book</button>
+          <span th:if="${slot.free and pet == null}" class="font-medium text-emerald-700">free</span>
+          <span th:unless="${slot.free}">&mdash;</span>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Phones: one card per vet with the day's slots as tappable chips. -->
+  <div class="space-y-3 md:hidden">
+    <section th:each="vet : ${a.vets}" class="panel p-4">
+      <h3 class="mb-3 text-base" th:text="${'Dr. ' + vet.lastName}"></h3>
+      <div class="grid grid-cols-4 gap-2 text-center font-mono text-xs">
+        <th:block th:each="t : ${a.times}" th:with="slot=${a.slot(vet, t)}">
+          <button th:if="${slot.free and pet != null}" type="submit" name="slot"
+                  th:value="${vet.id + '|' + slot.startsAt()}"
+                  class="cursor-pointer rounded-md bg-emerald-600 py-2 font-semibold text-white hover:bg-emerald-700"
+                  th:text="${t}" th:attr="aria-label='Book ' + ${t}"></button>
+          <span th:if="${slot.free and pet == null}"
+                class="rounded-md bg-emerald-50 py-2 font-medium text-emerald-800 ring-1 ring-emerald-200" th:text="${t}"></span>
+          <span th:unless="${slot.free}" class="rounded-md bg-ink/5 py-2 text-ink/40 line-through" th:text="${t}"></span>
+        </th:block>
+      </div>
+    </section>
+  </div>
+</form>
+<p th:unless="${pet}" class="mt-4 text-sm text-ink-soft">To book, open an owner and choose "Book appointment" on one of their pets.</p>
+</body>
+</html>

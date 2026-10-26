@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import com.cockroachlabs.data.annotation.CockroachDB;
+import com.cockroachlabs.data.annotation.FollowerRead;
 import com.cockroachlabs.petclinic.clinic.ClinicRepository;
 
 import org.springframework.stereotype.Service;
@@ -24,11 +25,24 @@ public class OwnerService {
 		this.clinics = clinics;
 	}
 
-	@CockroachDB(readOnly = true)
+	/**
+	 * Owner search spans every clinic, so a current-time read would fan out to the
+	 * leaseholders in all three regions. As a follower read ({@code AS OF SYSTEM TIME
+	 * follower_read_timestamp()}) the local replicas answer it instead; an owner added in
+	 * the last few seconds may not show up yet, which is fine for a search box.
+	 * <p>
+	 * Must not be called inside another transaction: starter 0.1.2's
+	 * {@code @FollowerRead} would join it and turn it read-only and historical.
+	 */
+	@FollowerRead(staleParam = "")
 	public List<Owner> findByLastName(String lastName) {
 		return owners.findByLastNameStartingWithIgnoreCaseOrderByLastNameAscFirstNameAsc(lastName);
 	}
 
+	/**
+	 * A current-time read, not a follower read: after booking or editing, the owner page
+	 * must show the change immediately.
+	 */
 	@CockroachDB(readOnly = true)
 	public Owner getOwner(UUID id) {
 		return owners.getOwner(id);

@@ -33,6 +33,10 @@ re-checks the slot, then inserts. That work is served by the leaseholder in the 
 uniqueness check inside one region. After booking, the owner page shows where the leaseholder
 that decided it lives.
 
+**Owner search is a follower read too.** Searching by last name spans every clinic, so a current-time read
+would reach the leaseholders in all three regions; `OwnerService.findByLastName` uses `@FollowerRead` so local
+replicas answer. The owner page itself stays a current-time read, so a booking or edit shows up immediately.
+
 **Moving an owner between clinics** updates `crdb_region` on the owner and their pets, which physically
 re-homes those rows to the new region.
 
@@ -127,5 +131,10 @@ spring-petclinic. The build fails on unformatted code; fix it with `./mvnw sprin
   CockroachDB rejects (`crdb_region` is a column, not a session variable). This app sets each row's
   `crdb_region` explicitly from its clinic and never sets `cockroachdb.region.default`, `RegionContext`,
   or the `X-CockroachDB-Region` header.
+- **Never call a `@FollowerRead` method inside another transaction.** In starter 0.1.2 it joins the
+  caller's transaction and issues `SET TRANSACTION AS OF SYSTEM TIME` there, which silently makes the
+  caller's transaction historical and read-only (its next write fails with
+  `cannot execute UPDATE in a read-only transaction`). Here every follower read is called straight from a
+  controller, outside any transaction.
 - `@GlobalTable` is a documentation-only marker today; the `LOCALITY` clauses in the Flyway scripts do
   the real work.

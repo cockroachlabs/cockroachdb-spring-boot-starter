@@ -55,6 +55,19 @@ management:
 logging:
   level:
     com.cockroachlabs: info
+    # --- Every SQL statement, with its bind values ---
+    # JPA / Hibernate: owners, pets, vets, appointments, clinics
+    org.hibernate.SQL: debug
+    org.hibernate.orm.jdbc.bind: trace
+    # JdbcTemplate / JdbcClient: the starter's SET TRANSACTION AS OF SYSTEM TIME,
+    # Spring Security's login lookups, gateway_region(), SHOW RANGE ... FOR ROW
+    org.springframework.jdbc.core.JdbcTemplate: debug
+    org.springframework.jdbc.core.StatementCreatorUtils: trace
+    # Transaction begin / commit / rollback: shows where each follower read and
+    # each leaseholder (booking) transaction starts and ends
+    org.springframework.orm.jpa.JpaTransactionManager: debug
+    # Flyway migration statements (startup only)
+    org.flywaydb.core.internal.sqlscript: debug
 
 ---
 spring:
@@ -62,7 +75,7 @@ spring:
     activate:
       on-profile: nyc
 server:
-  port: 8081
+  port:   8081
 petclinic:
   clinic: nyc
   region: us-east1

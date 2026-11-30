@@ -54,9 +54,11 @@ Mind where a type-use annotation goes: `String @Nullable []` (a nullable array),
 
 ### Formatted the Spring way
 
-All Java code (the starter, the guides and the examples) is formatted by [Spring Java Format](https://github.com/spring-io/spring-javaformat), the formatter Spring Boot uses: tabs for indentation, lines wrapped at 120 characters. It is deliberately not configurable, so there is no style to debate.
+Java code (the starter, the guides and the examples) is formatted with [Spring Java Format](https://github.com/spring-io/spring-javaformat), the formatter Spring Boot uses: tabs for indentation, lines wrapped at 120 characters. It is deliberately not configurable, so there is no style to debate.
 
-Nobody has to format by hand. A local `./gradlew build` formats the code before compiling it, and `./gradlew format` does it on its own. CI runs `checkFormat` instead, which fails the build on code that was never formatted. In an IDE, the [Spring Java Format plugin](https://github.com/spring-io/spring-javaformat#intellij-idea) for IntelliJ IDEA (or the Eclipse and VS Code ones) makes *Reformat Code* produce the same result as the build.
+`./gradlew format` formats all of it. In an IDE, the [Spring Java Format plugin](https://github.com/spring-io/spring-javaformat#intellij-idea) for IntelliJ IDEA (or the Eclipse and VS Code ones) makes *Reformat Code* produce the same result as the build.
+
+Until the codebase is reformatted in a formatting-only pull request ([#17](https://github.com/cockroachlabs/cockroachdb-spring-boot-starter/issues/17)), `./gradlew format` rewrites nearly every file. Don't commit that as part of another change.
 
 The formatter only changes whitespace and line breaks, never what the code does. Even so, reformatting code a change doesn't otherwise touch is a change of its own ([rules.md](rules.md#2-reformatting-is-never-mixed-with-functional-changes)).
 
@@ -179,7 +181,7 @@ CDC handlers are discovered at startup via `@CockroachDBCDC` annotation scanning
 
 ```bash
 ./gradlew build          # Compile + test the starter, every guide and every example
-./gradlew format         # Format all Java code (a local build does this too)
+./gradlew format         # Format all Java code
 ./gradlew publishToMavenLocal   # Install to ~/.m2
 ```
 

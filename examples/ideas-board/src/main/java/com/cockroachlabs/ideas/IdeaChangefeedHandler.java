@@ -7,31 +7,33 @@ import org.springframework.stereotype.Component;
 
 /**
  * Reacts to CockroachDB changefeed events on the {@code ideas} table. The starter exposes
- * a webhook sink; each change row is delivered here as a typed {@link CDCEvent}. This demo
- * handler just counts processed events and remembers the text of the latest inserted idea,
- * standing in for a real side effect (cache update, notification, projection, ...).
+ * a webhook sink; each change row is delivered here as a typed {@link CDCEvent}. This
+ * demo handler just counts processed events and remembers the text of the latest inserted
+ * idea, standing in for a real side effect (cache update, notification, projection, ...).
  */
 @Component
 public class IdeaChangefeedHandler {
 
-    private final AtomicInteger processed = new AtomicInteger();
-    private volatile String lastNewIdeaText;
+	private final AtomicInteger processed = new AtomicInteger();
 
-    // tag::cdc-handler[]
-    @CockroachDBCDC(endpoint = "/ideas", table = "ideas")
-    public void onIdeaChange(CDCEvent<Idea> event) {
-        processed.incrementAndGet();
-        if (event.isInsert() && event.after() != null) {
-            lastNewIdeaText = event.after().getText();
-        }
-    }
-    // end::cdc-handler[]
+	private volatile String lastNewIdeaText;
 
-    public int processedCount() {
-        return processed.get();
-    }
+	// tag::cdc-handler[]
+	@CockroachDBCDC(endpoint = "/ideas", table = "ideas")
+	public void onIdeaChange(CDCEvent<Idea> event) {
+		processed.incrementAndGet();
+		if (event.isInsert() && event.after() != null) {
+			lastNewIdeaText = event.after().getText();
+		}
+	}
+	// end::cdc-handler[]
 
-    public String lastNewIdeaText() {
-        return lastNewIdeaText;
-    }
+	public int processedCount() {
+		return processed.get();
+	}
+
+	public String lastNewIdeaText() {
+		return lastNewIdeaText;
+	}
+
 }

@@ -11,5 +11,6 @@ import java.lang.annotation.Target;
 @Documented
 public @interface RegionalByRow {
 
-    String defaultRegion() default "";
+	String defaultRegion() default "";
+
 }

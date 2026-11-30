@@ -35,159 +35,168 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import static org.assertj.core.api.Assertions.*;
 
 /**
- * Retries under JPA (Hibernate + {@link JpaTransactionManager}) and real contention, where
- * CockroachDB's SQLSTATE 40001 surfaces as {@code JpaSystemException} or
+ * Retries under JPA (Hibernate + {@link JpaTransactionManager}) and real contention,
+ * where CockroachDB's SQLSTATE 40001 surfaces as {@code JpaSystemException} or
  * {@code TransactionSystemException}. The bank is proxied the way an application context
  * would: the starter's retry advisor outside Spring's own transaction interceptor.
  */
 @Testcontainers
 class CockroachDBTransactionalJpaIT {
 
-    @Container
-    static final CockroachContainer crdb = new CockroachContainer("cockroachdb/cockroach:v26.3.3");
+	@Container
+	static final CockroachContainer crdb = new CockroachContainer("cockroachdb/cockroach:v26.3.3");
 
-    static LocalContainerEntityManagerFactoryBean emfBean;
-    static JdbcTemplate jdbc;
-    static JpaTransactionManager txManager;
-    static EntityManager em;
+	static LocalContainerEntityManagerFactoryBean emfBean;
+	static JdbcTemplate jdbc;
+	static JpaTransactionManager txManager;
+	static EntityManager em;
 
-    @Entity(name = "JpaAccount")
-    @Table(name = "jpa_accounts")
-    public static class JpaAccount {
-        @Id
-        Integer id;
+	@Entity(name = "JpaAccount")
+	@Table(name = "jpa_accounts")
+	public static class JpaAccount {
 
-        BigDecimal balance;
+		@Id
+		Integer id;
 
-        protected JpaAccount() {
-        }
-    }
+		BigDecimal balance;
 
-    public static class Bank {
-        EntityManager em;
+		protected JpaAccount() {
+		}
 
-        @CockroachDBTransactional(maxRetries = 20)
-        public void annotatedTransfer(int fromId, int toId) {
-            move(fromId, toId);
-        }
+	}
 
-        @Transactional
-        public void plainTransfer(int fromId, int toId) {
-            move(fromId, toId);
-        }
+	public static class Bank {
 
-        private void move(int fromId, int toId) {
-            JpaAccount from = em.find(JpaAccount.class, fromId);
-            JpaAccount to = em.find(JpaAccount.class, toId);
-            from.balance = from.balance.subtract(BigDecimal.ONE);
-            to.balance = to.balance.add(BigDecimal.ONE);
-        }
-    }
+		EntityManager em;
 
-    /** A bank proxied with the starter's retry advisor around Spring's transaction interceptor. */
-    record Setup(Bank bank, CockroachDBMetrics.InMemory metrics) {
-    }
+		@CockroachDBTransactional(maxRetries = 20)
+		public void annotatedTransfer(int fromId, int toId) {
+			move(fromId, toId);
+		}
 
-    static Setup bank(boolean applyToTransactionalMethods) {
-        CockroachDBProperties properties = new CockroachDBProperties();
-        properties.getRetry().setMaxRetries(20);
-        properties.getRetry().setDelay(10);
-        properties.getRetry().setJitter(10);
-        CockroachDBMetrics.InMemory metrics = new CockroachDBMetrics.InMemory();
+		@Transactional
+		public void plainTransfer(int fromId, int toId) {
+			move(fromId, toId);
+		}
 
-        AnnotationTransactionAttributeSource attributes = new AnnotationTransactionAttributeSource();
-        CockroachDBTransactionInterceptor retries = new CockroachDBTransactionInterceptor(
-                new SerializationRetry(properties.getRetry(), metrics),
-                new CockroachDBRegions(properties.getRegion(), null),
-                applyToTransactionalMethods);
+		private void move(int fromId, int toId) {
+			JpaAccount from = em.find(JpaAccount.class, fromId);
+			JpaAccount to = em.find(JpaAccount.class, toId);
+			from.balance = from.balance.subtract(BigDecimal.ONE);
+			to.balance = to.balance.add(BigDecimal.ONE);
+		}
 
-        Bank target = new Bank();
-        target.em = em;
-        ProxyFactory factory = new ProxyFactory(target);
-        factory.setProxyTargetClass(true);
-        factory.addAdvisor(new CockroachDBTransactionAdvisor(attributes, retries));
-        factory.addAdvice(new TransactionInterceptor(txManager, attributes));
-        return new Setup((Bank) factory.getProxy(), metrics);
-    }
+	}
 
-    @BeforeAll
-    static void setUp() {
-        var ds = new DriverManagerDataSource(crdb.getJdbcUrl(), crdb.getUsername(), crdb.getPassword());
-        jdbc = new JdbcTemplate(ds);
-        jdbc.execute("CREATE TABLE jpa_accounts (id INT PRIMARY KEY, balance DECIMAL(12, 2) NOT NULL)");
+	/**
+	 * A bank proxied with the starter's retry advisor around Spring's transaction
+	 * interceptor.
+	 */
+	record Setup(Bank bank, CockroachDBMetrics.InMemory metrics) {
+	}
 
-        emfBean = new LocalContainerEntityManagerFactoryBean();
-        emfBean.setDataSource(ds);
-        emfBean.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
-        emfBean.setManagedTypes(PersistenceManagedTypes.of(JpaAccount.class.getName()));
-        emfBean.setJpaPropertyMap(Map.of("hibernate.hbm2ddl.auto", "none"));
-        emfBean.afterPropertiesSet();
-        EntityManagerFactory emf = emfBean.getObject();
+	static Setup bank(boolean applyToTransactionalMethods) {
+		CockroachDBProperties properties = new CockroachDBProperties();
+		properties.getRetry().setMaxRetries(20);
+		properties.getRetry().setDelay(10);
+		properties.getRetry().setJitter(10);
+		CockroachDBMetrics.InMemory metrics = new CockroachDBMetrics.InMemory();
 
-        txManager = new JpaTransactionManager(emf);
-        txManager.afterPropertiesSet();
-        em = SharedEntityManagerCreator.createSharedEntityManager(emf);
-    }
+		AnnotationTransactionAttributeSource attributes = new AnnotationTransactionAttributeSource();
+		CockroachDBTransactionInterceptor retries = new CockroachDBTransactionInterceptor(
+				new SerializationRetry(properties.getRetry(), metrics),
+				new CockroachDBRegions(properties.getRegion(), null), applyToTransactionalMethods);
 
-    @AfterAll
-    static void tearDown() {
-        emfBean.destroy();
-    }
+		Bank target = new Bank();
+		target.em = em;
+		ProxyFactory factory = new ProxyFactory(target);
+		factory.setProxyTargetClass(true);
+		factory.addAdvisor(new CockroachDBTransactionAdvisor(attributes, retries));
+		factory.addAdvice(new TransactionInterceptor(txManager, attributes));
+		return new Setup((Bank) factory.getProxy(), metrics);
+	}
 
-    @BeforeEach
-    void resetAccounts() {
-        jdbc.execute("UPSERT INTO jpa_accounts (id, balance) VALUES (1, 1000.00), (2, 1000.00)");
-    }
+	@BeforeAll
+	static void setUp() {
+		var ds = new DriverManagerDataSource(crdb.getJdbcUrl(), crdb.getUsername(), crdb.getPassword());
+		jdbc = new JdbcTemplate(ds);
+		jdbc.execute("CREATE TABLE jpa_accounts (id INT PRIMARY KEY, balance DECIMAL(12, 2) NOT NULL)");
 
-    private static BigDecimal totalBalance() {
-        return jdbc.queryForObject("SELECT sum(balance) FROM jpa_accounts", BigDecimal.class);
-    }
+		emfBean = new LocalContainerEntityManagerFactoryBean();
+		emfBean.setDataSource(ds);
+		emfBean.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
+		emfBean.setManagedTypes(PersistenceManagedTypes.of(JpaAccount.class.getName()));
+		emfBean.setJpaPropertyMap(Map.of("hibernate.hbm2ddl.auto", "none"));
+		emfBean.afterPropertiesSet();
+		EntityManagerFactory emf = emfBean.getObject();
 
-    private static CockroachDBConcurrencyRunner.Result transfers(Runnable oneToTwo, Runnable twoToOne) {
-        return CockroachDBConcurrencyRunner.run(8, 25, () -> {
-            if (ThreadLocalRandom.current().nextBoolean()) {
-                oneToTwo.run();
-            } else {
-                twoToOne.run();
-            }
-        });
-    }
+		txManager = new JpaTransactionManager(emf);
+		txManager.afterPropertiesSet();
+		em = SharedEntityManagerCreator.createSharedEntityManager(emf);
+	}
 
-    @Test
-    void cockroachDBTransactionalTransfersAreRetriedUntilTheySucceed() {
-        Setup setup = bank(true);
+	@AfterAll
+	static void tearDown() {
+		emfBean.destroy();
+	}
 
-        var result = transfers(() -> setup.bank().annotatedTransfer(1, 2), () -> setup.bank().annotatedTransfer(2, 1));
+	@BeforeEach
+	void resetAccounts() {
+		jdbc.execute("UPSERT INTO jpa_accounts (id, balance) VALUES (1, 1000.00), (2, 1000.00)");
+	}
 
-        assertThat(result.errors()).isEmpty();
-        assertThat(result.successes()).isEqualTo(200);
-        assertThat(totalBalance()).isEqualByComparingTo("2000.00");
-        // Without retries actually happening, this test would prove nothing.
-        assertThat(setup.metrics().getRetryCount()).isPositive();
-    }
+	private static BigDecimal totalBalance() {
+		return jdbc.queryForObject("SELECT sum(balance) FROM jpa_accounts", BigDecimal.class);
+	}
 
-    @Test
-    void plainTransactionalTransfersAreRetriedToo() {
-        Setup setup = bank(true);
+	private static CockroachDBConcurrencyRunner.Result transfers(Runnable oneToTwo, Runnable twoToOne) {
+		return CockroachDBConcurrencyRunner.run(8, 25, () -> {
+			if (ThreadLocalRandom.current().nextBoolean()) {
+				oneToTwo.run();
+			}
+			else {
+				twoToOne.run();
+			}
+		});
+	}
 
-        var result = transfers(() -> setup.bank().plainTransfer(1, 2), () -> setup.bank().plainTransfer(2, 1));
+	@Test
+	void cockroachDBTransactionalTransfersAreRetriedUntilTheySucceed() {
+		Setup setup = bank(true);
 
-        assertThat(result.errors()).isEmpty();
-        assertThat(result.successes()).isEqualTo(200);
-        assertThat(totalBalance()).isEqualByComparingTo("2000.00");
-        assertThat(setup.metrics().getRetryCount()).isPositive();
-    }
+		var result = transfers(() -> setup.bank().annotatedTransfer(1, 2), () -> setup.bank().annotatedTransfer(2, 1));
 
-    @Test
-    void plainTransactionalFailsWithoutRetries() {
-        Setup setup = bank(false);
+		assertThat(result.errors()).isEmpty();
+		assertThat(result.successes()).isEqualTo(200);
+		assertThat(totalBalance()).isEqualByComparingTo("2000.00");
+		// Without retries actually happening, this test would prove nothing.
+		assertThat(setup.metrics().getRetryCount()).isPositive();
+	}
 
-        var result = transfers(() -> setup.bank().plainTransfer(1, 2), () -> setup.bank().plainTransfer(2, 1));
+	@Test
+	void plainTransactionalTransfersAreRetriedToo() {
+		Setup setup = bank(true);
 
-        // Hibernate reports CockroachDB's 40001 as a JpaSystemException; nothing retries it.
-        assertThat(result.errors()).isNotEmpty()
-                .allSatisfy(e -> assertThat(SerializationRetry.isSerializationError(e)).isTrue())
-                .anySatisfy(e -> assertThat(e).isInstanceOf(JpaSystemException.class));
-        assertThat(totalBalance()).isEqualByComparingTo("2000.00");
-    }
+		var result = transfers(() -> setup.bank().plainTransfer(1, 2), () -> setup.bank().plainTransfer(2, 1));
+
+		assertThat(result.errors()).isEmpty();
+		assertThat(result.successes()).isEqualTo(200);
+		assertThat(totalBalance()).isEqualByComparingTo("2000.00");
+		assertThat(setup.metrics().getRetryCount()).isPositive();
+	}
+
+	@Test
+	void plainTransactionalFailsWithoutRetries() {
+		Setup setup = bank(false);
+
+		var result = transfers(() -> setup.bank().plainTransfer(1, 2), () -> setup.bank().plainTransfer(2, 1));
+
+		// Hibernate reports CockroachDB's 40001 as a JpaSystemException; nothing retries
+		// it.
+		assertThat(result.errors()).isNotEmpty()
+			.allSatisfy(e -> assertThat(SerializationRetry.isSerializationError(e)).isTrue())
+			.anySatisfy(e -> assertThat(e).isInstanceOf(JpaSystemException.class));
+		assertThat(totalBalance()).isEqualByComparingTo("2000.00");
+	}
+
 }

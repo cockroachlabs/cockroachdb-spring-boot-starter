@@ -17,10 +17,10 @@ import org.springframework.core.annotation.MergedAnnotations;
 import org.springframework.core.annotation.MergedAnnotations.SearchStrategy;
 
 /**
- * Lists every entity in a Hibernate metamodel with its table and multi-region annotation, if
- * any. Annotations are found on the entity class or a superclass, so a subclass shares its
- * parent's. Table and column names come from the metamodel, so they reflect the application's
- * naming strategy and quoting.
+ * Lists every entity in a Hibernate metamodel with its table and multi-region annotation,
+ * if any. Annotations are found on the entity class or a superclass, so a subclass shares
+ * its parent's. Table and column names come from the metamodel, so they reflect the
+ * application's naming strategy and quoting.
  */
 final class MultiregionEntities {
 
@@ -39,12 +39,12 @@ final class MultiregionEntities {
 		boolean global = annotations.isPresent(GlobalTable.class);
 		boolean regionalByRow = annotations.isPresent(RegionalByRow.class);
 		Kind kind = global && regionalByRow //
-                ? Kind.BOTH //
-				: global  //
-                    ? Kind.GLOBAL //
-				    : regionalByRow //
-                        ? Kind.REGIONAL_BY_ROW //
-				        : Kind.NONE;
+				? Kind.BOTH //
+				: global //
+						? Kind.GLOBAL //
+						: regionalByRow //
+								? Kind.REGIONAL_BY_ROW //
+								: Kind.NONE;
 
 		List<String> name = Identifiers.parse(persister.getMappedTableDetails().getTableName());
 		String table = name.get(name.size() - 1);
@@ -58,9 +58,9 @@ final class MultiregionEntities {
 	}
 
 	/**
-	 * The entity's fully qualified name, as a developer types it into an IDE to find the class:
-	 * the canonical name ({@code com.example.Outer.Inner}), or the binary name for a class that
-	 * has none.
+	 * The entity's fully qualified name, as a developer types it into an IDE to find the
+	 * class: the canonical name ({@code com.example.Outer.Inner}), or the binary name for
+	 * a class that has none.
 	 */
 	static String className(Class<?> type) {
 		String canonical = type.getCanonicalName();
@@ -81,4 +81,5 @@ final class MultiregionEntities {
 		}
 		return null;
 	}
+
 }

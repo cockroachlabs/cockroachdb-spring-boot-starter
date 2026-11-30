@@ -13,15 +13,16 @@ import org.springframework.context.annotation.Bean;
 @EnableConfigurationProperties(CockroachDBCDCProperties.class)
 public class CockroachDBCDCAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean
-    public static CDCHandlerRegistry cdcHandlerRegistry() {
-        return new CDCHandlerRegistry();
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public static CDCHandlerRegistry cdcHandlerRegistry() {
+		return new CDCHandlerRegistry();
+	}
 
-    @Bean
-    @ConditionalOnMissingBean(CDCMetrics.class)
-    public CDCMetrics cdcMetrics() {
-        return new CDCMetrics.InMemory();
-    }
+	@Bean
+	@ConditionalOnMissingBean(CDCMetrics.class)
+	public CDCMetrics cdcMetrics() {
+		return new CDCMetrics.InMemory();
+	}
+
 }

@@ -157,7 +157,7 @@ tasks.named('build') {
 // The IntelliJ IDEA, Eclipse and VS Code plugins format the same way.
 //
 // Enforcement stays off until the codebase is reformatted in a formatting-only commit (#17).
-def formatEnforced = false
+def formatEnforced = true
 def onCi = System.getenv('CI') != null
 
 // The guides and examples are separate builds and don't apply the plugin (readers see

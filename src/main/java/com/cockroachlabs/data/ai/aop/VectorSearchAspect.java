@@ -17,54 +17,48 @@ import org.springframework.core.annotation.Order;
 @Order(Ordered.LOWEST_PRECEDENCE - 1)
 public class VectorSearchAspect {
 
-    private final VectorSearchTemplate vectorSearchTemplate;
-    private final AIMetrics metrics;
+	private final VectorSearchTemplate vectorSearchTemplate;
 
-    public VectorSearchAspect(VectorSearchTemplate vectorSearchTemplate,
-                              AIMetrics metrics) {
-        this.vectorSearchTemplate = vectorSearchTemplate;
-        this.metrics = metrics;
-    }
+	private final AIMetrics metrics;
 
-    @Around("@annotation(vectorSearch)")
-    public @Nullable Object around(ProceedingJoinPoint pjp,
-                         VectorSearch vectorSearch) throws Throwable {
+	public VectorSearchAspect(VectorSearchTemplate vectorSearchTemplate, AIMetrics metrics) {
+		this.vectorSearchTemplate = vectorSearchTemplate;
+		this.metrics = metrics;
+	}
 
-        float[] queryVector = extractQueryVector(pjp, vectorSearch.queryParam());
-        if (queryVector == null) {
-            return pjp.proceed();
-        }
+	@Around("@annotation(vectorSearch)")
+	public @Nullable Object around(ProceedingJoinPoint pjp, VectorSearch vectorSearch) throws Throwable {
 
-        long start = System.nanoTime();
-        try {
-            List<VectorSearchResult<Object>> results = vectorSearchTemplate.search(
-                    vectorSearch.table(),
-                    vectorSearch.vectorColumn(),
-                    queryVector,
-                    vectorSearch.metric(),
-                    vectorSearch.limit(),
-                    List.of(vectorSearch.columns()),
-                    "",
-                    vectorSearch.beamSize()
-            );
-            metrics.recordVectorSearch(start, results.size(), true);
-            return results;
-        } catch (Exception ex) {
-            metrics.recordVectorSearch(start, 0, false);
-            throw ex;
-        }
-    }
+		float[] queryVector = extractQueryVector(pjp, vectorSearch.queryParam());
+		if (queryVector == null) {
+			return pjp.proceed();
+		}
 
-    private float @Nullable [] extractQueryVector(ProceedingJoinPoint pjp, String paramName) {
-        MethodSignature sig = (MethodSignature) pjp.getSignature();
-        String[] paramNames = sig.getParameterNames();
-        Object[] args = pjp.getArgs();
+		long start = System.nanoTime();
+		try {
+			List<VectorSearchResult<Object>> results = vectorSearchTemplate.search(vectorSearch.table(),
+					vectorSearch.vectorColumn(), queryVector, vectorSearch.metric(), vectorSearch.limit(),
+					List.of(vectorSearch.columns()), "", vectorSearch.beamSize());
+			metrics.recordVectorSearch(start, results.size(), true);
+			return results;
+		}
+		catch (Exception ex) {
+			metrics.recordVectorSearch(start, 0, false);
+			throw ex;
+		}
+	}
 
-        for (int i = 0; i < paramNames.length; i++) {
-            if (paramName.equals(paramNames[i]) && args[i] instanceof float[] vec) {
-                return vec;
-            }
-        }
-        return null;
-    }
+	private float @Nullable [] extractQueryVector(ProceedingJoinPoint pjp, String paramName) {
+		MethodSignature sig = (MethodSignature) pjp.getSignature();
+		String[] paramNames = sig.getParameterNames();
+		Object[] args = pjp.getArgs();
+
+		for (int i = 0; i < paramNames.length; i++) {
+			if (paramName.equals(paramNames[i]) && args[i] instanceof float[] vec) {
+				return vec;
+			}
+		}
+		return null;
+	}
+
 }

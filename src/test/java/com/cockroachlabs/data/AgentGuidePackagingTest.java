@@ -16,14 +16,15 @@ import org.junit.jupiter.api.Test;
  */
 class AgentGuidePackagingTest {
 
-    static final String RESOURCE = "/META-INF/cockroachdb-spring-boot-starter/AGENTS.md";
+	static final String RESOURCE = "/META-INF/cockroachdb-spring-boot-starter/AGENTS.md";
 
-    @Test
-    void agentGuideIsOnTheClasspathAtTheDocumentedPath() throws IOException {
-        try (InputStream in = getClass().getResourceAsStream(RESOURCE)) {
-            assertThat(in).as(RESOURCE).isNotNull();
-            String packaged = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            assertThat(packaged).isEqualTo(Files.readString(Path.of("docs/agents/AGENTS.md")));
-        }
-    }
+	@Test
+	void agentGuideIsOnTheClasspathAtTheDocumentedPath() throws IOException {
+		try (InputStream in = getClass().getResourceAsStream(RESOURCE)) {
+			assertThat(in).as(RESOURCE).isNotNull();
+			String packaged = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+			assertThat(packaged).isEqualTo(Files.readString(Path.of("docs/agents/AGENTS.md")));
+		}
+	}
+
 }

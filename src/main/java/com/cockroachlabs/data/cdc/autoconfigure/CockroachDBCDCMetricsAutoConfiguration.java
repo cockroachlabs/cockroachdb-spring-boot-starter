@@ -14,9 +14,10 @@ import org.springframework.context.annotation.Bean;
 @ConditionalOnProperty(prefix = "cockroachdb.cdc", name = "enabled", havingValue = "true")
 public class CockroachDBCDCMetricsAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean(CDCMetrics.class)
-    public CDCMetrics cdcMicrometerMetrics(MeterRegistry registry) {
-        return new MicrometerCDCMetrics(registry);
-    }
+	@Bean
+	@ConditionalOnMissingBean(CDCMetrics.class)
+	public CDCMetrics cdcMicrometerMetrics(MeterRegistry registry) {
+		return new MicrometerCDCMetrics(registry);
+	}
+
 }

@@ -14,31 +14,34 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties("cockroachdb.continuum.cloud")
 public class CockroachDBContinuumCloudProperties {
 
-    private boolean enabled = true;
-    private String baseUrl = "";
-    private String apiKey = "";
+	private boolean enabled = true;
 
-    public boolean isEnabled() {
-        return enabled;
-    }
+	private String baseUrl = "";
 
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-    }
+	private String apiKey = "";
 
-    public String getBaseUrl() {
-        return baseUrl;
-    }
+	public boolean isEnabled() {
+		return enabled;
+	}
 
-    public void setBaseUrl(String baseUrl) {
-        this.baseUrl = baseUrl;
-    }
+	public void setEnabled(boolean enabled) {
+		this.enabled = enabled;
+	}
 
-    public String getApiKey() {
-        return apiKey;
-    }
+	public String getBaseUrl() {
+		return baseUrl;
+	}
 
-    public void setApiKey(String apiKey) {
-        this.apiKey = apiKey;
-    }
+	public void setBaseUrl(String baseUrl) {
+		this.baseUrl = baseUrl;
+	}
+
+	public String getApiKey() {
+		return apiKey;
+	}
+
+	public void setApiKey(String apiKey) {
+		this.apiKey = apiKey;
+	}
+
 }

@@ -13,11 +13,12 @@ import org.springframework.jdbc.core.JdbcTemplate;
 @ConditionalOnProperty(prefix = "cockroachdb.cdc", name = "enabled", havingValue = "true")
 public class CockroachDBCDCJdbcAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean
-    @ConditionalOnProperty(prefix = "cockroachdb.cdc.factory", name = "enabled",
-                           havingValue = "true", matchIfMissing = true)
-    public CockroachDBCDCFactory cockroachDBCDCFactory(JdbcTemplate jdbcTemplate) {
-        return new CockroachDBCDCFactory(jdbcTemplate);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	@ConditionalOnProperty(prefix = "cockroachdb.cdc.factory", name = "enabled", havingValue = "true",
+			matchIfMissing = true)
+	public CockroachDBCDCFactory cockroachDBCDCFactory(JdbcTemplate jdbcTemplate) {
+		return new CockroachDBCDCFactory(jdbcTemplate);
+	}
+
 }

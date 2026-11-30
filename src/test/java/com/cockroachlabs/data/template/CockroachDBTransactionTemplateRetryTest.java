@@ -19,94 +19,99 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
- * Retry decisions in {@link CockroachDBTransactionTemplate}: retry when SQLSTATE 40001 is anywhere in
- * the cause chain, whatever exception type wraps it, and rethrow everything else at once.
+ * Retry decisions in {@link CockroachDBTransactionTemplate}: retry when SQLSTATE 40001 is
+ * anywhere in the cause chain, whatever exception type wraps it, and rethrow everything
+ * else at once.
  */
 class CockroachDBTransactionTemplateRetryTest {
 
-    private final PlatformTransactionManager txManager = mock(PlatformTransactionManager.class);
-    private final CockroachDBMetrics.InMemory metrics = new CockroachDBMetrics.InMemory();
-    private final AtomicInteger attempts = new AtomicInteger();
-    private CockroachDBTransactionTemplate template;
+	private final PlatformTransactionManager txManager = mock(PlatformTransactionManager.class);
 
-    @BeforeEach
-    void setUp() {
-        when(txManager.getTransaction(any())).thenReturn(mock(TransactionStatus.class));
+	private final CockroachDBMetrics.InMemory metrics = new CockroachDBMetrics.InMemory();
 
-        CockroachDBProperties properties = new CockroachDBProperties();
-        properties.getRetry().setMaxRetries(3);
-        properties.getRetry().setDelay(0);
-        properties.getRetry().setJitter(0);
+	private final AtomicInteger attempts = new AtomicInteger();
 
-        template = new CockroachDBTransactionTemplate(txManager,
-                new SerializationRetry(properties.getRetry(), metrics),
-                new CockroachDBRegions(properties.getRegion(), null));
-    }
+	private CockroachDBTransactionTemplate template;
 
-    static SQLException sqlState(String state) {
-        return new SQLException("simulated", state);
-    }
+	@BeforeEach
+	void setUp() {
+		when(txManager.getTransaction(any())).thenReturn(mock(TransactionStatus.class));
 
-    /** Fails with {@code failure} on the first {@code failures} attempts, then returns "ok". */
-    private String failFirst(int failures, RuntimeException failure) {
-        return template.execute(() -> {
-            if (attempts.incrementAndGet() <= failures) {
-                throw failure;
-            }
-            return "ok";
-        });
-    }
+		CockroachDBProperties properties = new CockroachDBProperties();
+		properties.getRetry().setMaxRetries(3);
+		properties.getRetry().setDelay(0);
+		properties.getRetry().setJitter(0);
 
-    @Test
-    void retriesJpaSystemExceptionWrapping40001() {
-        assertThat(failFirst(1, new JpaSystemException(new RuntimeException(sqlState("40001")))))
-                .isEqualTo("ok");
-        assertThat(attempts).hasValue(2);
-        assertThat(metrics.getRetryCount()).isEqualTo(1);
-        assertThat(metrics.getFailureCount()).isZero();
-    }
+		template = new CockroachDBTransactionTemplate(txManager, new SerializationRetry(properties.getRetry(), metrics),
+				new CockroachDBRegions(properties.getRegion(), null));
+	}
 
-    @Test
-    void retriesTransactionSystemExceptionWrapping40001() {
-        // What JpaTransactionManager throws when the commit itself hits 40001.
-        assertThat(failFirst(2, new TransactionSystemException("Could not commit JPA transaction", sqlState("40001"))))
-                .isEqualTo("ok");
-        assertThat(attempts).hasValue(3);
-        assertThat(metrics.getRetryCount()).isEqualTo(2);
-    }
+	static SQLException sqlState(String state) {
+		return new SQLException("simulated", state);
+	}
 
-    @Test
-    void stillRetriesTranslatedJdbcException() {
-        assertThat(failFirst(1, new CannotAcquireLockException("conflict", sqlState("40001"))))
-                .isEqualTo("ok");
-        assertThat(attempts).hasValue(2);
-    }
+	/**
+	 * Fails with {@code failure} on the first {@code failures} attempts, then returns
+	 * "ok".
+	 */
+	private String failFirst(int failures, RuntimeException failure) {
+		return template.execute(() -> {
+			if (attempts.incrementAndGet() <= failures) {
+				throw failure;
+			}
+			return "ok";
+		});
+	}
 
-    @Test
-    void doesNotRetryOtherSqlStates() {
-        JpaSystemException duplicateKey = new JpaSystemException(new RuntimeException(sqlState("23505")));
+	@Test
+	void retriesJpaSystemExceptionWrapping40001() {
+		assertThat(failFirst(1, new JpaSystemException(new RuntimeException(sqlState("40001"))))).isEqualTo("ok");
+		assertThat(attempts).hasValue(2);
+		assertThat(metrics.getRetryCount()).isEqualTo(1);
+		assertThat(metrics.getFailureCount()).isZero();
+	}
 
-        assertThatThrownBy(() -> failFirst(1, duplicateKey)).isSameAs(duplicateKey);
-        assertThat(attempts).hasValue(1);
-        assertThat(metrics.getFailureCount()).isEqualTo(1);
-    }
+	@Test
+	void retriesTransactionSystemExceptionWrapping40001() {
+		// What JpaTransactionManager throws when the commit itself hits 40001.
+		assertThat(failFirst(2, new TransactionSystemException("Could not commit JPA transaction", sqlState("40001"))))
+			.isEqualTo("ok");
+		assertThat(attempts).hasValue(3);
+		assertThat(metrics.getRetryCount()).isEqualTo(2);
+	}
 
-    @Test
-    void doesNotRetryNonSqlExceptions() {
-        IllegalStateException bug = new IllegalStateException("bug");
+	@Test
+	void stillRetriesTranslatedJdbcException() {
+		assertThat(failFirst(1, new CannotAcquireLockException("conflict", sqlState("40001")))).isEqualTo("ok");
+		assertThat(attempts).hasValue(2);
+	}
 
-        assertThatThrownBy(() -> failFirst(1, bug)).isSameAs(bug);
-        assertThat(attempts).hasValue(1);
-        assertThat(metrics.getFailureCount()).isEqualTo(1);
-    }
+	@Test
+	void doesNotRetryOtherSqlStates() {
+		JpaSystemException duplicateKey = new JpaSystemException(new RuntimeException(sqlState("23505")));
 
-    @Test
-    void stopsAtMaxRetriesAndRecordsFailure() {
-        JpaSystemException conflict = new JpaSystemException(new RuntimeException(sqlState("40001")));
+		assertThatThrownBy(() -> failFirst(1, duplicateKey)).isSameAs(duplicateKey);
+		assertThat(attempts).hasValue(1);
+		assertThat(metrics.getFailureCount()).isEqualTo(1);
+	}
 
-        assertThatThrownBy(() -> failFirst(Integer.MAX_VALUE, conflict)).isSameAs(conflict);
-        assertThat(attempts).hasValue(4);
-        assertThat(metrics.getRetryCount()).isEqualTo(3);
-        assertThat(metrics.getFailureCount()).isEqualTo(1);
-    }
+	@Test
+	void doesNotRetryNonSqlExceptions() {
+		IllegalStateException bug = new IllegalStateException("bug");
+
+		assertThatThrownBy(() -> failFirst(1, bug)).isSameAs(bug);
+		assertThat(attempts).hasValue(1);
+		assertThat(metrics.getFailureCount()).isEqualTo(1);
+	}
+
+	@Test
+	void stopsAtMaxRetriesAndRecordsFailure() {
+		JpaSystemException conflict = new JpaSystemException(new RuntimeException(sqlState("40001")));
+
+		assertThatThrownBy(() -> failFirst(Integer.MAX_VALUE, conflict)).isSameAs(conflict);
+		assertThat(attempts).hasValue(4);
+		assertThat(metrics.getRetryCount()).isEqualTo(3);
+		assertThat(metrics.getFailureCount()).isEqualTo(1);
+	}
+
 }

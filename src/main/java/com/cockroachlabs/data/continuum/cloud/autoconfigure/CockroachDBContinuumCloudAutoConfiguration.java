@@ -17,32 +17,32 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import javax.sql.DataSource;
 
 /**
- * Auto-configuration for the Cockroach Continuum Cloud control-plane surface.
- * Exposes a {@link CloudClient} (simulated until an API key is set) and, when a
- * {@link JdbcTemplate} is available, a {@link VirtualClusterManager} for
- * virtual-cluster lifecycle. Optional and independent of the core transaction
- * path.
+ * Auto-configuration for the Cockroach Continuum Cloud control-plane surface. Exposes a
+ * {@link CloudClient} (simulated until an API key is set) and, when a
+ * {@link JdbcTemplate} is available, a {@link VirtualClusterManager} for virtual-cluster
+ * lifecycle. Optional and independent of the core transaction path.
  */
 @AutoConfiguration(after = CockroachDBAutoConfiguration.class)
 @ConditionalOnClass(DataSource.class)
 @EnableConfigurationProperties(CockroachDBContinuumCloudProperties.class)
-@ConditionalOnProperty(prefix = "cockroachdb.continuum.cloud", name = "enabled",
-        havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = "cockroachdb.continuum.cloud", name = "enabled", havingValue = "true",
+		matchIfMissing = true)
 public class CockroachDBContinuumCloudAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean
-    public CloudClient cockroachCloudClient(CockroachDBContinuumCloudProperties props) {
-        if (!props.getApiKey().isBlank()) {
-            return HttpCloudClient.create(props.getBaseUrl(), props.getApiKey());
-        }
-        return new SimulatedCloudClient();
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public CloudClient cockroachCloudClient(CockroachDBContinuumCloudProperties props) {
+		if (!props.getApiKey().isBlank()) {
+			return HttpCloudClient.create(props.getBaseUrl(), props.getApiKey());
+		}
+		return new SimulatedCloudClient();
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    @ConditionalOnBean(JdbcTemplate.class)
-    public VirtualClusterManager cockroachVirtualClusterManager(JdbcTemplate jdbcTemplate) {
-        return new VirtualClusterManager(jdbcTemplate);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	@ConditionalOnBean(JdbcTemplate.class)
+	public VirtualClusterManager cockroachVirtualClusterManager(JdbcTemplate jdbcTemplate) {
+		return new VirtualClusterManager(jdbcTemplate);
+	}
+
 }

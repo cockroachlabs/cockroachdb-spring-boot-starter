@@ -18,55 +18,64 @@ import org.springframework.beans.factory.SmartInitializingSingleton;
  */
 final class MultiregionVerifier implements SmartInitializingSingleton {
 
-    private static final Logger log = LoggerFactory.getLogger(MultiregionVerifier.class);
+	private static final Logger log = LoggerFactory.getLogger(MultiregionVerifier.class);
 
-    private final Mode mode;
+	private final Mode mode;
 
-    private final ObjectProvider<EntityManagerFactory> entityManagerFactories;
+	private final ObjectProvider<EntityManagerFactory> entityManagerFactories;
 
-    MultiregionVerifier(Mode mode, ObjectProvider<EntityManagerFactory> entityManagerFactories) {
-        this.mode = mode;
-        this.entityManagerFactories = entityManagerFactories;
-    }
+	MultiregionVerifier(Mode mode, ObjectProvider<EntityManagerFactory> entityManagerFactories) {
+		this.mode = mode;
+		this.entityManagerFactories = entityManagerFactories;
+	}
 
-    @Override
-    public void afterSingletonsInstantiated() {
-        if (mode == Mode.NONE) {
-            return;
-        }
-        entityManagerFactories.orderedStream().forEach(this::verify);
-    }
+	@Override
+	public void afterSingletonsInstantiated() {
+		if (mode == Mode.NONE) {
+			return;
+		}
+		entityManagerFactories.orderedStream().forEach(this::verify);
+	}
 
-    void verify(EntityManagerFactory entityManagerFactory) {
-        SessionFactoryImplementor sessionFactory = entityManagerFactory.unwrap(SessionFactoryImplementor.class);
-        List<MultiregionTable> tables = MultiregionEntities.read(sessionFactory);
-        if (tables.isEmpty()) {
-            return;
-        }
+	void verify(EntityManagerFactory entityManagerFactory) {
+		SessionFactoryImplementor sessionFactory = entityManagerFactory.unwrap(SessionFactoryImplementor.class);
+		List<MultiregionTable> tables = MultiregionEntities.read(sessionFactory);
+		if (tables.isEmpty()) {
+			return;
+		}
 
-        MultiregionReport report;
-        try (Session session = sessionFactory.openSession()) {
-            MultiregionState state = session.doReturningWork(connection ->
-                    MultiregionCheck.isCockroachDB(connection) ? MultiregionCheck.load(connection, tables) : null);
-            if (state == null) {
-                log.debug("CockroachDB multiregion check ({}) skipped: the database is not CockroachDB", MultiregionReport.SOURCE);
-                return;
-            }
-            report = MultiregionCheck.evaluate(state, tables);
-        } catch (RuntimeException ex) {
-            if (mode == Mode.VALIDATE) {
-                throw new IllegalStateException("CockroachDB multiregion check (" + MultiregionReport.SOURCE + ") could not read the database", ex);
-            }
-            log.warn("CockroachDB multiregion check ({}) could not read the database: {}", MultiregionReport.SOURCE, ex.getMessage());
-            return;
-        }
+		MultiregionReport report;
+		try (Session session = sessionFactory.openSession()) {
+			MultiregionState state = session.doReturningWork(connection -> MultiregionCheck.isCockroachDB(connection)
+					? MultiregionCheck.load(connection, tables) : null);
+			if (state == null) {
+				log.debug("CockroachDB multiregion check ({}) skipped: the database is not CockroachDB",
+						MultiregionReport.SOURCE);
+				return;
+			}
+			report = MultiregionCheck.evaluate(state, tables);
+		}
+		catch (RuntimeException ex) {
+			if (mode == Mode.VALIDATE) {
+				throw new IllegalStateException(
+						"CockroachDB multiregion check (" + MultiregionReport.SOURCE + ") could not read the database",
+						ex);
+			}
+			log.warn("CockroachDB multiregion check ({}) could not read the database: {}", MultiregionReport.SOURCE,
+					ex.getMessage());
+			return;
+		}
 
-        if (report.isEmpty()) {
-            log.debug("CockroachDB multiregion check ({}) passed for {} entities", MultiregionReport.SOURCE, tables.size());
-        } else if (mode == Mode.VALIDATE || report.hasContradictions()) {
-            throw new IllegalStateException(report.format(mode));
-        } else {
-            log.warn(report.format(mode));
-        }
-    }
+		if (report.isEmpty()) {
+			log.debug("CockroachDB multiregion check ({}) passed for {} entities", MultiregionReport.SOURCE,
+					tables.size());
+		}
+		else if (mode == Mode.VALIDATE || report.hasContradictions()) {
+			throw new IllegalStateException(report.format(mode));
+		}
+		else {
+			log.warn(report.format(mode));
+		}
+	}
+
 }

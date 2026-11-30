@@ -7,33 +7,34 @@ import jakarta.persistence.PrePersist;
 
 public class RegionalByRowListener {
 
-    @PrePersist
-    public void setRegionBeforePersist(Object entity) {
-        Class<?> clazz = entity.getClass();
-        RegionalByRow annotation = clazz.getAnnotation(RegionalByRow.class);
-        if (annotation == null) return;
+	@PrePersist
+	public void setRegionBeforePersist(Object entity) {
+		Class<?> clazz = entity.getClass();
+		RegionalByRow annotation = clazz.getAnnotation(RegionalByRow.class);
+		if (annotation == null)
+			return;
 
-        for (Field field : clazz.getDeclaredFields()) {
-            if (!field.isAnnotationPresent(CrdbRegion.class)) continue;
+		for (Field field : clazz.getDeclaredFields()) {
+			if (!field.isAnnotationPresent(CrdbRegion.class))
+				continue;
 
-            try {
-                field.setAccessible(true);
-                Object currentValue = field.get(entity);
-                if (currentValue != null && !currentValue.toString().isBlank()) {
-                    return;
-                }
+			try {
+				field.setAccessible(true);
+				Object currentValue = field.get(entity);
+				if (currentValue != null && !currentValue.toString().isBlank()) {
+					return;
+				}
 
-                String region = RegionContext.current()
-                        .filter(r -> !r.isBlank())
-                        .orElse(annotation.defaultRegion());
+				String region = RegionContext.current().filter(r -> !r.isBlank()).orElse(annotation.defaultRegion());
 
-                if (!region.isBlank()) {
-                    field.set(entity, region);
-                }
-            } catch (IllegalAccessException e) {
-                throw new RuntimeException(
-                        "Failed to set crdb_region on " + MultiregionEntities.className(clazz), e);
-            }
-        }
-    }
+				if (!region.isBlank()) {
+					field.set(entity, region);
+				}
+			}
+			catch (IllegalAccessException e) {
+				throw new RuntimeException("Failed to set crdb_region on " + MultiregionEntities.className(clazz), e);
+			}
+		}
+	}
+
 }

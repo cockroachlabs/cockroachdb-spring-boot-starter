@@ -17,92 +17,87 @@ import org.springframework.core.annotation.Order;
 @Order(Ordered.LOWEST_PRECEDENCE - 1)
 public class SemanticSearchAspect {
 
-    private final VectorSearchTemplate vectorSearchTemplate;
-    private final AIMetrics metrics;
+	private final VectorSearchTemplate vectorSearchTemplate;
 
-    public SemanticSearchAspect(VectorSearchTemplate vectorSearchTemplate,
-                                AIMetrics metrics) {
-        this.vectorSearchTemplate = vectorSearchTemplate;
-        this.metrics = metrics;
-    }
+	private final AIMetrics metrics;
 
-    @Around("@annotation(semanticSearch)")
-    public @Nullable Object around(ProceedingJoinPoint pjp,
-                         SemanticSearch semanticSearch) throws Throwable {
+	public SemanticSearchAspect(VectorSearchTemplate vectorSearchTemplate, AIMetrics metrics) {
+		this.vectorSearchTemplate = vectorSearchTemplate;
+		this.metrics = metrics;
+	}
 
-        float[] queryVector = extractQueryVector(pjp, semanticSearch.queryParam());
-        if (queryVector == null) {
-            return pjp.proceed();
-        }
+	@Around("@annotation(semanticSearch)")
+	public @Nullable Object around(ProceedingJoinPoint pjp, SemanticSearch semanticSearch) throws Throwable {
 
-        String filter = resolveFilter(semanticSearch.filter(), pjp);
-        if (semanticSearch.maxDistance() > 0) {
-            String distanceFilter = semanticSearch.vectorColumn() + " "
-                    + semanticSearch.metric().operator() + " '"
-                    + VectorSearchTemplate.toVectorLiteral(queryVector)
-                    + "'::vector < " + semanticSearch.maxDistance();
-            filter = filter.isBlank() ? distanceFilter
-                    : filter + " AND " + distanceFilter;
-        }
+		float[] queryVector = extractQueryVector(pjp, semanticSearch.queryParam());
+		if (queryVector == null) {
+			return pjp.proceed();
+		}
 
-        long start = System.nanoTime();
-        try {
-            List<VectorSearchResult<Object>> results = vectorSearchTemplate.search(
-                    semanticSearch.table(),
-                    semanticSearch.vectorColumn(),
-                    queryVector,
-                    semanticSearch.metric(),
-                    semanticSearch.limit(),
-                    List.of(semanticSearch.columns()),
-                    filter,
-                    semanticSearch.beamSize()
-            );
-            metrics.recordVectorSearch(start, results.size(), true);
-            return results;
-        } catch (Exception ex) {
-            metrics.recordVectorSearch(start, 0, false);
-            throw ex;
-        }
-    }
+		String filter = resolveFilter(semanticSearch.filter(), pjp);
+		if (semanticSearch.maxDistance() > 0) {
+			String distanceFilter = semanticSearch.vectorColumn() + " " + semanticSearch.metric().operator() + " '"
+					+ VectorSearchTemplate.toVectorLiteral(queryVector) + "'::vector < " + semanticSearch.maxDistance();
+			filter = filter.isBlank() ? distanceFilter : filter + " AND " + distanceFilter;
+		}
 
-    private float @Nullable [] extractQueryVector(ProceedingJoinPoint pjp, String paramName) {
-        MethodSignature sig = (MethodSignature) pjp.getSignature();
-        String[] paramNames = sig.getParameterNames();
-        Object[] args = pjp.getArgs();
+		long start = System.nanoTime();
+		try {
+			List<VectorSearchResult<Object>> results = vectorSearchTemplate.search(semanticSearch.table(),
+					semanticSearch.vectorColumn(), queryVector, semanticSearch.metric(), semanticSearch.limit(),
+					List.of(semanticSearch.columns()), filter, semanticSearch.beamSize());
+			metrics.recordVectorSearch(start, results.size(), true);
+			return results;
+		}
+		catch (Exception ex) {
+			metrics.recordVectorSearch(start, 0, false);
+			throw ex;
+		}
+	}
 
-        for (int i = 0; i < paramNames.length; i++) {
-            if (paramName.equals(paramNames[i]) && args[i] instanceof float[] vec) {
-                return vec;
-            }
-        }
-        return null;
-    }
+	private float @Nullable [] extractQueryVector(ProceedingJoinPoint pjp, String paramName) {
+		MethodSignature sig = (MethodSignature) pjp.getSignature();
+		String[] paramNames = sig.getParameterNames();
+		Object[] args = pjp.getArgs();
 
-    private String resolveFilter(String filterTemplate, ProceedingJoinPoint pjp) {
-        if (filterTemplate.isBlank()) {
-            return "";
-        }
+		for (int i = 0; i < paramNames.length; i++) {
+			if (paramName.equals(paramNames[i]) && args[i] instanceof float[] vec) {
+				return vec;
+			}
+		}
+		return null;
+	}
 
-        MethodSignature sig = (MethodSignature) pjp.getSignature();
-        String[] paramNames = sig.getParameterNames();
-        Object[] args = pjp.getArgs();
+	private String resolveFilter(String filterTemplate, ProceedingJoinPoint pjp) {
+		if (filterTemplate.isBlank()) {
+			return "";
+		}
 
-        String resolved = filterTemplate;
-        for (int i = 0; i < paramNames.length; i++) {
-            if (args[i] instanceof float[]) continue;
-            String placeholder = ":" + paramNames[i];
-            if (resolved.contains(placeholder)) {
-                String value = formatValue(args[i]);
-                resolved = resolved.replace(placeholder, value);
-            }
-        }
-        return resolved;
-    }
+		MethodSignature sig = (MethodSignature) pjp.getSignature();
+		String[] paramNames = sig.getParameterNames();
+		Object[] args = pjp.getArgs();
 
-    private String formatValue(@Nullable Object value) {
-        if (value == null) return "NULL";
-        if (value instanceof Number) return value.toString();
-        if (value instanceof Boolean) return value.toString();
-        return "'" + value.toString().replace("'", "''") + "'";
-    }
+		String resolved = filterTemplate;
+		for (int i = 0; i < paramNames.length; i++) {
+			if (args[i] instanceof float[])
+				continue;
+			String placeholder = ":" + paramNames[i];
+			if (resolved.contains(placeholder)) {
+				String value = formatValue(args[i]);
+				resolved = resolved.replace(placeholder, value);
+			}
+		}
+		return resolved;
+	}
+
+	private String formatValue(@Nullable Object value) {
+		if (value == null)
+			return "NULL";
+		if (value instanceof Number)
+			return value.toString();
+		if (value instanceof Boolean)
+			return value.toString();
+		return "'" + value.toString().replace("'", "''") + "'";
+	}
+
 }

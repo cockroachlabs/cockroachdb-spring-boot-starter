@@ -67,130 +67,80 @@ import org.springframework.aot.hint.RuntimeHintsRegistrar;
 /**
  * Registers GraalVM native image hints for all CockroachDB starter components.
  *
- * <p>Covers: annotations (reflection), AOP aspects (proxies), CDC DTOs
- * (serialization), configuration properties (binding), and template classes.
+ * <p>
+ * Covers: annotations (reflection), AOP aspects (proxies), CDC DTOs (serialization),
+ * configuration properties (binding), and template classes.
  */
 public class CockroachDBRuntimeHints implements RuntimeHintsRegistrar {
 
-    private static final Set<Class<?>> ANNOTATIONS = Set.of(
-            CockroachDBTransactional.class,
-            EnableCockroachDBTransactionManagement.class,
-            FollowerRead.class,
-            RegionalByRow.class,
-            GlobalTable.class,
-            CrdbRegion.class,
-            ComputedColumn.class,
-            CockroachDBCDC.class,
-            VectorSearch.class,
-            SemanticSearch.class,
-            VectorColumn.class
-    );
+	private static final Set<Class<?>> ANNOTATIONS = Set.of(CockroachDBTransactional.class,
+			EnableCockroachDBTransactionManagement.class, FollowerRead.class, RegionalByRow.class, GlobalTable.class,
+			CrdbRegion.class, ComputedColumn.class, CockroachDBCDC.class, VectorSearch.class, SemanticSearch.class,
+			VectorColumn.class);
 
-    private static final Set<Class<?>> ASPECTS = Set.of(
-            FollowerReadAspect.class,
-            VectorSearchAspect.class,
-            SemanticSearchAspect.class
-    );
+	private static final Set<Class<?>> ASPECTS = Set.of(FollowerReadAspect.class, VectorSearchAspect.class,
+			SemanticSearchAspect.class);
 
-    private static final Set<Class<?>> CDC_DTOS = Set.of(
-            CDCEnvelope.class,
-            CDCEvent.class,
-            CDCPayload.class,
-            CDCOperationType.class
-    );
+	private static final Set<Class<?>> CDC_DTOS = Set.of(CDCEnvelope.class, CDCEvent.class, CDCPayload.class,
+			CDCOperationType.class);
 
-    private static final Set<Class<?>> SERVICES = Set.of(
-            CockroachDBTransactionTemplate.class,
-            CockroachDBTransactionOperations.class,
-            CockroachDBTransactionAdvisor.class,
-            CockroachDBTransactionManagementConfiguration.class,
-            CockroachDBRegions.class,
-            SerializationRetry.class,
-            RetrySettings.class,
-            CockroachDBMetrics.class,
-            CockroachDBMetrics.InMemory.class,
-            CockroachDBProperties.class,
-            CockroachDBProperties.Retry.class,
-            CockroachDBProperties.Region.class,
-            CockroachDBProperties.Multiregion.class,
-            CockroachDBProperties.Multiregion.Mode.class,
-            VectorSearchTemplate.class,
-            VectorSearchResult.class,
-            DistanceMetric.class,
-            AIMetrics.class,
-            CDCMetrics.class,
-            CDCHandlerRegistry.class,
-            CDCMethodInvoker.class,
-            CDCWebhookController.class,
-            ComputedColumnHelper.class,
-            CockroachDBConcurrencyRunner.class,
-            RegionContext.class,
-            RegionResolver.class,
-            RegionalByRowListener.class
-    );
+	private static final Set<Class<?>> SERVICES = Set.of(CockroachDBTransactionTemplate.class,
+			CockroachDBTransactionOperations.class, CockroachDBTransactionAdvisor.class,
+			CockroachDBTransactionManagementConfiguration.class, CockroachDBRegions.class, SerializationRetry.class,
+			RetrySettings.class, CockroachDBMetrics.class, CockroachDBMetrics.InMemory.class,
+			CockroachDBProperties.class, CockroachDBProperties.Retry.class, CockroachDBProperties.Region.class,
+			CockroachDBProperties.Multiregion.class, CockroachDBProperties.Multiregion.Mode.class,
+			VectorSearchTemplate.class, VectorSearchResult.class, DistanceMetric.class, AIMetrics.class,
+			CDCMetrics.class, CDCHandlerRegistry.class, CDCMethodInvoker.class, CDCWebhookController.class,
+			ComputedColumnHelper.class, CockroachDBConcurrencyRunner.class, RegionContext.class, RegionResolver.class,
+			RegionalByRowListener.class);
 
-    private static final Set<Class<?>> CONTINUUM = Set.of(
-            // annotations
-            VirtualCluster.class,
-            Workload.class,
-            Workload.Priority.class,
-            AgentTool.class,
-            // aspect
-            VirtualClusterAspect.class,
-            // vCluster + Plenum
-            VirtualClusterContext.class,
-            StorageInsights.class,
-            TableStorage.class,
-            // Aegis
-            AegisClient.class,
-            SimulatedAegisClient.class,
-            HttpAegisClient.class,
-            AegisExhaust.class,
-            Finding.class,
-            Recommendation.class,
-            AppEvent.class,
-            // agent / MCP
-            CrdbAgent.class,
-            ToolRegistry.class,
-            ToolDescriptor.class,
-            CrdbOpsTools.class,
-            // properties
-            CockroachDBContinuumProperties.class,
-            CockroachDBContinuumProperties.Aegis.class,
-            CockroachDBContinuumProperties.Agent.class
-    );
+	private static final Set<Class<?>> CONTINUUM = Set.of(
+			// annotations
+			VirtualCluster.class, Workload.class, Workload.Priority.class, AgentTool.class,
+			// aspect
+			VirtualClusterAspect.class,
+			// vCluster + Plenum
+			VirtualClusterContext.class, StorageInsights.class, TableStorage.class,
+			// Aegis
+			AegisClient.class, SimulatedAegisClient.class, HttpAegisClient.class, AegisExhaust.class, Finding.class,
+			Recommendation.class, AppEvent.class,
+			// agent / MCP
+			CrdbAgent.class, ToolRegistry.class, ToolDescriptor.class, CrdbOpsTools.class,
+			// properties
+			CockroachDBContinuumProperties.class, CockroachDBContinuumProperties.Aegis.class,
+			CockroachDBContinuumProperties.Agent.class);
 
-    @Override
-    public void registerHints(RuntimeHints hints, @Nullable ClassLoader classLoader) {
-        var reflection = hints.reflection();
+	@Override
+	public void registerHints(RuntimeHints hints, @Nullable ClassLoader classLoader) {
+		var reflection = hints.reflection();
 
-        for (var clazz : ANNOTATIONS) {
-            reflection.registerType(clazz, MemberCategory.values());
-        }
+		for (var clazz : ANNOTATIONS) {
+			reflection.registerType(clazz, MemberCategory.values());
+		}
 
-        for (var clazz : ASPECTS) {
-            reflection.registerType(clazz, MemberCategory.values());
-        }
+		for (var clazz : ASPECTS) {
+			reflection.registerType(clazz, MemberCategory.values());
+		}
 
-        for (var clazz : CDC_DTOS) {
-            reflection.registerType(clazz,
-                    MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
-                    MemberCategory.INVOKE_DECLARED_METHODS,
-                    MemberCategory.DECLARED_FIELDS);
-        }
+		for (var clazz : CDC_DTOS) {
+			reflection.registerType(clazz, MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
+					MemberCategory.INVOKE_DECLARED_METHODS, MemberCategory.DECLARED_FIELDS);
+		}
 
-        for (var clazz : SERVICES) {
-            reflection.registerType(clazz, MemberCategory.values());
-        }
+		for (var clazz : SERVICES) {
+			reflection.registerType(clazz, MemberCategory.values());
+		}
 
-        for (var clazz : CONTINUUM) {
-            reflection.registerType(clazz, MemberCategory.values());
-        }
+		for (var clazz : CONTINUUM) {
+			reflection.registerType(clazz, MemberCategory.values());
+		}
 
-        hints.proxies()
-                .registerJdkProxy(RegionResolver.class)
-                .registerJdkProxy(CockroachDBMetrics.class)
-                .registerJdkProxy(CDCMetrics.class)
-                .registerJdkProxy(AIMetrics.class);
-    }
+		hints.proxies()
+			.registerJdkProxy(RegionResolver.class)
+			.registerJdkProxy(CockroachDBMetrics.class)
+			.registerJdkProxy(CDCMetrics.class)
+			.registerJdkProxy(AIMetrics.class);
+	}
+
 }

@@ -18,27 +18,24 @@ import org.springframework.context.annotation.Bean;
 @ConditionalOnProperty(prefix = "cockroachdb.cdc", name = "enabled", havingValue = "true")
 public class CockroachDBCDCJacksonAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean
-    public CDCMethodInvoker cdcMethodInvoker(ObjectMapper objectMapper) {
-        return new CDCMethodInvoker(objectMapper);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public CDCMethodInvoker cdcMethodInvoker(ObjectMapper objectMapper) {
+		return new CDCMethodInvoker(objectMapper);
+	}
 
-    @Bean
-    @ConditionalOnWebApplication
-    @ConditionalOnMissingBean
-    public CDCWebhookController cdcWebhookController(
-            CDCHandlerRegistry registry,
-            CDCMethodInvoker invoker,
-            CockroachDBCDCProperties properties,
-            ObjectMapper objectMapper,
-            CDCMetrics metrics) {
-        return new CDCWebhookController(registry, invoker, properties, objectMapper, metrics);
-    }
+	@Bean
+	@ConditionalOnWebApplication
+	@ConditionalOnMissingBean
+	public CDCWebhookController cdcWebhookController(CDCHandlerRegistry registry, CDCMethodInvoker invoker,
+			CockroachDBCDCProperties properties, ObjectMapper objectMapper, CDCMetrics metrics) {
+		return new CDCWebhookController(registry, invoker, properties, objectMapper, metrics);
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    public CDCTestHarness cdcTestHarness(CDCHandlerRegistry registry, CDCMethodInvoker invoker) {
-        return new CDCTestHarness(registry, invoker);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public CDCTestHarness cdcTestHarness(CDCHandlerRegistry registry, CDCMethodInvoker invoker) {
+		return new CDCTestHarness(registry, invoker);
+	}
+
 }

@@ -97,14 +97,14 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#generateDDL(java.lang.String,java.lang.Class)" class="member-name-link">generateDDL</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tableName,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;entityClass)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Generate <code>ALTER TABLE ADD COLUMN ... AS (expr) STORED</code> DDL
-for all <a href="../annotation/ComputedColumn.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@ComputedColumn</code></a>-annotated fields.</div>
+<div class="block">Generate <code>ALTER TABLE ADD COLUMN ... AS (expr) STORED</code> DDL for all
+<a href="../annotation/ComputedColumn.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@ComputedColumn</code></a>-annotated fields.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#validate(java.lang.Class)" class="member-name-link">validate</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;entityClass)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Validate that all <a href="../annotation/ComputedColumn.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@ComputedColumn</code></a> annotations
-on the given class use <code>stored = true</code>.</div>
+<div class="block">Validate that all <a href="../annotation/ComputedColumn.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@ComputedColumn</code></a> annotations on the given
+class use <code>stored = true</code>.</div>
 </div>
 </div>
 </div>
@@ -129,8 +129,8 @@ on the given class use <code>stored = true</code>.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">generateDDL</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tableName,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;entityClass)</span></div>
-<div class="block">Generate <code>ALTER TABLE ADD COLUMN ... AS (expr) STORED</code> DDL
-for all <a href="../annotation/ComputedColumn.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@ComputedColumn</code></a>-annotated fields.</div>
+<div class="block">Generate <code>ALTER TABLE ADD COLUMN ... AS (expr) STORED</code> DDL for all
+<a href="../annotation/ComputedColumn.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@ComputedColumn</code></a>-annotated fields.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>tableName</code> - the SQL table name</dd>
@@ -148,8 +148,8 @@ for all <a href="../annotation/ComputedColumn.html" title="annotation interface 
 <h3>validate</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">validate</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;entityClass)</span></div>
-<div class="block">Validate that all <a href="../annotation/ComputedColumn.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@ComputedColumn</code></a> annotations
-on the given class use <code>stored = true</code>.</div>
+<div class="block">Validate that all <a href="../annotation/ComputedColumn.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@ComputedColumn</code></a> annotations on the given
+class use <code>stored = true</code>.</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if any field has <code>stored = false</code></dd>

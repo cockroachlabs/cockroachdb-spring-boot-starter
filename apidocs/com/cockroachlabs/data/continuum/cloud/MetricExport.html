@@ -79,9 +79,9 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Typed builders for the three metric-export sinks. Each returns a
 <a href="CloudClient.MetricExportConfig.html" title="class in com.cockroachlabs.data.continuum.cloud"><code>CloudClient.MetricExportConfig</code></a> ready to pass to
-<a href="CloudClient.html#configureMetricExport(java.lang.String,com.cockroachlabs.data.continuum.cloud.CloudClient.MetricExportConfig)"><code>CloudClient.configureMetricExport(String, MetricExportConfig)</code></a>, so callers
-don't have to remember the Cloud API's field names. The raw settings map remains
-available for sinks or fields not covered here (e.g. Azure Monitor).</div>
+<a href="CloudClient.html#configureMetricExport(java.lang.String,com.cockroachlabs.data.continuum.cloud.CloudClient.MetricExportConfig)"><code>CloudClient.configureMetricExport(String, MetricExportConfig)</code></a>, so callers don't
+have to remember the Cloud API's field names. The raw settings map remains available
+for sinks or fields not covered here (e.g. Azure Monitor).</div>
 </div>
 </section>
 <section class="summary">
@@ -150,8 +150,8 @@ available for sinks or fields not covered here (e.g. Azure Monitor).</div>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;logGroupName,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetRegion)</span></div>
 <div class="block">Builds an Amazon CloudWatch config. <code>roleArn</code> is the
-CockroachCloudMetricsExportRole ARN; <code>targetRegion</code> may be blank to use
-the cluster's region.</div>
+CockroachCloudMetricsExportRole ARN; <code>targetRegion</code> may be blank to use the
+cluster's region.</div>
 </div>
 </section>
 </li>

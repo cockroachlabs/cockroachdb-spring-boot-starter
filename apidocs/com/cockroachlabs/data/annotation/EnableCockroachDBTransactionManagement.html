@@ -75,19 +75,20 @@ loadScripts(document, 'script');</script>
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Documented.html" title="class or interface in java.lang.annotation" class="external-link">@Documented</a>
 @Import(<a href="../transaction/CockroachDBTransactionManagementConfiguration.html" title="class in com.cockroachlabs.data.transaction">CockroachDBTransactionManagementConfiguration</a>.class)
 </span><span class="modifiers">public @interface </span><span class="element-name type-name-label">EnableCockroachDBTransactionManagement</span></div>
-<div class="block">Enables CockroachDB's retry paradigm for transactional methods, the counterpart of Spring's
-<code>@EnableTransactionManagement</code>.
+<div class="block">Enables CockroachDB's retry paradigm for transactional methods, the counterpart of
+Spring's <code>@EnableTransactionManagement</code>.
 <p>
-Spring's <code>@EnableTransactionManagement</code> makes <code>@Transactional</code> start, commit and
-roll back transactions. This annotation adds what CockroachDB's SERIALIZABLE model needs on
-top: methods that fail with SQLSTATE <code>40001</code> are retried in a fresh transaction, and
-transactions they begin are bound to the resolved region. It works only together with Spring's
-transaction management, whose advisor it wraps.
+Spring's <code>@EnableTransactionManagement</code> makes <code>@Transactional</code> start,
+commit and roll back transactions. This annotation adds what CockroachDB's SERIALIZABLE
+model needs on top: methods that fail with SQLSTATE <code>40001</code> are retried in a
+fresh transaction, and transactions they begin are bound to the resolved region. It
+works only together with Spring's transaction management, whose advisor it wraps.
 <p>
-<b>You don't usually need it.</b> Just as Spring Boot applies <code>@EnableTransactionManagement</code>
-for you, the starter's auto-configuration applies this annotation with its defaults whenever
-Spring's transaction management is on. Declare it yourself on a <code>@Configuration</code> class to
-change the defaults, such as the <a href="#order()"><code>order()</code></a>; the auto-configuration then backs off.
+<b>You don't usually need it.</b> Just as Spring Boot applies
+<code>@EnableTransactionManagement</code> for you, the starter's auto-configuration applies
+this annotation with its defaults whenever Spring's transaction management is on.
+Declare it yourself on a <code>@Configuration</code> class to change the defaults, such as
+the <a href="#order()"><code>order()</code></a>; the auto-configuration then backs off.
 <p>
 Which methods are retried, and with which settings, is controlled by
 <code>@CockroachDBTransactional</code> and the <code>cockroachdb.retry.*</code> properties.</div>
@@ -126,9 +127,10 @@ Which methods are retried, and with which settings, is controlled by
 <h3>order</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">order</span></div>
-<div class="block">Order of the retry advisor. It must run outside Spring's transaction advisor, so it must be
-lower (higher precedence) than <code>@EnableTransactionManagement</code>'s order, which defaults
-to <code>Ordered.LOWEST_PRECEDENCE</code>. Startup fails if it isn't.</div>
+<div class="block">Order of the retry advisor. It must run outside Spring's transaction advisor, so it
+must be lower (higher precedence) than <code>@EnableTransactionManagement</code>'s
+order, which defaults to <code>Ordered.LOWEST_PRECEDENCE</code>. Startup fails if it
+isn't.</div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>2147483645</code></dd>

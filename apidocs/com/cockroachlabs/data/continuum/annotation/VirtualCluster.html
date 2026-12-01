@@ -74,15 +74,17 @@ loadScripts(document, 'script');</script>
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Retention.html" title="class or interface in java.lang.annotation" class="external-link">@Retention</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/RetentionPolicy.html#RUNTIME" title="class or interface in java.lang.annotation" class="external-link">RUNTIME</a>)
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Documented.html" title="class or interface in java.lang.annotation" class="external-link">@Documented</a>
 </span><span class="modifiers">public @interface </span><span class="element-name type-name-label">VirtualCluster</span></div>
-<div class="block">Tags the annotated method's work for a Cockroach vCluster so it is isolated on
-shared capacity. The vCluster name is applied as <code>SET LOCAL
-application_name</code> for the transaction, so the workload is attributable in the
-DB Console and logs.
+<div class="block">Tags the annotated method's work for a Cockroach vCluster so it is isolated on shared
+capacity. The vCluster name is applied as <code>SET LOCAL
+application_name</code> for the transaction, so the workload is attributable in the DB
+Console and logs.
 
-<p>Combine with <a href="Workload.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>Workload</code></a> to also assign a priority/QoS class.
+<p>
+Combine with <a href="Workload.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>Workload</code></a> to also assign a priority/QoS class.
 
-<p><b>Scope (v1):</b> workload <em>tagging</em>. Routing to a distinct vCluster
-endpoint is platform-dependent and is not performed by the starter.</div>
+<p>
+<b>Scope (v1):</b> workload <em>tagging</em>. Routing to a distinct vCluster endpoint
+is platform-dependent and is not performed by the starter.</div>
 </div>
 </section>
 <section class="summary">

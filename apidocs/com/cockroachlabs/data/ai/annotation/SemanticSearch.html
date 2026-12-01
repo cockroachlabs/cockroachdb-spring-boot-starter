@@ -243,9 +243,9 @@ loadScripts(document, 'script');</script>
 <h3>filter</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">filter</span></div>
-<div class="block">SQL WHERE clause for structured filtering (appended after vector search).
-Supports Spring Expression Language (SpEL) with method parameter references.
-Example: <code>"category = :category AND active = true"</code></div>
+<div class="block">SQL WHERE clause for structured filtering (appended after vector search). Supports
+Spring Expression Language (SpEL) with method parameter references. Example:
+<code>"category = :category AND active = true"</code></div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>""</code></dd>
@@ -297,8 +297,8 @@ Example: <code>"category = :category AND active = true"</code></div>
 <h3>maxDistance</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">maxDistance</span></div>
-<div class="block">Maximum distance threshold — results farther than this are excluded.
-A value <code>&lt;= 0</code> disables the threshold.</div>
+<div class="block">Maximum distance threshold — results farther than this are excluded. A value
+<code>&lt;= 0</code> disables the threshold.</div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>0.0</code></dd>
@@ -313,9 +313,9 @@ A value <code>&lt;= 0</code> disables the threshold.</div>
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">prefixColumns</span></div>
 <div class="block">Prefix columns for the vector index (CockroachDB v26.2+).
 <p>
-Prefix columns enable pre-filtering in the vector index itself,
-avoiding a full scan. They must appear before the vector column
-in the <code>CREATE VECTOR INDEX</code> statement.
+Prefix columns enable pre-filtering in the vector index itself, avoiding a full
+scan. They must appear before the vector column in the <code>CREATE VECTOR INDEX</code>
+statement.
 <p>
 Example: <code>prefixColumns = {"tenant_id"}</code> generates:
 <pre>CREATE VECTOR INDEX ON table (tenant_id, embedding vector_cosine_ops)</pre></div>

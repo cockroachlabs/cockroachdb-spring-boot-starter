@@ -85,10 +85,11 @@ extends org.springframework.transaction.support.TransactionOperations</span></di
 <div class="block">The operations of <a href="CockroachDBTransactionTemplate.html" title="class in com.cockroachlabs.data.template"><code>CockroachDBTransactionTemplate</code></a>, in the same way that
 <code>TransactionOperations</code> holds the operations of <code>TransactionTemplate</code>.
 <p>
-Implementations run each callback in a transaction and retry it, in a fresh transaction,
-when CockroachDB reports a serialization conflict (SQLSTATE <code>40001</code>). Inject this
-interface where code only needs to run transactions; configuration (isolation, retry
-settings, ...) stays on <a href="CockroachDBTransactionTemplate.html" title="class in com.cockroachlabs.data.template"><code>CockroachDBTransactionTemplate</code></a>.</div>
+Implementations run each callback in a transaction and retry it, in a fresh
+transaction, when CockroachDB reports a serialization conflict (SQLSTATE
+<code>40001</code>). Inject this interface where code only needs to run transactions;
+configuration (isolation, retry settings, ...) stays on
+<a href="CockroachDBTransactionTemplate.html" title="class in com.cockroachlabs.data.template"><code>CockroachDBTransactionTemplate</code></a>.</div>
 </div>
 </section>
 <section class="summary">
@@ -113,15 +114,15 @@ settings, ...) stays on <a href="CockroachDBTransactionTemplate.html" title="cla
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#executeWithoutResult(java.lang.Runnable)" class="member-name-link">executeWithoutResult</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;action)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Like <code>TransactionOperations.executeWithoutResult(java.util.function.Consumer)</code>, for a callback that
-doesn't need the <code>TransactionStatus</code>.</div>
+<div class="block">Like <code>TransactionOperations.executeWithoutResult(java.util.function.Consumer)</code>, for a callback
+that doesn't need the <code>TransactionStatus</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="CockroachDBTransactionOperations.html" title="interface in com.cockroachlabs.data.template">CockroachDBTransactionOperations</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#inRegion(java.lang.String)" class="member-name-link">inRegion</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;region)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Operations that bind <code>region</code> to each transaction they begin, so new REGIONAL BY ROW
-entities are homed to it, overriding <code>RegionContext</code>, the <code>RegionResolver</code> and the
-default region.</div>
+<div class="block">Operations that bind <code>region</code> to each transaction they begin, so new REGIONAL
+BY ROW entities are homed to it, overriding <code>RegionContext</code>, the
+<code>RegionResolver</code> and the default region.</div>
 </div>
 </div>
 </div>
@@ -155,8 +156,8 @@ default region.</div>
 <h3>executeWithoutResult</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">executeWithoutResult</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;action)</span></div>
-<div class="block">Like <code>TransactionOperations.executeWithoutResult(java.util.function.Consumer)</code>, for a callback that
-doesn't need the <code>TransactionStatus</code>.</div>
+<div class="block">Like <code>TransactionOperations.executeWithoutResult(java.util.function.Consumer)</code>, for a callback
+that doesn't need the <code>TransactionStatus</code>.</div>
 </div>
 </section>
 </li>
@@ -165,9 +166,9 @@ doesn't need the <code>TransactionStatus</code>.</div>
 <h3>inRegion</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="CockroachDBTransactionOperations.html" title="interface in com.cockroachlabs.data.template">CockroachDBTransactionOperations</a></span>&nbsp;<span class="element-name">inRegion</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;region)</span></div>
-<div class="block">Operations that bind <code>region</code> to each transaction they begin, so new REGIONAL BY ROW
-entities are homed to it, overriding <code>RegionContext</code>, the <code>RegionResolver</code> and the
-default region. This instance is not changed.</div>
+<div class="block">Operations that bind <code>region</code> to each transaction they begin, so new REGIONAL
+BY ROW entities are homed to it, overriding <code>RegionContext</code>, the
+<code>RegionResolver</code> and the default region. This instance is not changed.</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the region is malformed or not allowed</dd>

@@ -76,10 +76,10 @@ loadScripts(document, 'script');</script>
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Retention.html" title="class or interface in java.lang.annotation" class="external-link">@Retention</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/RetentionPolicy.html#RUNTIME" title="class or interface in java.lang.annotation" class="external-link">RUNTIME</a>)
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Documented.html" title="class or interface in java.lang.annotation" class="external-link">@Documented</a>
 </span><span class="modifiers">public @interface </span><span class="element-name type-name-label">ComputedColumn</span></div>
-<div class="block">Marks a field as a CockroachDB computed (generated) column.
-CockroachDB requires computed columns to be STORED.
+<div class="block">Marks a field as a CockroachDB computed (generated) column. CockroachDB requires
+computed columns to be STORED.
 
-<pre><code>@ComputedColumn(expression = "price * quantity")
+<pre><code>&amp;#64;ComputedColumn(expression = "price * quantity")
 private Integer total;
 </code></pre></div>
 </div>

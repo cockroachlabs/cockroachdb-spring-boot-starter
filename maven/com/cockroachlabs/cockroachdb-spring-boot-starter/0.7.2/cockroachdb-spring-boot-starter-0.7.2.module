@@ -71,11 +71,11 @@
         {
           "name": "cockroachdb-spring-boot-starter-0.7.2.jar",
           "url": "cockroachdb-spring-boot-starter-0.7.2.jar",
-          "size": 273167,
-          "sha512": "1a1d46dae8fd189443a6e823b819e2d9dd8f4d98a84314c8930f9773c56e578b90563c1cca6350a4dc0ac3c93b57296913b1379168e01d2f5dcdd753d46c8cf4",
-          "sha256": "175ae4cd59250d0b59db7131ebaca9e5d610d3e5f592b30dad509ce731abd91e",
-          "sha1": "d7f8039ba6a64f6d4d23be807a6ee5391f212ed2",
-          "md5": "4b96457340782107e59f5330d436ecb1"
+          "size": 273023,
+          "sha512": "bc4c919efee154bbc39840b9dea55547a648c4f45eeb4868c39aaa8867774db74b3b440291934fb83eeb9704defa5e5f788a04e8c475b800733801481a68546c",
+          "sha256": "ea6193a9136a1ec4400d70ef16c0907ac1f0068df6e3eb84a67b5f6f658c3429",
+          "sha1": "da3fd16f02877a710f64d1f029b5734779f6f740",
+          "md5": "3fa07a2105df46b8de6ba61b7fa3fb20"
         }
       ]
     },
@@ -143,11 +143,11 @@
         {
           "name": "cockroachdb-spring-boot-starter-0.7.2.jar",
           "url": "cockroachdb-spring-boot-starter-0.7.2.jar",
-          "size": 273167,
-          "sha512": "1a1d46dae8fd189443a6e823b819e2d9dd8f4d98a84314c8930f9773c56e578b90563c1cca6350a4dc0ac3c93b57296913b1379168e01d2f5dcdd753d46c8cf4",
-          "sha256": "175ae4cd59250d0b59db7131ebaca9e5d610d3e5f592b30dad509ce731abd91e",
-          "sha1": "d7f8039ba6a64f6d4d23be807a6ee5391f212ed2",
-          "md5": "4b96457340782107e59f5330d436ecb1"
+          "size": 273023,
+          "sha512": "bc4c919efee154bbc39840b9dea55547a648c4f45eeb4868c39aaa8867774db74b3b440291934fb83eeb9704defa5e5f788a04e8c475b800733801481a68546c",
+          "sha256": "ea6193a9136a1ec4400d70ef16c0907ac1f0068df6e3eb84a67b5f6f658c3429",
+          "sha1": "da3fd16f02877a710f64d1f029b5734779f6f740",
+          "md5": "3fa07a2105df46b8de6ba61b7fa3fb20"
         }
       ]
     },
@@ -163,11 +163,11 @@
         {
           "name": "cockroachdb-spring-boot-starter-0.7.2-sources.jar",
           "url": "cockroachdb-spring-boot-starter-0.7.2-sources.jar",
-          "size": 132695,
-          "sha512": "26c1f9dc87719a2ad44d36c5251ae23768103c79126e3d5592d3683d9d50851a9d6222b2a41114df7cfd400f959ac6de8b8599fe91e06a37e2b826c91571f217",
-          "sha256": "2d1e36c8f7d159823cca40a1f4212a72c213603cda35990ecfa97b37bee02329",
-          "sha1": "7d6f4375b851cbca139e14fe1992b5dd619f008b",
-          "md5": "762ff37fedfe2705600f75bc82e04099"
+          "size": 130967,
+          "sha512": "13efd1f32aaba9a35cf996374c8c183b3256dce44acdce95c674bff4c4619c055b6c58b3e9cbf573abe2be801c1c8b91ef28ae9fbf697d93d1db5785ef4e23ee",
+          "sha256": "d02206fdb1f3557c8f39065da5c09bafdc2aea2e189834fc1a83559505a7edca",
+          "sha1": "860e6d58cde48c5c785148bb860d922e7d078e1c",
+          "md5": "cf76a0e71c331139b5067d62bfb24d30"
         }
       ]
     },
@@ -183,11 +183,11 @@
         {
           "name": "cockroachdb-spring-boot-starter-0.7.2-javadoc.jar",
           "url": "cockroachdb-spring-boot-starter-0.7.2-javadoc.jar",
-          "size": 4768990,
-          "sha512": "5008161c79fe8239ce2cf8457c89bca9280a4a63b29b58a1765e3d8a65f4104ae606f7dc2b4a5a9003e56ab74008e492f9a46f2b15b5074a1e2f7a83a2355138",
-          "sha256": "e9478355d3d6bea3de95d953e384e8998e08da24d704888ad91fa0d2dd2c0423",
-          "sha1": "58558d200566a96ba2960409a7bb45d1de66dceb",
-          "md5": "7ca6f208179bd2863f2365be6f096215"
+          "size": 4769058,
+          "sha512": "d1e31462bfe0d56c27920ab15358c34f05be9f0198340130ae22d328c14a1199f806fd8fc5aa75c0ff099c46dd5ddeda883cf7dcb2b1ccdcd3705ce14dd19c20",
+          "sha256": "09db926e50975bf7789d847501c26f2ec69fd55187ef95e34144eea15a6eda33",
+          "sha1": "d0404906fab0db40ec05e6d8c272c252ba683889",
+          "md5": "3be702de082bebdcce30bed9454a24e6"
         }
       ]
     }

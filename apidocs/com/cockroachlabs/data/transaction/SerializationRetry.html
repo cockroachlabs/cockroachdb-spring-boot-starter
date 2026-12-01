@@ -83,13 +83,14 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">SerializationRetry</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The one retry loop behind <code>@CockroachDBTransactional</code>, retried <code>@Transactional</code>
-methods and <code>CockroachDBTransactionTemplate</code>.
+<div class="block">The one retry loop behind <code>@CockroachDBTransactional</code>, retried
+<code>@Transactional</code> methods and <code>CockroachDBTransactionTemplate</code>.
 <p>
-Each attempt must run in its own transaction. An attempt is retried when it fails with an
-exception whose cause chain contains a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/SQLException.html" title="class or interface in java.sql" class="external-link"><code>SQLException</code></a> with SQLSTATE <code>40001</code>,
-whatever wraps it (<code>CannotAcquireLockException</code> under JDBC, <code>JpaSystemException</code>
-or <code>TransactionSystemException</code> under JPA). Any other exception is rethrown at once.</div>
+Each attempt must run in its own transaction. An attempt is retried when it fails with
+an exception whose cause chain contains a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/SQLException.html" title="class or interface in java.sql" class="external-link"><code>SQLException</code></a> with SQLSTATE
+<code>40001</code>, whatever wraps it (<code>CannotAcquireLockException</code> under JDBC,
+<code>JpaSystemException</code> or <code>TransactionSystemException</code> under JPA). Any other
+exception is rethrown at once.</div>
 </div>
 </section>
 <section class="summary">
@@ -199,8 +200,8 @@ or <code>TransactionSystemException</code> under JPA). Any other exception is re
  <a href="SerializationRetry.Attempt.html" title="interface in com.cockroachlabs.data.transaction">SerializationRetry.Attempt</a>&lt;T&gt;&nbsp;attempt)</span>
                                        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a></span></div>
 <div class="block">Runs <code>attempt</code>, retrying it with backoff while it fails with SQLSTATE
-<code>40001</code>, up to <code>settings.maxRetries()</code> times. Records the outcome in the
-transaction metrics.</div>
+<code>40001</code>, up to <code>settings.maxRetries()</code> times. Records the outcome in
+the transaction metrics.</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a></code></dd>

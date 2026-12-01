@@ -140,8 +140,8 @@ loadScripts(document, 'script');</script>
 <h3>endpoint</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">endpoint</span></div>
-<div class="block">Webhook endpoint path relative to the CDC base path.
-Example: "/orders" registers at {basePath}/orders.</div>
+<div class="block">Webhook endpoint path relative to the CDC base path. Example: "/orders" registers
+at {basePath}/orders.</div>
 </div>
 </section>
 </li>
@@ -150,8 +150,8 @@ Example: "/orders" registers at {basePath}/orders.</div>
 <h3>table</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">table</span></div>
-<div class="block">Source table name. Used by ChangefeedFactory when creating changefeeds.
-If empty, inferred from the method's entity type via JPA @Table or class name.</div>
+<div class="block">Source table name. Used by ChangefeedFactory when creating changefeeds. If empty,
+inferred from the method's entity type via JPA @Table or class name.</div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>""</code></dd>
@@ -178,8 +178,8 @@ The method's parameter type should be a DTO matching the projected columns.</div
 <h3>operations</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="../CDCOperationType.html" title="enum class in com.cockroachlabs.data.cdc">CDCOperationType</a>[]</span>&nbsp;<span class="element-name">operations</span></div>
-<div class="block">Filter which operations this handler processes.
-Default: all operations (INSERT, UPDATE, DELETE).</div>
+<div class="block">Filter which operations this handler processes. Default: all operations (INSERT,
+UPDATE, DELETE).</div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>{}</code></dd>

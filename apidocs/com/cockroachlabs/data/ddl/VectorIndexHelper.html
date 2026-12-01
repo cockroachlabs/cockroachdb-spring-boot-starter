@@ -81,11 +81,13 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Generates CockroachDB v26.2+ <code>CREATE VECTOR INDEX</code> DDL.
 <p>
-In CockroachDB v26.2, the legacy <code>CREATE INDEX ... USING cspann</code> syntax
-is replaced by the dedicated <code>CREATE VECTOR INDEX</code> statement, which
-supports prefix columns for pre-filtered vector searches.
+In CockroachDB v26.2, the legacy <code>CREATE INDEX ... USING cspann</code> syntax is
+replaced by the dedicated <code>CREATE VECTOR INDEX</code> statement, which supports prefix
+columns for pre-filtered vector searches.
 
-<p><strong>Migration from v24.x / v25.x:</strong></p>
+<p>
+<strong>Migration from v24.x / v25.x:</strong>
+</p>
 <pre>
 -- Old (v24.x/v25.x):
 CREATE INDEX idx ON docs USING cspann (embedding vector_cosine_ops);
@@ -176,7 +178,8 @@ CREATE VECTOR INDEX idx ON docs (tenant_id, embedding vector_cosine_ops);
 <dd><code>tableName</code> - the table containing the vector column</dd>
 <dd><code>vectorColumn</code> - the column holding VECTOR data</dd>
 <dd><code>metric</code> - the distance metric (determines the opclass)</dd>
-<dd><code>prefixColumns</code> - optional prefix columns for pre-filtering (may be empty or <code>null</code>)</dd>
+<dd><code>prefixColumns</code> - optional prefix columns for pre-filtering (may be empty or
+<code>null</code>)</dd>
 <dt>Returns:</dt>
 <dd>the DDL statement</dd>
 </dl>

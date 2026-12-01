@@ -90,15 +90,16 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">HttpCloudClient</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="CloudClient.html" title="interface in com.cockroachlabs.data.continuum.cloud">CloudClient</a></span></div>
-<div class="block">HTTP-backed <a href="CloudClient.html" title="interface in com.cockroachlabs.data.continuum.cloud"><code>CloudClient</code></a> that talks to the real CockroachDB Cloud API
-using a service-account Bearer token.
+<div class="block">HTTP-backed <a href="CloudClient.html" title="interface in com.cockroachlabs.data.continuum.cloud"><code>CloudClient</code></a> that talks to the real CockroachDB Cloud API using a
+service-account Bearer token.
 
-<p>To stay independent of the host application's HTTP message converters and
-Jackson version, responses are retrieved as text and parsed with Spring Boot's
-<code>JsonParser</code>, and request bodies are written as compact JSON strings.
-Fields are mapped by their documented (snake_case) names. Construct with
-<a href="#create(java.lang.String,java.lang.String)"><code>create(String, String)</code></a> in production, or pass a pre-built
-<code>RestClient</code> (e.g. bound to a <code>MockRestServiceServer</code>) in tests.</div>
+<p>
+To stay independent of the host application's HTTP message converters and Jackson
+version, responses are retrieved as text and parsed with Spring Boot's
+<code>JsonParser</code>, and request bodies are written as compact JSON strings. Fields are
+mapped by their documented (snake_case) names. Construct with
+<a href="#create(java.lang.String,java.lang.String)"><code>create(String, String)</code></a> in production, or pass a pre-built <code>RestClient</code>
+(e.g. bound to a <code>MockRestServiceServer</code>) in tests.</div>
 </div>
 </section>
 <section class="summary">

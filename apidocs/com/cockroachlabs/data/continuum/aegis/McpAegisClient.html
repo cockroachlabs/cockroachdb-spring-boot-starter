@@ -91,11 +91,12 @@ loadScripts(document, 'script');</script>
 implements <a href="AegisClient.html" title="interface in com.cockroachlabs.data.continuum.aegis">AegisClient</a></span></div>
 <div class="block">Adapts an <a href="../mcp/McpClient.html" title="interface in com.cockroachlabs.data.continuum.mcp"><code>McpClient</code></a> to the <a href="AegisClient.html" title="interface in com.cockroachlabs.data.continuum.aegis"><code>AegisClient</code></a> interface.
 
-<p>Aegis is reachable read-only over the Cockroach Continuum Cloud MCP server.
-This adapter calls the configured tools and parses their text content as JSON
-into <a href="Finding.html" title="class in com.cockroachlabs.data.continuum.aegis"><code>Finding</code></a>/<a href="Recommendation.html" title="class in com.cockroachlabs.data.continuum.aegis"><code>Recommendation</code></a>. Tool names are required config
-(discover them with <a href="../mcp/McpClient.html#listTools()"><code>McpClient.listTools()</code></a>); an unset name throws rather
-than guessing the server's tool contract.</div>
+<p>
+Aegis is reachable read-only over the Cockroach Continuum Cloud MCP server. This
+adapter calls the configured tools and parses their text content as JSON into
+<a href="Finding.html" title="class in com.cockroachlabs.data.continuum.aegis"><code>Finding</code></a>/<a href="Recommendation.html" title="class in com.cockroachlabs.data.continuum.aegis"><code>Recommendation</code></a>. Tool names are required config (discover them
+with <a href="../mcp/McpClient.html#listTools()"><code>McpClient.listTools()</code></a>); an unset name throws rather than guessing the
+server's tool contract.</div>
 </div>
 </section>
 <section class="summary">

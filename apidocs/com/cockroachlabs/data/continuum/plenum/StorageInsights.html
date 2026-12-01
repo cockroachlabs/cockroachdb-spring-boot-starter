@@ -83,11 +83,12 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Read-only Cockroach Plenum storage insights.
 
-<p>Surfaces usage-based storage signals — per-table estimated row counts and,
-where the running version exposes it, approximate on-disk size — using only
-customer-safe <code>SHOW</code> surfaces (never <code>crdb_internal</code>, which is
-restricted). Version-tolerant: signals a given version does not expose are
-returned as <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/OptionalLong.html#empty()" title="class or interface in java.util" class="external-link"><code>OptionalLong.empty()</code></a> rather than raising.</div>
+<p>
+Surfaces usage-based storage signals — per-table estimated row counts and, where the
+running version exposes it, approximate on-disk size — using only customer-safe
+<code>SHOW</code> surfaces (never <code>crdb_internal</code>, which is restricted).
+Version-tolerant: signals a given version does not expose are returned as
+<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/OptionalLong.html#empty()" title="class or interface in java.util" class="external-link"><code>OptionalLong.empty()</code></a> rather than raising.</div>
 </div>
 </section>
 <section class="summary">

@@ -77,37 +77,39 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="CockroachDBRegions.html" title="class in com.cockroachlabs.data.transaction">CockroachDBRegions</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Binds the resolved region for each transaction that a <code>@Transactional</code>,
-<code>@CockroachDBTransactional</code> or <code>CockroachDBTransactionTemplate</code> call begins, so
-REGIONAL BY ROW rows written in that transaction are homed to it.</div>
+<code>@CockroachDBTransactional</code> or <code>CockroachDBTransactionTemplate</code> call
+begins, so REGIONAL BY ROW rows written in that transaction are homed to it.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab1"><a href="CockroachDBRegions.Scope.html" title="interface in com.cockroachlabs.data.transaction">CockroachDBRegions.Scope</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab1">
-<div class="block">A scope opened by <a href="CockroachDBRegions.html#bind(java.lang.String)"><code>CockroachDBRegions.bind(String)</code></a> or <a href="CockroachDBRegions.html#suppress()"><code>CockroachDBRegions.suppress()</code></a>; closing it restores the outer scope.</div>
+<div class="block">A scope opened by <a href="CockroachDBRegions.html#bind(java.lang.String)"><code>CockroachDBRegions.bind(String)</code></a> or <a href="CockroachDBRegions.html#suppress()"><code>CockroachDBRegions.suppress()</code></a>; closing it restores the outer
+scope.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="CockroachDBTransactionAdvisor.html" title="class in com.cockroachlabs.data.transaction">CockroachDBTransactionAdvisor</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Applies <code>CockroachDBTransactionInterceptor</code> to every method Spring treats as
-transactional: <code>@Transactional</code> on a method, class or interface, composed annotations
-such as <code>@CockroachDBTransactional</code>, and <code>jakarta.transaction.Transactional</code>.</div>
+transactional: <code>@Transactional</code> on a method, class or interface, composed
+annotations such as <code>@CockroachDBTransactional</code>, and
+<code>jakarta.transaction.Transactional</code>.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="CockroachDBTransactionManagementConfiguration.html" title="class in com.cockroachlabs.data.transaction">CockroachDBTransactionManagementConfiguration</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Registers the retry advisor and interceptor for
-<a href="../annotation/EnableCockroachDBTransactionManagement.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@EnableCockroachDBTransactionManagement</code></a>, the way
-Spring's <code>ProxyTransactionManagementConfiguration</code> registers its transaction advisor for
-<code>@EnableTransactionManagement</code>.</div>
+<a href="../annotation/EnableCockroachDBTransactionManagement.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@EnableCockroachDBTransactionManagement</code></a>,
+the way Spring's <code>ProxyTransactionManagementConfiguration</code> registers its
+transaction advisor for <code>@EnableTransactionManagement</code>.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="RetrySettings.html" title="class in com.cockroachlabs.data.transaction">RetrySettings</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab4">
 <div class="block">How a transaction that fails with SQLSTATE <code>40001</code> is retried: up to
-<code>maxRetries</code> times, waiting <code>delay</code> ms before the first retry, multiplying the
-wait by <code>multiplier</code> after each one, never waiting longer than <code>maxDelay</code> ms,
-and adding up to <code>jitter</code> ms of randomness either way.</div>
+<code>maxRetries</code> times, waiting <code>delay</code> ms before the first retry, multiplying
+the wait by <code>multiplier</code> after each one, never waiting longer than
+<code>maxDelay</code> ms, and adding up to <code>jitter</code> ms of randomness either way.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SerializationRetry.html" title="class in com.cockroachlabs.data.transaction">SerializationRetry</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">The one retry loop behind <code>@CockroachDBTransactional</code>, retried <code>@Transactional</code>
-methods and <code>CockroachDBTransactionTemplate</code>.</div>
+<div class="block">The one retry loop behind <code>@CockroachDBTransactional</code>, retried
+<code>@Transactional</code> methods and <code>CockroachDBTransactionTemplate</code>.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab1"><a href="SerializationRetry.Attempt.html" title="interface in com.cockroachlabs.data.transaction">SerializationRetry.Attempt</a>&lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</div>
 <div class="col-last even-row-color class-summary class-summary-tab1">

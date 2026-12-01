@@ -120,8 +120,8 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/cockroachlabs/data/continuum/cloud/CloudClient.html" title="interface in com.cockroachlabs.data.continuum.cloud">CloudClient</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Client for the CockroachDB Cloud control-plane API (part of Cockroach
-Continuum): list clusters and configure metric export.</div>
+<div class="block">Client for the CockroachDB Cloud control-plane API (part of Cockroach Continuum): list
+clusters and configure metric export.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="com/cockroachlabs/data/continuum/cloud/CloudClient.Cluster.html" title="class in com.cockroachlabs.data.continuum.cloud">CloudClient.Cluster</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab4">
@@ -173,15 +173,14 @@ Continuum): list clusters and configure metric export.</div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/autoconfigure/CockroachDBContinuumAutoConfiguration.html" title="class in com.cockroachlabs.data.continuum.autoconfigure">CockroachDBContinuumAutoConfiguration</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Auto-configuration for the Cockroach Continuum surfaces: vCluster tagging,
-Plenum storage insights, Aegis (simulated by default), and the agent/MCP tool
-surface.</div>
+<div class="block">Auto-configuration for the Cockroach Continuum surfaces: vCluster tagging, Plenum
+storage insights, Aegis (simulated by default), and the agent/MCP tool surface.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/cloud/autoconfigure/CockroachDBContinuumCloudActuatorAutoConfiguration.html" title="class in com.cockroachlabs.data.continuum.cloud.autoconfigure">CockroachDBContinuumCloudActuatorAutoConfiguration</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Registers the Continuum Cloud Actuator surfaces (<code>/actuator/continuum</code>
-endpoint and a health indicator) when Spring Boot Actuator and the health
-contributor API are on the classpath and a <a href="com/cockroachlabs/data/continuum/cloud/CloudClient.html" title="interface in com.cockroachlabs.data.continuum.cloud"><code>CloudClient</code></a> bean exists.</div>
+<div class="block">Registers the Continuum Cloud Actuator surfaces (<code>/actuator/continuum</code> endpoint
+and a health indicator) when Spring Boot Actuator and the health contributor API are on
+the classpath and a <a href="com/cockroachlabs/data/continuum/cloud/CloudClient.html" title="interface in com.cockroachlabs.data.continuum.cloud"><code>CloudClient</code></a> bean exists.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/cloud/autoconfigure/CockroachDBContinuumCloudAutoConfiguration.html" title="class in com.cockroachlabs.data.continuum.cloud.autoconfigure">CockroachDBContinuumCloudAutoConfiguration</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
@@ -211,8 +210,8 @@ contributor API are on the classpath and a <a href="com/cockroachlabs/data/conti
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/multiregion/CockroachDBMultiregionAutoConfiguration.html" title="class in com.cockroachlabs.data.multiregion">CockroachDBMultiregionAutoConfiguration</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Checks at startup that <code>@GlobalTable</code> and <code>@RegionalByRow</code> annotations agree with
-the multi-region configuration of their tables and database.</div>
+<div class="block">Checks at startup that <code>@GlobalTable</code> and <code>@RegionalByRow</code> annotations
+agree with the multi-region configuration of their tables and database.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/autoconfigure/CockroachDBProperties.html" title="class in com.cockroachlabs.data.autoconfigure">CockroachDBProperties</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
@@ -234,12 +233,13 @@ the multi-region configuration of their tables and database.</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/transaction/CockroachDBRegions.html" title="class in com.cockroachlabs.data.transaction">CockroachDBRegions</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Binds the resolved region for each transaction that a <code>@Transactional</code>,
-<code>@CockroachDBTransactional</code> or <code>CockroachDBTransactionTemplate</code> call begins, so
-REGIONAL BY ROW rows written in that transaction are homed to it.</div>
+<code>@CockroachDBTransactional</code> or <code>CockroachDBTransactionTemplate</code> call
+begins, so REGIONAL BY ROW rows written in that transaction are homed to it.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/cockroachlabs/data/transaction/CockroachDBRegions.Scope.html" title="interface in com.cockroachlabs.data.transaction">CockroachDBRegions.Scope</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">A scope opened by <a href="com/cockroachlabs/data/transaction/CockroachDBRegions.html#bind(java.lang.String)"><code>CockroachDBRegions.bind(String)</code></a> or <a href="com/cockroachlabs/data/transaction/CockroachDBRegions.html#suppress()"><code>CockroachDBRegions.suppress()</code></a>; closing it restores the outer scope.</div>
+<div class="block">A scope opened by <a href="com/cockroachlabs/data/transaction/CockroachDBRegions.html#bind(java.lang.String)"><code>CockroachDBRegions.bind(String)</code></a> or <a href="com/cockroachlabs/data/transaction/CockroachDBRegions.html#suppress()"><code>CockroachDBRegions.suppress()</code></a>; closing it restores the outer
+scope.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/autoconfigure/CockroachDBRuntimeHints.html" title="class in com.cockroachlabs.data.autoconfigure">CockroachDBRuntimeHints</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
@@ -250,21 +250,22 @@ REGIONAL BY ROW rows written in that transaction are homed to it.</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/transaction/CockroachDBTransactionAdvisor.html" title="class in com.cockroachlabs.data.transaction">CockroachDBTransactionAdvisor</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Applies <code>CockroachDBTransactionInterceptor</code> to every method Spring treats as
-transactional: <code>@Transactional</code> on a method, class or interface, composed annotations
-such as <code>@CockroachDBTransactional</code>, and <code>jakarta.transaction.Transactional</code>.</div>
+transactional: <code>@Transactional</code> on a method, class or interface, composed
+annotations such as <code>@CockroachDBTransactional</code>, and
+<code>jakarta.transaction.Transactional</code>.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="com/cockroachlabs/data/annotation/CockroachDBTransactional.html" title="annotation interface in com.cockroachlabs.data.annotation">CockroachDBTransactional</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab6">
 <div class="block"><code>@Transactional</code> with CockroachDB's retry paradigm for SERIALIZABLE
-transactions: when the transaction fails with SQLSTATE <code>40001</code>, the whole method is run
-again in a fresh transaction, with exponential backoff and jitter.</div>
+transactions: when the transaction fails with SQLSTATE <code>40001</code>, the whole method
+is run again in a fresh transaction, with exponential backoff and jitter.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/transaction/CockroachDBTransactionManagementConfiguration.html" title="class in com.cockroachlabs.data.transaction">CockroachDBTransactionManagementConfiguration</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Registers the retry advisor and interceptor for
-<a href="com/cockroachlabs/data/annotation/EnableCockroachDBTransactionManagement.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@EnableCockroachDBTransactionManagement</code></a>, the way
-Spring's <code>ProxyTransactionManagementConfiguration</code> registers its transaction advisor for
-<code>@EnableTransactionManagement</code>.</div>
+<a href="com/cockroachlabs/data/annotation/EnableCockroachDBTransactionManagement.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@EnableCockroachDBTransactionManagement</code></a>,
+the way Spring's <code>ProxyTransactionManagementConfiguration</code> registers its
+transaction advisor for <code>@EnableTransactionManagement</code>.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/cockroachlabs/data/template/CockroachDBTransactionOperations.html" title="interface in com.cockroachlabs.data.template">CockroachDBTransactionOperations</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
@@ -293,10 +294,9 @@ each time, when CockroachDB reports a serialization conflict (SQLSTATE <code>400
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/cloud/actuator/ContinuumCloudEndpoint.html" title="class in com.cockroachlabs.data.continuum.cloud.actuator">ContinuumCloudEndpoint</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Actuator endpoint <code>/actuator/continuum</code> that surfaces the Cockroach
-Continuum control-plane state: whether the client is live or simulated, the
-visible clusters, and (when a <a href="com/cockroachlabs/data/continuum/cloud/VirtualClusterManager.html" title="class in com.cockroachlabs.data.continuum.cloud"><code>VirtualClusterManager</code></a> is present) the
-virtual clusters.</div>
+<div class="block">Actuator endpoint <code>/actuator/continuum</code> that surfaces the Cockroach Continuum
+control-plane state: whether the client is live or simulated, the visible clusters, and
+(when a <a href="com/cockroachlabs/data/continuum/cloud/VirtualClusterManager.html" title="class in com.cockroachlabs.data.continuum.cloud"><code>VirtualClusterManager</code></a> is present) the virtual clusters.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/cloud/actuator/ContinuumCloudHealthIndicator.html" title="class in com.cockroachlabs.data.continuum.cloud.actuator">ContinuumCloudHealthIndicator</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -304,8 +304,8 @@ virtual clusters.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/mcp/ContinuumMcpFactory.html" title="class in com.cockroachlabs.data.continuum.mcp">ContinuumMcpFactory</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Factory for <a href="com/cockroachlabs/data/continuum/mcp/McpClient.html" title="interface in com.cockroachlabs.data.continuum.mcp"><code>McpClient</code></a>: returns a <code>SimulatedMcpClient</code> when the
-client is disabled or has no endpoint, otherwise an <code>HttpMcpClient</code>.</div>
+<div class="block">Factory for <a href="com/cockroachlabs/data/continuum/mcp/McpClient.html" title="interface in com.cockroachlabs.data.continuum.mcp"><code>McpClient</code></a>: returns a <code>SimulatedMcpClient</code> when the client is
+disabled or has no endpoint, otherwise an <code>HttpMcpClient</code>.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/agent/CrdbAgent.html" title="class in com.cockroachlabs.data.continuum.agent">CrdbAgent</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -314,8 +314,8 @@ client is disabled or has no endpoint, otherwise an <code>HttpMcpClient</code>.<
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/agent/CrdbOpsTools.html" title="class in com.cockroachlabs.data.continuum.agent">CrdbOpsTools</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Built-in, safe (non-destructive) <a href="com/cockroachlabs/data/continuum/agent/AgentTool.html" title="annotation interface in com.cockroachlabs.data.continuum.agent"><code>AgentTool</code></a>s exposing common CockroachDB
-operations to an agent: connectivity, Cockroach Plenum storage usage, and a
-pointer to retry metrics.</div>
+operations to an agent: connectivity, Cockroach Plenum storage usage, and a pointer to
+retry metrics.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="com/cockroachlabs/data/annotation/CrdbRegion.html" title="annotation interface in com.cockroachlabs.data.annotation">CrdbRegion</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab6">&nbsp;</div>
@@ -325,13 +325,13 @@ pointer to retry metrics.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="com/cockroachlabs/data/annotation/EnableCockroachDBTransactionManagement.html" title="annotation interface in com.cockroachlabs.data.annotation">EnableCockroachDBTransactionManagement</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab6">
-<div class="block">Enables CockroachDB's retry paradigm for transactional methods, the counterpart of Spring's
-<code>@EnableTransactionManagement</code>.</div>
+<div class="block">Enables CockroachDB's retry paradigm for transactional methods, the counterpart of
+Spring's <code>@EnableTransactionManagement</code>.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="com/cockroachlabs/data/continuum/aegis/Finding.html" title="class in com.cockroachlabs.data.continuum.aegis">Finding</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab4">
-<div class="block">A Cockroach Aegis finding: an observation the autonomous-ops agents surfaced
-about a cluster.</div>
+<div class="block">A Cockroach Aegis finding: an observation the autonomous-ops agents surfaced about a
+cluster.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="com/cockroachlabs/data/annotation/FollowerRead.html" title="annotation interface in com.cockroachlabs.data.annotation">FollowerRead</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab6">
@@ -351,8 +351,8 @@ consistent snapshot from the past that the nearest replica can serve.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/cloud/HttpCloudClient.html" title="class in com.cockroachlabs.data.continuum.cloud">HttpCloudClient</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">HTTP-backed <a href="com/cockroachlabs/data/continuum/cloud/CloudClient.html" title="interface in com.cockroachlabs.data.continuum.cloud"><code>CloudClient</code></a> that talks to the real CockroachDB Cloud API
-using a service-account Bearer token.</div>
+<div class="block">HTTP-backed <a href="com/cockroachlabs/data/continuum/cloud/CloudClient.html" title="interface in com.cockroachlabs.data.continuum.cloud"><code>CloudClient</code></a> that talks to the real CockroachDB Cloud API using a
+service-account Bearer token.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/aegis/McpAegisClient.html" title="class in com.cockroachlabs.data.continuum.aegis">McpAegisClient</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -394,8 +394,7 @@ using a service-account Bearer token.</div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="com/cockroachlabs/data/continuum/aegis/Recommendation.html" title="class in com.cockroachlabs.data.continuum.aegis">Recommendation</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab4">
-<div class="block">A Cockroach Aegis recommendation: a suggested action tied to one or more
-findings.</div>
+<div class="block">A Cockroach Aegis recommendation: a suggested action tied to one or more findings.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="com/cockroachlabs/data/annotation/RegionalByRow.html" title="annotation interface in com.cockroachlabs.data.annotation">RegionalByRow</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab6">&nbsp;</div>
@@ -412,9 +411,9 @@ findings.</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab4"><a href="com/cockroachlabs/data/transaction/RetrySettings.html" title="class in com.cockroachlabs.data.transaction">RetrySettings</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab4">
 <div class="block">How a transaction that fails with SQLSTATE <code>40001</code> is retried: up to
-<code>maxRetries</code> times, waiting <code>delay</code> ms before the first retry, multiplying the
-wait by <code>multiplier</code> after each one, never waiting longer than <code>maxDelay</code> ms,
-and adding up to <code>jitter</code> ms of randomness either way.</div>
+<code>maxRetries</code> times, waiting <code>delay</code> ms before the first retry, multiplying
+the wait by <code>multiplier</code> after each one, never waiting longer than
+<code>maxDelay</code> ms, and adding up to <code>jitter</code> ms of randomness either way.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab6"><a href="com/cockroachlabs/data/ai/annotation/SemanticSearch.html" title="annotation interface in com.cockroachlabs.data.ai.annotation">SemanticSearch</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab6">&nbsp;</div>
@@ -422,8 +421,8 @@ and adding up to <code>jitter</code> ms of randomness either way.</div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/transaction/SerializationRetry.html" title="class in com.cockroachlabs.data.transaction">SerializationRetry</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">The one retry loop behind <code>@CockroachDBTransactional</code>, retried <code>@Transactional</code>
-methods and <code>CockroachDBTransactionTemplate</code>.</div>
+<div class="block">The one retry loop behind <code>@CockroachDBTransactional</code>, retried
+<code>@Transactional</code> methods and <code>CockroachDBTransactionTemplate</code>.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/cockroachlabs/data/transaction/SerializationRetry.Attempt.html" title="interface in com.cockroachlabs.data.transaction">SerializationRetry.Attempt&lt;T&gt;</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
@@ -453,8 +452,8 @@ methods and <code>CockroachDBTransactionTemplate</code>.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/agent/ToolRegistry.html" title="class in com.cockroachlabs.data.continuum.agent">ToolRegistry</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Reflects over <code>@AgentTool</code>-annotated methods on provider objects and
-exposes them as described, invokable tools.</div>
+<div class="block">Reflects over <code>@AgentTool</code>-annotated methods on provider objects and exposes them
+as described, invokable tools.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="com/cockroachlabs/data/ai/annotation/VectorColumn.html" title="annotation interface in com.cockroachlabs.data.ai.annotation">VectorColumn</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab6">&nbsp;</div>
@@ -472,14 +471,14 @@ exposes them as described, invokable tools.</div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="com/cockroachlabs/data/continuum/annotation/VirtualCluster.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation">VirtualCluster</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab6">
-<div class="block">Tags the annotated method's work for a Cockroach vCluster so it is isolated on
-shared capacity.</div>
+<div class="block">Tags the annotated method's work for a Cockroach vCluster so it is isolated on shared
+capacity.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/aop/VirtualClusterAspect.html" title="class in com.cockroachlabs.data.continuum.aop">VirtualClusterAspect</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Applies Cockroach vCluster workload tagging to <a href="com/cockroachlabs/data/continuum/annotation/VirtualCluster.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>VirtualCluster</code></a>-annotated
-methods: opens a transaction and issues <code>SET LOCAL application_name</code> for
-the vCluster name and, when <a href="com/cockroachlabs/data/continuum/annotation/Workload.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>Workload</code></a> is present, <code>SET LOCAL
+methods: opens a transaction and issues <code>SET LOCAL application_name</code> for the
+vCluster name and, when <a href="com/cockroachlabs/data/continuum/annotation/Workload.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>Workload</code></a> is present, <code>SET LOCAL
 default_transaction_quality_of_service</code> for the priority — then proceeds.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/cockroachlabs/data/continuum/VirtualClusterContext.html" title="class in com.cockroachlabs.data.continuum">VirtualClusterContext</a></div>
@@ -501,8 +500,8 @@ statements.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="com/cockroachlabs/data/continuum/annotation/Workload.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation">Workload</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab6">
-<div class="block">Assigns a Cockroach vCluster workload priority to the annotated method, mapped
-to CockroachDB admission-control quality-of-service and applied as
+<div class="block">Assigns a Cockroach vCluster workload priority to the annotated method, mapped to
+CockroachDB admission-control quality-of-service and applied as
 <code>SET LOCAL default_transaction_quality_of_service</code> for the transaction.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="com/cockroachlabs/data/continuum/annotation/Workload.Priority.html" title="enum class in com.cockroachlabs.data.continuum.annotation">Workload.Priority</a></div>

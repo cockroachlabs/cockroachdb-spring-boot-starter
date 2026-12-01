@@ -75,11 +75,12 @@ loadScripts(document, 'script');</script>
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Retention.html" title="class or interface in java.lang.annotation" class="external-link">@Retention</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/RetentionPolicy.html#RUNTIME" title="class or interface in java.lang.annotation" class="external-link">RUNTIME</a>)
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Documented.html" title="class or interface in java.lang.annotation" class="external-link">@Documented</a>
 </span><span class="modifiers">public @interface </span><span class="element-name type-name-label">Workload</span></div>
-<div class="block">Assigns a Cockroach vCluster workload priority to the annotated method, mapped
-to CockroachDB admission-control quality-of-service and applied as
+<div class="block">Assigns a Cockroach vCluster workload priority to the annotated method, mapped to
+CockroachDB admission-control quality-of-service and applied as
 <code>SET LOCAL default_transaction_quality_of_service</code> for the transaction.
 
-<p>Most useful alongside <a href="VirtualCluster.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>VirtualCluster</code></a>. The aspect fires on
+<p>
+Most useful alongside <a href="VirtualCluster.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>VirtualCluster</code></a>. The aspect fires on
 <code>@VirtualCluster</code>; a method carrying <code>@Workload</code> without
 <code>@VirtualCluster</code> should also carry <code>@VirtualCluster</code> (or use the
 programmatic <code>VirtualClusterContext</code>) for the QoS to be applied.</div>

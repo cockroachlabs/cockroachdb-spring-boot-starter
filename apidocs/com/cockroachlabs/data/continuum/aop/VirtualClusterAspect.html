@@ -83,12 +83,13 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public class </span><span class="element-name type-name-label">VirtualClusterAspect</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Applies Cockroach vCluster workload tagging to <a href="../annotation/VirtualCluster.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>VirtualCluster</code></a>-annotated
-methods: opens a transaction and issues <code>SET LOCAL application_name</code> for
-the vCluster name and, when <a href="../annotation/Workload.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>Workload</code></a> is present, <code>SET LOCAL
+methods: opens a transaction and issues <code>SET LOCAL application_name</code> for the
+vCluster name and, when <a href="../annotation/Workload.html" title="annotation interface in com.cockroachlabs.data.continuum.annotation"><code>Workload</code></a> is present, <code>SET LOCAL
 default_transaction_quality_of_service</code> for the priority — then proceeds.
 
-<p><code>SET LOCAL</code> scopes the tags to the transaction so pooled connections
-are not polluted for the next borrower.</div>
+<p>
+<code>SET LOCAL</code> scopes the tags to the transaction so pooled connections are not
+polluted for the next borrower.</div>
 </div>
 </section>
 <section class="summary">

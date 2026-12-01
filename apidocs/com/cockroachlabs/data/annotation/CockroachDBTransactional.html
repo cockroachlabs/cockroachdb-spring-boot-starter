@@ -93,23 +93,23 @@ loadScripts(document, 'script');</script>
 @Transactional
 </span><span class="modifiers">public @interface </span><span class="element-name type-name-label">CockroachDBTransactional</span></div>
 <div class="block"><code>@Transactional</code> with CockroachDB's retry paradigm for SERIALIZABLE
-transactions: when the transaction fails with SQLSTATE <code>40001</code>, the whole method is run
-again in a fresh transaction, with exponential backoff and jitter.
+transactions: when the transaction fails with SQLSTATE <code>40001</code>, the whole method
+is run again in a fresh transaction, with exponential backoff and jitter.
 <p>
-This is a composed annotation: it is meta-annotated with <code>@Transactional</code>, so Spring's
-own transaction support runs the transaction, and every <code>@Transactional</code> attribute
-below means exactly what it does there. The one difference is that <a href="#isolation()"><code>isolation()</code></a>
-defaults to SERIALIZABLE, CockroachDB's default level.
+This is a composed annotation: it is meta-annotated with <code>@Transactional</code>, so
+Spring's own transaction support runs the transaction, and every <code>@Transactional</code>
+attribute below means exactly what it does there. The one difference is that
+<a href="#isolation()"><code>isolation()</code></a> defaults to SERIALIZABLE, CockroachDB's default level.
 <p>
 Plain <code>@Transactional</code> methods get the same retries, with the
 <code>cockroachdb.retry.*</code> defaults, unless
-<code>cockroachdb.retry.apply-to-transactional-methods=false</code>. Use this annotation when a
-method needs different retry settings or a fixed <a href="#region()"><code>region()</code></a>, or to keep retrying it when
-that property is off.
+<code>cockroachdb.retry.apply-to-transactional-methods=false</code>. Use this annotation
+when a method needs different retry settings or a fixed <a href="#region()"><code>region()</code></a>, or to keep
+retrying it when that property is off.
 <p>
 Retries happen only at the outermost transactional call. A method called inside a
-transaction that is already running runs once; if it hits a <code>40001</code>, the outermost
-call retries the whole unit of work.</div>
+transaction that is already running runs once; if it hits a <code>40001</code>, the
+outermost call retries the whole unit of work.</div>
 </div>
 </section>
 <section class="summary">
@@ -141,7 +141,8 @@ call retries the whole unit of work.</div>
 <div class="col-first odd-row-color"><code>long</code></div>
 <div class="col-second odd-row-color"><code><a href="#maxDelay()" class="member-name-link">maxDelay</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Longest wait between retries in milliseconds; -1 uses <code>cockroachdb.retry.max-delay</code>.</div>
+<div class="block">Longest wait between retries in milliseconds; -1 uses
+<code>cockroachdb.retry.max-delay</code>.</div>
 </div>
 <div class="col-first even-row-color"><code>int</code></div>
 <div class="col-second even-row-color"><code><a href="#maxRetries()" class="member-name-link">maxRetries</a></code></div>
@@ -151,17 +152,20 @@ call retries the whole unit of work.</div>
 <div class="col-first odd-row-color"><code>double</code></div>
 <div class="col-second odd-row-color"><code><a href="#multiplier()" class="member-name-link">multiplier</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Factor applied to the delay after each retry; -1 uses <code>cockroachdb.retry.multiplier</code>.</div>
+<div class="block">Factor applied to the delay after each retry; -1 uses
+<code>cockroachdb.retry.multiplier</code>.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&gt;[]</code></div>
 <div class="col-second even-row-color"><code><a href="#noRollbackFor()" class="member-name-link">noRollbackFor</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Exception types that do not roll back the transaction, as on <code>@Transactional</code>.</div>
+<div class="block">Exception types that do not roll back the transaction, as on
+<code>@Transactional</code>.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
 <div class="col-second odd-row-color"><code><a href="#noRollbackForClassName()" class="member-name-link">noRollbackForClassName</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Exception type name patterns that do not roll back the transaction, as on <code>@Transactional</code>.</div>
+<div class="block">Exception type name patterns that do not roll back the transaction, as on
+<code>@Transactional</code>.</div>
 </div>
 <div class="col-first even-row-color"><code>org.springframework.transaction.annotation.Propagation</code></div>
 <div class="col-second even-row-color"><code><a href="#propagation()" class="member-name-link">propagation</a></code></div>
@@ -176,8 +180,8 @@ call retries the whole unit of work.</div>
 <div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#region()" class="member-name-link">region</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Region that new REGIONAL BY ROW entities are homed to, bound to each transaction this
-method begins and copied into their <code>@CrdbRegion</code> field.</div>
+<div class="block">Region that new REGIONAL BY ROW entities are homed to, bound to each transaction
+this method begins and copied into their <code>@CrdbRegion</code> field.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&gt;[]</code></div>
 <div class="col-second odd-row-color"><code><a href="#rollbackFor()" class="member-name-link">rollbackFor</a></code></div>
@@ -187,7 +191,8 @@ method begins and copied into their <code>@CrdbRegion</code> field.</div>
 <div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
 <div class="col-second even-row-color"><code><a href="#rollbackForClassName()" class="member-name-link">rollbackForClassName</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Exception type name patterns that roll back the transaction, as on <code>@Transactional</code>.</div>
+<div class="block">Exception type name patterns that roll back the transaction, as on
+<code>@Transactional</code>.</div>
 </div>
 <div class="col-first odd-row-color"><code>int</code></div>
 <div class="col-second odd-row-color"><code><a href="#timeout()" class="member-name-link">timeout</a></code></div>
@@ -353,7 +358,8 @@ method begins and copied into their <code>@CrdbRegion</code> field.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@AliasFor(annotation=org.springframework.transaction.annotation.Transactional.class)
 </span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">rollbackForClassName</span></div>
-<div class="block">Exception type name patterns that roll back the transaction, as on <code>@Transactional</code>.</div>
+<div class="block">Exception type name patterns that roll back the transaction, as on
+<code>@Transactional</code>.</div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>{}</code></dd>
@@ -367,7 +373,8 @@ method begins and copied into their <code>@CrdbRegion</code> field.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@AliasFor(annotation=org.springframework.transaction.annotation.Transactional.class)
 </span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&gt;[]</span>&nbsp;<span class="element-name">noRollbackFor</span></div>
-<div class="block">Exception types that do not roll back the transaction, as on <code>@Transactional</code>.</div>
+<div class="block">Exception types that do not roll back the transaction, as on
+<code>@Transactional</code>.</div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>{}</code></dd>
@@ -381,7 +388,8 @@ method begins and copied into their <code>@CrdbRegion</code> field.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@AliasFor(annotation=org.springframework.transaction.annotation.Transactional.class)
 </span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">noRollbackForClassName</span></div>
-<div class="block">Exception type name patterns that do not roll back the transaction, as on <code>@Transactional</code>.</div>
+<div class="block">Exception type name patterns that do not roll back the transaction, as on
+<code>@Transactional</code>.</div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>{}</code></dd>
@@ -420,7 +428,8 @@ method begins and copied into their <code>@CrdbRegion</code> field.</div>
 <h3>multiplier</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">multiplier</span></div>
-<div class="block">Factor applied to the delay after each retry; -1 uses <code>cockroachdb.retry.multiplier</code>.</div>
+<div class="block">Factor applied to the delay after each retry; -1 uses
+<code>cockroachdb.retry.multiplier</code>.</div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>-1.0</code></dd>
@@ -433,7 +442,8 @@ method begins and copied into their <code>@CrdbRegion</code> field.</div>
 <h3>maxDelay</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">long</span>&nbsp;<span class="element-name">maxDelay</span></div>
-<div class="block">Longest wait between retries in milliseconds; -1 uses <code>cockroachdb.retry.max-delay</code>.</div>
+<div class="block">Longest wait between retries in milliseconds; -1 uses
+<code>cockroachdb.retry.max-delay</code>.</div>
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>-1L</code></dd>
@@ -446,8 +456,9 @@ method begins and copied into their <code>@CrdbRegion</code> field.</div>
 <h3>region</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">region</span></div>
-<div class="block">Region that new REGIONAL BY ROW entities are homed to, bound to each transaction this
-method begins and copied into their <code>@CrdbRegion</code> field. No SQL is run for it. Empty uses <code>RegionContext</code>, the <code>RegionResolver</code>, then
+<div class="block">Region that new REGIONAL BY ROW entities are homed to, bound to each transaction
+this method begins and copied into their <code>@CrdbRegion</code> field. No SQL is run
+for it. Empty uses <code>RegionContext</code>, the <code>RegionResolver</code>, then
 <code>cockroachdb.region.default-region</code>.</div>
 <dl class="notes">
 <dt>Default:</dt>

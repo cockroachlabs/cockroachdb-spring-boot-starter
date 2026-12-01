@@ -274,9 +274,9 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">prefixColumns</span></div>
 <div class="block">Prefix columns for the vector index (CockroachDB v26.2+).
 <p>
-Prefix columns enable pre-filtering in the vector index itself,
-avoiding a full scan. They must appear before the vector column
-in the <code>CREATE VECTOR INDEX</code> statement.
+Prefix columns enable pre-filtering in the vector index itself, avoiding a full
+scan. They must appear before the vector column in the <code>CREATE VECTOR INDEX</code>
+statement.
 <p>
 Example: <code>prefixColumns = {"tenant_id"}</code> generates:
 <pre>CREATE VECTOR INDEX ON table (tenant_id, embedding vector_cosine_ops)</pre></div>

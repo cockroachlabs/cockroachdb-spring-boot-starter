@@ -93,15 +93,16 @@ loadScripts(document, 'script');</script>
 <dd><code><span id="param-before">before</span></code> - the row before the change, when the changefeed sends it (<code>diff</code>)</dd>
 <dd><code><span id="param-key">key</span></code> - the primary key values</dd>
 <dd><code><span id="param-topic">topic</span></code> - the changefeed's topic, normally the table name</dd>
-<dd><code><span id="param-updated">updated</span></code> - the change's MVCC timestamp, when the changefeed sends it (<code>updated</code>)</dd>
+<dd><code><span id="param-updated">updated</span></code> - the change's MVCC timestamp, when the changefeed sends it
+(<code>updated</code>)</dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">CDCPayload</span>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;after, @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;before, @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;key, @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic, @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;updated)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">One row change in a changefeed webhook message. Jackson leaves any field the message omits, or
-sends as <code>null</code>, as <code>null</code>, and a <code>NULL</code> column arrives as a <code>null</code> map
-value, so every reference here may be <code>null</code>.</div>
+<div class="block">One row change in a changefeed webhook message. Jackson leaves any field the message
+omits, or sends as <code>null</code>, as <code>null</code>, and a <code>NULL</code> column arrives as
+a <code>null</code> map value, so every reference here may be <code>null</code>.</div>
 </div>
 </section>
 <section class="summary">

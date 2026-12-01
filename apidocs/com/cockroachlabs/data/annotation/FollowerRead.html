@@ -80,13 +80,15 @@ loadScripts(document, 'script');</script>
 <code>SET TRANSACTION AS OF SYSTEM TIME ...</code>, so every query it makes reads a
 consistent snapshot from the past that the nearest replica can serve.
 
-<p>With nothing set (the default), it reads at <code>follower_read_timestamp()</code>, the
-most recent time any replica can serve (about 4.2s ago). Otherwise the parts add up,
-so <code>@FollowerRead(hoursAgo = 1, minutesAgo = 30)</code> reads as of 1h30m ago.
+<p>
+With nothing set (the default), it reads at <code>follower_read_timestamp()</code>, the most
+recent time any replica can serve (about 4.2s ago). Otherwise the parts add up, so
+<code>@FollowerRead(hoursAgo = 1, minutesAgo = 30)</code> reads as of 1h30m ago.
 
-<p>A time more recent than <code>follower_read_timestamp()</code> still reads historical
-data, but is served by the leaseholder rather than the nearest replica. A negative
-part fails when the method is called.</div>
+<p>
+A time more recent than <code>follower_read_timestamp()</code> still reads historical data,
+but is served by the leaseholder rather than the nearest replica. A negative part fails
+when the method is called.</div>
 </div>
 </section>
 <section class="summary">

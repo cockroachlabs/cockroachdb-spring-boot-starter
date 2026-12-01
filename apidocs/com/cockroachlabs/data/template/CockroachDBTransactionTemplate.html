@@ -106,30 +106,33 @@ implements <a href="CockroachDBTransactionOperations.html" title="interface in c
 <div class="block">A <code>TransactionTemplate</code> that retries the whole callback, in a fresh transaction
 each time, when CockroachDB reports a serialization conflict (SQLSTATE <code>40001</code>).
 <p>
-Use it exactly like <code>TransactionTemplate</code>: configure it with the inherited setters
-(<code>DefaultTransactionDefinition.setIsolationLevel(int)</code>, <code>DefaultTransactionDefinition.setReadOnly(boolean)</code>, <code>DefaultTransactionDefinition.setTimeout(int)</code>, ...) and call
-<a href="#execute(org.springframework.transaction.support.TransactionCallback)"><code>execute(TransactionCallback)</code></a> or <code>TransactionOperations.executeWithoutResult(Consumer)</code>. Its operations
-are declared by <a href="CockroachDBTransactionOperations.html" title="interface in com.cockroachlabs.data.template"><code>CockroachDBTransactionOperations</code></a>, which extends
-<code>TransactionOperations</code>, the same way <code>TransactionTemplate</code>'s are declared by
-<code>TransactionOperations</code>. On top of <code>TransactionTemplate</code> it adds:
+Use it exactly like <code>TransactionTemplate</code>: configure it with the inherited
+setters (<code>DefaultTransactionDefinition.setIsolationLevel(int)</code>, <code>DefaultTransactionDefinition.setReadOnly(boolean)</code>, <code>DefaultTransactionDefinition.setTimeout(int)</code>, ...)
+and call <a href="#execute(org.springframework.transaction.support.TransactionCallback)"><code>execute(TransactionCallback)</code></a> or <code>TransactionOperations.executeWithoutResult(Consumer)</code>. Its
+operations are declared by <a href="CockroachDBTransactionOperations.html" title="interface in com.cockroachlabs.data.template"><code>CockroachDBTransactionOperations</code></a>, which extends
+<code>TransactionOperations</code>, the same way <code>TransactionTemplate</code>'s are declared
+by <code>TransactionOperations</code>. On top of <code>TransactionTemplate</code> it adds:
 <ul>
-  <li>retry settings (<a href="#setMaxRetries(int)"><code>setMaxRetries(int)</code></a>, <a href="#setDelay(long)"><code>setDelay(long)</code></a>, <a href="#setMultiplier(double)"><code>setMultiplier(double)</code></a>,
-      <a href="#setMaxDelay(long)"><code>setMaxDelay(long)</code></a>), which default to the <code>cockroachdb.retry.*</code> properties;</li>
-  <li>a region (<a href="#setRegion(java.lang.String)"><code>setRegion(String)</code></a>, or the <a href="#inRegion(java.lang.String)"><code>inRegion(String)</code></a> shortcut) that new
-      REGIONAL BY ROW entities are homed to, which defaults to <code>RegionContext</code>, the
-      <code>RegionResolver</code>, then <code>cockroachdb.region.default-region</code>;</li>
-  <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link"><code>Supplier</code></a> and <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link"><code>Runnable</code></a> overloads for callbacks that don't need the
-      <code>TransactionStatus</code>, inherited from <code>CockroachDBTransactionOperations</code>.</li>
+<li>retry settings (<a href="#setMaxRetries(int)"><code>setMaxRetries(int)</code></a>, <a href="#setDelay(long)"><code>setDelay(long)</code></a>, <a href="#setMultiplier(double)"><code>setMultiplier(double)</code></a>,
+<a href="#setMaxDelay(long)"><code>setMaxDelay(long)</code></a>), which default to the <code>cockroachdb.retry.*</code>
+properties;</li>
+<li>a region (<a href="#setRegion(java.lang.String)"><code>setRegion(String)</code></a>, or the <a href="#inRegion(java.lang.String)"><code>inRegion(String)</code></a> shortcut) that new REGIONAL
+BY ROW entities are homed to, which defaults to <code>RegionContext</code>, the
+<code>RegionResolver</code>, then <code>cockroachdb.region.default-region</code>;</li>
+<li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link"><code>Supplier</code></a> and <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link"><code>Runnable</code></a> overloads for callbacks that don't need the
+<code>TransactionStatus</code>, inherited from
+<code>CockroachDBTransactionOperations</code>.</li>
 </ul>
 Unlike <code>TransactionTemplate</code>, the isolation level defaults to SERIALIZABLE.
 <p>
-Like <code>@CockroachDBTransactional</code>, it retries only when it starts the transaction. Called
-inside a transaction that is already running, it runs the callback once and leaves retrying
-to whoever owns that transaction.
+Like <code>@CockroachDBTransactional</code>, it retries only when it starts the transaction.
+Called inside a transaction that is already running, it runs the callback once and
+leaves retrying to whoever owns that transaction.
 <p>
 As with <code>TransactionTemplate</code>, configure an instance before sharing it between
 threads. To vary settings, copy the shared instance with
-<a href="#%3Cinit%3E(com.cockroachlabs.data.template.CockroachDBTransactionTemplate)"><code>CockroachDBTransactionTemplate(CockroachDBTransactionTemplate)</code></a> and configure the copy.</div>
+<a href="#%3Cinit%3E(com.cockroachlabs.data.template.CockroachDBTransactionTemplate)"><code>CockroachDBTransactionTemplate(CockroachDBTransactionTemplate)</code></a> and configure
+the copy.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -225,23 +228,27 @@ anywhere in the cause chain, whatever exception type wraps it.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMaxDelay(long)" class="member-name-link">setMaxDelay</a><wbr>(long&nbsp;maxDelay)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Never wait longer than this many ms between retries (default <code>cockroachdb.retry.max-delay</code>).</div>
+<div class="block">Never wait longer than this many ms between retries (default
+<code>cockroachdb.retry.max-delay</code>).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMaxRetries(int)" class="member-name-link">setMaxRetries</a><wbr>(int&nbsp;maxRetries)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Retry a conflicting transaction up to this many times (default <code>cockroachdb.retry.max-retries</code>).</div>
+<div class="block">Retry a conflicting transaction up to this many times (default
+<code>cockroachdb.retry.max-retries</code>).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMultiplier(double)" class="member-name-link">setMultiplier</a><wbr>(double&nbsp;multiplier)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Multiply the delay by this after each retry (default <code>cockroachdb.retry.multiplier</code>).</div>
+<div class="block">Multiply the delay by this after each retry (default
+<code>cockroachdb.retry.multiplier</code>).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRegion(java.lang.String)" class="member-name-link">setRegion</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;region)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Bind this region to each transaction this template begins, so new REGIONAL BY ROW
-entities are homed to it, overriding <code>RegionContext</code>, the <code>RegionResolver</code> and the default region.</div>
+entities are homed to it, overriding <code>RegionContext</code>, the
+<code>RegionResolver</code> and the default region.</div>
 </div>
 </div>
 </div>
@@ -306,7 +313,8 @@ Configure the copy without affecting the original.</div>
 <h3>setMaxRetries</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setMaxRetries</span><wbr><span class="parameters">(int&nbsp;maxRetries)</span></div>
-<div class="block">Retry a conflicting transaction up to this many times (default <code>cockroachdb.retry.max-retries</code>).</div>
+<div class="block">Retry a conflicting transaction up to this many times (default
+<code>cockroachdb.retry.max-retries</code>).</div>
 </div>
 </section>
 </li>
@@ -340,7 +348,8 @@ Configure the copy without affecting the original.</div>
 <h3>setMultiplier</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setMultiplier</span><wbr><span class="parameters">(double&nbsp;multiplier)</span></div>
-<div class="block">Multiply the delay by this after each retry (default <code>cockroachdb.retry.multiplier</code>).</div>
+<div class="block">Multiply the delay by this after each retry (default
+<code>cockroachdb.retry.multiplier</code>).</div>
 </div>
 </section>
 </li>
@@ -357,7 +366,8 @@ Configure the copy without affecting the original.</div>
 <h3>setMaxDelay</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setMaxDelay</span><wbr><span class="parameters">(long&nbsp;maxDelay)</span></div>
-<div class="block">Never wait longer than this many ms between retries (default <code>cockroachdb.retry.max-delay</code>).</div>
+<div class="block">Never wait longer than this many ms between retries (default
+<code>cockroachdb.retry.max-delay</code>).</div>
 </div>
 </section>
 </li>
@@ -375,12 +385,13 @@ Configure the copy without affecting the original.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setRegion</span><wbr><span class="parameters">(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;region)</span></div>
 <div class="block">Bind this region to each transaction this template begins, so new REGIONAL BY ROW
-entities are homed to it, overriding <code>RegionContext</code>, the <code>RegionResolver</code> and the default region.
-<code>null</code> or blank restores that resolution chain.</div>
+entities are homed to it, overriding <code>RegionContext</code>, the
+<code>RegionResolver</code> and the default region. <code>null</code> or blank restores that
+resolution chain.</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the region is malformed or not in
-        <code>cockroachdb.region.allowed</code> (when validation is on)</dd>
+<code>cockroachdb.region.allowed</code> (when validation is on)</dd>
 </dl>
 </div>
 </section>
@@ -416,7 +427,8 @@ entities are homed to it, overriding <code>RegionContext</code>, the <code>Regio
 <div class="block">Runs <code>action</code> in a transaction, as <code>TransactionTemplate.execute(TransactionCallback)</code> does,
 and retries it in a fresh transaction when it fails with SQLSTATE <code>40001</code>
 anywhere in the cause chain, whatever exception type wraps it. Any other exception
-is rethrown immediately. Inside a transaction that is already running, it runs once.</div>
+is rethrown immediately. Inside a transaction that is already running, it runs
+once.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>execute</code>&nbsp;in interface&nbsp;<code>org.springframework.transaction.support.TransactionOperations</code></dd>

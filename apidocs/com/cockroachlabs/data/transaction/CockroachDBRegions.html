@@ -92,27 +92,29 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements org.springframework.transaction.TransactionExecutionListener</span></div>
 <div class="block">Binds the resolved region for each transaction that a <code>@Transactional</code>,
-<code>@CockroachDBTransactional</code> or <code>CockroachDBTransactionTemplate</code> call begins, so
-REGIONAL BY ROW rows written in that transaction are homed to it.
+<code>@CockroachDBTransactional</code> or <code>CockroachDBTransactionTemplate</code> call
+begins, so REGIONAL BY ROW rows written in that transaction are homed to it.
 <p>
-Those callers <a href="#bind(java.lang.String)">bind</a> a scope on the current thread for the length of
-the call. When a transaction begins inside that scope, this listener publishes the region to
-<a href="../multiregion/RegionContext.html" title="class in com.cockroachlabs.data.multiregion"><code>RegionContext</code></a> for the duration of the transaction; <code>RegionalByRowListener</code> then
-stamps the entity's <code>@CrdbRegion</code> column on <code>@PrePersist</code>. CockroachDB has no
-session variable for a region, so no SQL is run for it, and the region doesn't route queries
-or affect rows written with raw SQL. The region is the first of:
+Those callers <a href="#bind(java.lang.String)">bind</a> a scope on the current thread for the
+length of the call. When a transaction begins inside that scope, this listener
+publishes the region to <a href="../multiregion/RegionContext.html" title="class in com.cockroachlabs.data.multiregion"><code>RegionContext</code></a> for the duration of the transaction;
+<code>RegionalByRowListener</code> then stamps the entity's <code>@CrdbRegion</code> column on
+<code>@PrePersist</code>. CockroachDB has no session variable for a region, so no SQL is run
+for it, and the region doesn't route queries or affect rows written with raw SQL. The
+region is the first of:
 <ol>
-  <li>the region the caller bound explicitly (<code>@CockroachDBTransactional(region = ...)</code>
-      or <code>CockroachDBTransactionTemplate.setRegion(...)</code>);</li>
-  <li><a href="../multiregion/RegionContext.html" title="class in com.cockroachlabs.data.multiregion"><code>RegionContext</code></a>;</li>
-  <li>the <a href="../multiregion/RegionResolver.html" title="interface in com.cockroachlabs.data.multiregion"><code>RegionResolver</code></a> bean;</li>
-  <li><code>cockroachdb.region.default-region</code>.</li>
+<li>the region the caller bound explicitly
+(<code>@CockroachDBTransactional(region = ...)</code> or
+<code>CockroachDBTransactionTemplate.setRegion(...)</code>);</li>
+<li><a href="../multiregion/RegionContext.html" title="class in com.cockroachlabs.data.multiregion"><code>RegionContext</code></a>;</li>
+<li>the <a href="../multiregion/RegionResolver.html" title="interface in com.cockroachlabs.data.multiregion"><code>RegionResolver</code></a> bean;</li>
+<li><code>cockroachdb.region.default-region</code>.</li>
 </ol>
 The region is resolved and <a href="#validate(java.lang.String)">validated</a> in
-<a href="#beforeBegin(org.springframework.transaction.TransactionExecution)"><code>beforeBegin(TransactionExecution)</code></a>, so an invalid region fails the call before a
-connection is acquired. No region, a suppressed scope, or a transaction begun outside such a
-scope leaves <a href="../multiregion/RegionContext.html" title="class in com.cockroachlabs.data.multiregion"><code>RegionContext</code></a> untouched. The starter registers this listener with every
-<code>ConfigurableTransactionManager</code> bean.</div>
+<a href="#beforeBegin(org.springframework.transaction.TransactionExecution)"><code>beforeBegin(TransactionExecution)</code></a>, so an invalid region fails the call before
+a connection is acquired. No region, a suppressed scope, or a transaction begun outside
+such a scope leaves <a href="../multiregion/RegionContext.html" title="class in com.cockroachlabs.data.multiregion"><code>RegionContext</code></a> untouched. The starter registers this
+listener with every <code>ConfigurableTransactionManager</code> bean.</div>
 </div>
 </section>
 <section class="summary">
@@ -129,7 +131,8 @@ scope leaves <a href="../multiregion/RegionContext.html" title="class in com.coc
 <div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="CockroachDBRegions.Scope.html" class="type-name-link" title="interface in com.cockroachlabs.data.transaction">CockroachDBRegions.Scope</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">A scope opened by <a href="#bind(java.lang.String)"><code>bind(String)</code></a> or <a href="#suppress()"><code>suppress()</code></a>; closing it restores the outer scope.</div>
+<div class="block">A scope opened by <a href="#bind(java.lang.String)"><code>bind(String)</code></a> or <a href="#suppress()"><code>suppress()</code></a>; closing it restores the outer
+scope.</div>
 </div>
 </div>
 </section>
@@ -169,20 +172,20 @@ scope leaves <a href="../multiregion/RegionContext.html" title="class in com.coc
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="CockroachDBRegions.Scope.html" title="interface in com.cockroachlabs.data.transaction">CockroachDBRegions.Scope</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bind(java.lang.String)" class="member-name-link">bind</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;explicitRegion)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Opens a scope in which transactions that begin are bound to a region: <code>explicitRegion</code>
-when not <code>null</code>, otherwise the resolution chain.</div>
+<div class="block">Opens a scope in which transactions that begin are bound to a region:
+<code>explicitRegion</code> when not <code>null</code>, otherwise the resolution chain.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="CockroachDBRegions.Scope.html" title="interface in com.cockroachlabs.data.transaction">CockroachDBRegions.Scope</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#suppress()" class="member-name-link">suppress</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Opens a scope in which transactions that begin are bound to no region, for read-only
-transactions such as follower reads.</div>
+<div class="block">Opens a scope in which transactions that begin are bound to no region, for
+read-only transactions such as follower reads.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#validate(java.lang.String)" class="member-name-link">validate</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;region)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks that <code>region</code> is well formed and, when <code>cockroachdb.region.validate</code>
-is on, in <code>cockroachdb.region.allowed</code>.</div>
+<div class="block">Checks that <code>region</code> is well formed and, when
+<code>cockroachdb.region.validate</code> is on, in <code>cockroachdb.region.allowed</code>.</div>
 </div>
 </div>
 </div>
@@ -226,9 +229,9 @@ is on, in <code>cockroachdb.region.allowed</code>.</div>
 <h3>bind</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CockroachDBRegions.Scope.html" title="interface in com.cockroachlabs.data.transaction">CockroachDBRegions.Scope</a></span>&nbsp;<span class="element-name">bind</span><wbr><span class="parameters">(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;explicitRegion)</span></div>
-<div class="block">Opens a scope in which transactions that begin are bound to a region: <code>explicitRegion</code>
-when not <code>null</code>, otherwise the resolution chain. Scopes nest; close it in a
-<code>finally</code> or try-with-resources.</div>
+<div class="block">Opens a scope in which transactions that begin are bound to a region:
+<code>explicitRegion</code> when not <code>null</code>, otherwise the resolution chain.
+Scopes nest; close it in a <code>finally</code> or try-with-resources.</div>
 </div>
 </section>
 </li>
@@ -237,8 +240,8 @@ when not <code>null</code>, otherwise the resolution chain. Scopes nest; close i
 <h3>suppress</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CockroachDBRegions.Scope.html" title="interface in com.cockroachlabs.data.transaction">CockroachDBRegions.Scope</a></span>&nbsp;<span class="element-name">suppress</span>()</div>
-<div class="block">Opens a scope in which transactions that begin are bound to no region, for read-only
-transactions such as follower reads.</div>
+<div class="block">Opens a scope in which transactions that begin are bound to no region, for
+read-only transactions such as follower reads.</div>
 </div>
 </section>
 </li>
@@ -272,8 +275,8 @@ transactions such as follower reads.</div>
 <h3>validate</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">validate</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;region)</span></div>
-<div class="block">Checks that <code>region</code> is well formed and, when <code>cockroachdb.region.validate</code>
-is on, in <code>cockroachdb.region.allowed</code>.</div>
+<div class="block">Checks that <code>region</code> is well formed and, when
+<code>cockroachdb.region.validate</code> is on, in <code>cockroachdb.region.allowed</code>.</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if it isn't</dd>

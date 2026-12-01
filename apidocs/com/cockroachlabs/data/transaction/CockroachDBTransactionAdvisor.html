@@ -92,13 +92,15 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends org.springframework.aop.support.AbstractPointcutAdvisor
 implements org.springframework.beans.factory.BeanFactoryAware, org.springframework.beans.factory.SmartInitializingSingleton</span></div>
 <div class="block">Applies <code>CockroachDBTransactionInterceptor</code> to every method Spring treats as
-transactional: <code>@Transactional</code> on a method, class or interface, composed annotations
-such as <code>@CockroachDBTransactional</code>, and <code>jakarta.transaction.Transactional</code>.
+transactional: <code>@Transactional</code> on a method, class or interface, composed
+annotations such as <code>@CockroachDBTransactional</code>, and
+<code>jakarta.transaction.Transactional</code>.
 <p>
 It matches through the same <code>TransactionAttributeSource</code> as Spring's transaction
 advisor, so the two always agree on which methods are transactional. It is ordered at
 <code>LOWEST_PRECEDENCE - 2</code>, ahead of Spring's transaction advisor (which defaults to
-<code>LOWEST_PRECEDENCE</code>), so it wraps the transaction and each retry starts a new one.</div>
+<code>LOWEST_PRECEDENCE</code>), so it wraps the transaction and each retry starts a new
+one.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -123,7 +125,8 @@ advisor, so the two always agree on which methods are transactional. It is order
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#ORDER" class="member-name-link">ORDER</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Outside Spring's transaction advisor (<code>LOWEST_PRECEDENCE</code>) and <code>@FollowerRead</code>.</div>
+<div class="block">Outside Spring's transaction advisor (<code>LOWEST_PRECEDENCE</code>) and
+<code>@FollowerRead</code>.</div>
 </div>
 </div>
 <div class="inherited-list">
@@ -148,7 +151,8 @@ advisor, so the two always agree on which methods are transactional. It is order
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#afterSingletonsInstantiated()" class="member-name-link">afterSingletonsInstantiated</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Fails startup unless Spring's transaction advisor is present and runs inside this one.</div>
+<div class="block">Fails startup unless Spring's transaction advisor is present and runs inside this
+one.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.aopalliance.aop.Advice</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAdvice()" class="member-name-link">getAdvice</a>()</code></div>
@@ -187,7 +191,8 @@ advisor, so the two always agree on which methods are transactional. It is order
 <h3>ORDER</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ORDER</span></div>
-<div class="block">Outside Spring's transaction advisor (<code>LOWEST_PRECEDENCE</code>) and <code>@FollowerRead</code>.</div>
+<div class="block">Outside Spring's transaction advisor (<code>LOWEST_PRECEDENCE</code>) and
+<code>@FollowerRead</code>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -224,10 +229,11 @@ advisor, so the two always agree on which methods are transactional. It is order
 <h3>afterSingletonsInstantiated</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">afterSingletonsInstantiated</span>()</div>
-<div class="block">Fails startup unless Spring's transaction advisor is present and runs inside this one.
-Without it, <code>@Transactional</code> methods have no transaction to retry. Ordered outside
-this one, retries would happen inside a transaction that CockroachDB has already aborted; in
-practice every call would find a transaction active and quietly never retry.</div>
+<div class="block">Fails startup unless Spring's transaction advisor is present and runs inside this
+one. Without it, <code>@Transactional</code> methods have no transaction to retry.
+Ordered outside this one, retries would happen inside a transaction that
+CockroachDB has already aborted; in practice every call would find a transaction
+active and quietly never retry.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>afterSingletonsInstantiated</code>&nbsp;in interface&nbsp;<code>org.springframework.beans.factory.SmartInitializingSingleton</code></dd>

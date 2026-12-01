@@ -87,10 +87,11 @@ List&lt;ToolDescriptor&gt; tools = agent.listTools();      // MCP tools/list
 Object result = agent.invoke("health", Map.of());    // MCP tools/call
 </code></pre>
 
-<p>Least-privilege: destructive tools are excluded unless
-<a href="#allowDestructive(boolean)"><code>allowDestructive(boolean)</code></a> is enabled. A full MCP stdio/HTTP server is
-out of scope for this increment; adapt <a href="#listTools()"><code>listTools()</code></a>/<a href="#invoke(java.lang.String,java.util.Map)"><code>invoke(String, Map)</code></a>
-onto your transport of choice.</div>
+<p>
+Least-privilege: destructive tools are excluded unless
+<a href="#allowDestructive(boolean)"><code>allowDestructive(boolean)</code></a> is enabled. A full MCP stdio/HTTP server is out of
+scope for this increment; adapt <a href="#listTools()"><code>listTools()</code></a>/<a href="#invoke(java.lang.String,java.util.Map)"><code>invoke(String, Map)</code></a> onto your
+transport of choice.</div>
 </div>
 </section>
 <section class="summary">

@@ -85,11 +85,11 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Publishes application-side operational signals ("exhaust") to Cockroach Aegis.
 
-<p>The library sees app-attributed events — serialization retries, circuit
-trips — that the cluster alone cannot tie back to a specific service/method.
-Call these convenience methods from your retry/circuit hooks (or wire them into
-the metrics layer) to feed Aegis. Backed by any <a href="AegisClient.html" title="interface in com.cockroachlabs.data.continuum.aegis"><code>AegisClient</code></a>
-(the <a href="SimulatedAegisClient.html" title="class in com.cockroachlabs.data.continuum.aegis"><code>SimulatedAegisClient</code></a> by default).</div>
+<p>
+The library sees app-attributed events — serialization retries, circuit trips — that
+the cluster alone cannot tie back to a specific service/method. Call these convenience
+methods from your retry/circuit hooks (or wire them into the metrics layer) to feed
+Aegis. Backed by any <a href="AegisClient.html" title="interface in com.cockroachlabs.data.continuum.aegis"><code>AegisClient</code></a> (the <a href="SimulatedAegisClient.html" title="class in com.cockroachlabs.data.continuum.aegis"><code>SimulatedAegisClient</code></a> by default).</div>
 </div>
 </section>
 <section class="summary">

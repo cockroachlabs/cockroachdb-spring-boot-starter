@@ -88,9 +88,9 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>Record Components:</dt>
-<dd><code><span id="param-payload">payload</span></code> - the row changes; empty for a resolved-timestamp message. Never <code>null</code>, and
-       never holds <code>null</code>: a missing or <code>null</code> payload becomes an empty list, and
-       <code>null</code> entries are dropped</dd>
+<dd><code><span id="param-payload">payload</span></code> - the row changes; empty for a resolved-timestamp message. Never
+<code>null</code>, and never holds <code>null</code>: a missing or <code>null</code> payload becomes
+an empty list, and <code>null</code> entries are dropped</dd>
 <dd><code><span id="param-length">length</span></code> - the number of row changes CockroachDB sent</dd>
 <dd><code><span id="param-resolved">resolved</span></code> - the resolved timestamp, or <code>null</code> for a message of row changes</dd>
 </dl>

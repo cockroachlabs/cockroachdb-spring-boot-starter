@@ -78,15 +78,16 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">CloudClient</span></div>
-<div class="block">Client for the CockroachDB Cloud control-plane API (part of Cockroach
-Continuum): list clusters and configure metric export.
+<div class="block">Client for the CockroachDB Cloud control-plane API (part of Cockroach Continuum): list
+clusters and configure metric export.
 
-<p>This is an optional, separate surface from the core transaction path. Like
-<code>AegisClient</code>, a <a href="SimulatedCloudClient.html" title="class in com.cockroachlabs.data.continuum.cloud"><code>SimulatedCloudClient</code></a> is used whenever no API key
-is configured, so applications compile and run without a Continuum
-organization; set <code>cockroachdb.continuum.cloud.api-key</code> to target the
-real API (default base URL <code>https://cockroachlabs.cloud/api/v1</code>).
-Authentication uses a service-account secret key sent as a Bearer token.</div>
+<p>
+This is an optional, separate surface from the core transaction path. Like
+<code>AegisClient</code>, a <a href="SimulatedCloudClient.html" title="class in com.cockroachlabs.data.continuum.cloud"><code>SimulatedCloudClient</code></a> is used whenever no API key is
+configured, so applications compile and run without a Continuum organization; set
+<code>cockroachdb.continuum.cloud.api-key</code> to target the real API (default base URL
+<code>https://cockroachlabs.cloud/api/v1</code>). Authentication uses a service-account
+secret key sent as a Bearer token.</div>
 </div>
 </section>
 <section class="summary">

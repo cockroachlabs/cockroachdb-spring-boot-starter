@@ -89,14 +89,15 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements org.springframework.context.annotation.ImportAware</span></div>
 <div class="block">Registers the retry advisor and interceptor for
-<a href="../annotation/EnableCockroachDBTransactionManagement.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@EnableCockroachDBTransactionManagement</code></a>, the way
-Spring's <code>ProxyTransactionManagementConfiguration</code> registers its transaction advisor for
-<code>@EnableTransactionManagement</code>.
+<a href="../annotation/EnableCockroachDBTransactionManagement.html" title="annotation interface in com.cockroachlabs.data.annotation"><code>@EnableCockroachDBTransactionManagement</code></a>,
+the way Spring's <code>ProxyTransactionManagementConfiguration</code> registers its
+transaction advisor for <code>@EnableTransactionManagement</code>.
 <p>
-The interceptor looks up its collaborators (<a href="SerializationRetry.html" title="class in com.cockroachlabs.data.transaction"><code>SerializationRetry</code></a>, <a href="CockroachDBRegions.html" title="class in com.cockroachlabs.data.transaction"><code>CockroachDBRegions</code></a>
-and <a href="../autoconfigure/CockroachDBProperties.html" title="class in com.cockroachlabs.data.autoconfigure"><code>CockroachDBProperties</code></a>, provided by the starter's auto-configuration) on first use, so
-creating the advisor early, while bean post-processors are being registered, doesn't create them
-too early to be post-processed.</div>
+The interceptor looks up its collaborators (<a href="SerializationRetry.html" title="class in com.cockroachlabs.data.transaction"><code>SerializationRetry</code></a>,
+<a href="CockroachDBRegions.html" title="class in com.cockroachlabs.data.transaction"><code>CockroachDBRegions</code></a> and <a href="../autoconfigure/CockroachDBProperties.html" title="class in com.cockroachlabs.data.autoconfigure"><code>CockroachDBProperties</code></a>, provided by the starter's
+auto-configuration) on first use, so creating the advisor early, while bean
+post-processors are being registered, doesn't create them too early to be
+post-processed.</div>
 </div>
 </section>
 <section class="summary">

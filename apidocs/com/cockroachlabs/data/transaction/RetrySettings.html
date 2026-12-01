@@ -95,9 +95,9 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">RetrySettings</span>(int&nbsp;maxRetries, long&nbsp;delay, double&nbsp;multiplier, long&nbsp;maxDelay, long&nbsp;jitter)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">How a transaction that fails with SQLSTATE <code>40001</code> is retried: up to
-<code>maxRetries</code> times, waiting <code>delay</code> ms before the first retry, multiplying the
-wait by <code>multiplier</code> after each one, never waiting longer than <code>maxDelay</code> ms,
-and adding up to <code>jitter</code> ms of randomness either way.</div>
+<code>maxRetries</code> times, waiting <code>delay</code> ms before the first retry, multiplying
+the wait by <code>multiplier</code> after each one, never waiting longer than
+<code>maxDelay</code> ms, and adding up to <code>jitter</code> ms of randomness either way.</div>
 </div>
 </section>
 <section class="summary">

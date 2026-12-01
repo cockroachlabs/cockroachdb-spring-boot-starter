@@ -75,13 +75,15 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">McpClient</span></div>
 <div class="block">Minimal client for the Model Context Protocol (MCP).
 
-<p>MCP is a public, versioned protocol, so (unlike the not-yet-public Aegis REST
-API) this speaks the real wire format over the Streamable HTTP transport: the
-initialize handshake, <code>tools/list</code>, and <code>tools/call</code>. It is used, for
-example, to reach the Cockroach Continuum Cloud MCP server.
+<p>
+MCP is a public, versioned protocol, so (unlike the not-yet-public Aegis REST API) this
+speaks the real wire format over the Streamable HTTP transport: the initialize
+handshake, <code>tools/list</code>, and <code>tools/call</code>. It is used, for example, to
+reach the Cockroach Continuum Cloud MCP server.
 
-<p>The default fully-functional implementation is <code>SimulatedMcpClient</code>; the
-real one is <code>HttpMcpClient</code>. Select with <a href="ContinuumMcpFactory.html" title="class in com.cockroachlabs.data.continuum.mcp"><code>ContinuumMcpFactory</code></a>.</div>
+<p>
+The default fully-functional implementation is <code>SimulatedMcpClient</code>; the real one
+is <code>HttpMcpClient</code>. Select with <a href="ContinuumMcpFactory.html" title="class in com.cockroachlabs.data.continuum.mcp"><code>ContinuumMcpFactory</code></a>.</div>
 </div>
 </section>
 <section class="summary">

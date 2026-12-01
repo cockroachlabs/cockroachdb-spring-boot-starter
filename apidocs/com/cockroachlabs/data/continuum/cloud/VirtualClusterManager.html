@@ -88,9 +88,10 @@ loadScripts(document, 'script');</script>
 Continuum host cluster, using the <code>CREATE / SHOW / DROP VIRTUAL CLUSTER</code>
 statements. These require a Continuum-enabled cluster.
 
-<p>Virtual-cluster names are interpolated into DDL (identifiers cannot be bind
-parameters), so <a href="#create(java.lang.String)"><code>create(String)</code></a> / <a href="#drop(java.lang.String)"><code>drop(String)</code></a> validate the name against a
-strict identifier pattern to prevent SQL injection.</div>
+<p>
+Virtual-cluster names are interpolated into DDL (identifiers cannot be bind
+parameters), so <a href="#create(java.lang.String)"><code>create(String)</code></a> / <a href="#drop(java.lang.String)"><code>drop(String)</code></a> validate the name against a strict
+identifier pattern to prevent SQL injection.</div>
 </div>
 </section>
 <section class="summary">
@@ -138,8 +139,7 @@ strict identifier pattern to prevent SQL injection.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#routingConnString(java.lang.String,java.lang.String)" class="member-name-link">routingConnString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;base,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vclusterName)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Rewrites a connection string to route connections to the named virtual
-cluster.</div>
+<div class="block">Rewrites a connection string to route connections to the named virtual cluster.</div>
 </div>
 </div>
 </div>
@@ -207,10 +207,10 @@ cluster.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">routingConnString</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;base,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vclusterName)</span></div>
-<div class="block">Rewrites a connection string to route connections to the named virtual
-cluster. CockroachDB routes via the connection option <code>-ccluster=&lt;name&gt;</code>;
-this appends an <code>options</code> parameter carrying it. Assumes the base
-string does not already set <code>options</code>.</div>
+<div class="block">Rewrites a connection string to route connections to the named virtual cluster.
+CockroachDB routes via the connection option <code>-ccluster=&lt;name&gt;</code>; this appends
+an <code>options</code> parameter carrying it. Assumes the base string does not already
+set <code>options</code>.</div>
 </div>
 </section>
 </li>

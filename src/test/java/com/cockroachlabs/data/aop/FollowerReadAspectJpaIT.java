@@ -34,116 +34,120 @@ import static org.assertj.core.api.Assertions.*;
 @Testcontainers
 class FollowerReadAspectJpaIT {
 
-    @Container
-    static final CockroachContainer crdb = new CockroachContainer(
-            "cockroachdb/cockroach:v26.3.3");
+	@Container
+	static final CockroachContainer crdb = new CockroachContainer("cockroachdb/cockroach:v26.3.3");
 
-    static LocalContainerEntityManagerFactoryBean emfBean;
-    static EntityManager em;
-    static JdbcTemplate jdbc;
-    static JpaTransactionManager txManager;
-    static Catalog catalog;
+	static LocalContainerEntityManagerFactoryBean emfBean;
+	static EntityManager em;
+	static JdbcTemplate jdbc;
+	static JpaTransactionManager txManager;
+	static Catalog catalog;
 
-    @Entity(name = "JpaItem")
-    @Table(name = "jpa_items")
-    public static class JpaItem {
-        @Id
-        Integer id;
+	@Entity(name = "JpaItem")
+	@Table(name = "jpa_items")
+	public static class JpaItem {
 
-        protected JpaItem() {
-        }
+		@Id
+		Integer id;
 
-        JpaItem(Integer id) {
-            this.id = id;
-        }
-    }
+		protected JpaItem() {
+		}
 
-    public static class Catalog {
-        EntityManager em;
+		JpaItem(Integer id) {
+			this.id = id;
+		}
 
-        @FollowerRead
-        public Long count() {
-            return em.createQuery("select count(i) from JpaItem i", Long.class).getSingleResult();
-        }
+	}
 
-        @FollowerRead(secondsAgo = 5)
-        public Long countFiveSecondsAgo() {
-            return em.createQuery("select count(i) from JpaItem i", Long.class).getSingleResult();
-        }
-    }
+	public static class Catalog {
 
-    @BeforeAll
-    static void setUp() throws InterruptedException {
-        var ds = new DriverManagerDataSource(crdb.getJdbcUrl(), crdb.getUsername(), crdb.getPassword());
-        jdbc = new JdbcTemplate(ds);
-        jdbc.execute("CREATE TABLE jpa_items (id INT PRIMARY KEY)");
+		EntityManager em;
 
-        emfBean = new LocalContainerEntityManagerFactoryBean();
-        emfBean.setDataSource(ds);
-        emfBean.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
-        emfBean.setManagedTypes(PersistenceManagedTypes.of(JpaItem.class.getName()));
-        emfBean.setJpaPropertyMap(Map.of("hibernate.hbm2ddl.auto", "none"));
-        emfBean.afterPropertiesSet();
-        EntityManagerFactory emf = emfBean.getObject();
+		@FollowerRead
+		public Long count() {
+			return em.createQuery("select count(i) from JpaItem i", Long.class).getSingleResult();
+		}
 
-        txManager = new JpaTransactionManager(emf);
-        txManager.afterPropertiesSet();
-        em = SharedEntityManagerCreator.createSharedEntityManager(emf);
+		@FollowerRead(secondsAgo = 5)
+		public Long countFiveSecondsAgo() {
+			return em.createQuery("select count(i) from JpaItem i", Long.class).getSingleResult();
+		}
 
-        // Let the follower-read timestamp move past the table's creation.
-        Thread.sleep(8000);
+	}
 
-        var target = new Catalog();
-        target.em = em;
-        var factory = new AspectJProxyFactory(target);
-        factory.setProxyTargetClass(true);
-        factory.addAspect(new FollowerReadAspect(txManager, jdbc, new CockroachDBMetrics.InMemory()));
-        catalog = factory.getProxy();
-    }
+	@BeforeAll
+	static void setUp() throws InterruptedException {
+		var ds = new DriverManagerDataSource(crdb.getJdbcUrl(), crdb.getUsername(), crdb.getPassword());
+		jdbc = new JdbcTemplate(ds);
+		jdbc.execute("CREATE TABLE jpa_items (id INT PRIMARY KEY)");
 
-    @AfterAll
-    static void tearDown() {
-        emfBean.destroy();
-    }
+		emfBean = new LocalContainerEntityManagerFactoryBean();
+		emfBean.setDataSource(ds);
+		emfBean.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
+		emfBean.setManagedTypes(PersistenceManagedTypes.of(JpaItem.class.getName()));
+		emfBean.setJpaPropertyMap(Map.of("hibernate.hbm2ddl.auto", "none"));
+		emfBean.afterPropertiesSet();
+		EntityManagerFactory emf = emfBean.getObject();
 
-    private static int nextId() {
-        return (int) (System.nanoTime() & 0x7fffffff);
-    }
+		txManager = new JpaTransactionManager(emf);
+		txManager.afterPropertiesSet();
+		em = SharedEntityManagerCreator.createSharedEntityManager(emf);
 
-    private static void insertRow() {
-        new TransactionTemplate(txManager).executeWithoutResult(s -> em.persist(new JpaItem(nextId())));
-    }
+		// Let the follower-read timestamp move past the table's creation.
+		Thread.sleep(8000);
 
-    private static long currentCount() {
-        return jdbc.queryForObject("SELECT count(*) FROM jpa_items", Long.class);
-    }
+		var target = new Catalog();
+		target.em = em;
+		var factory = new AspectJProxyFactory(target);
+		factory.setProxyTargetClass(true);
+		factory.addAspect(new FollowerReadAspect(txManager, jdbc, new CockroachDBMetrics.InMemory()));
+		catalog = factory.getProxy();
+	}
 
-    @Test
-    void defaultReadsHistoricalSnapshot() {
-        insertRow();
-        assertThat(catalog.count()).isLessThan(currentCount());
-    }
+	@AfterAll
+	static void tearDown() {
+		emfBean.destroy();
+	}
 
-    @Test
-    void asOfIntervalReadsHistoricalSnapshot() {
-        insertRow();
-        assertThat(catalog.countFiveSecondsAgo()).isLessThan(currentCount());
-    }
+	private static int nextId() {
+		return (int) (System.nanoTime() & 0x7fffffff);
+	}
 
-    @Test
-    void nestedInReadWriteTransactionDoesNotJoinIt() {
-        long before = currentCount();
-        Long staleCount = new TransactionTemplate(txManager).execute(status -> {
-            em.persist(new JpaItem(nextId()));
-            em.flush();
-            Long n = catalog.count();
-            em.persist(new JpaItem(nextId()));
-            return n;
-        });
+	private static void insertRow() {
+		new TransactionTemplate(txManager).executeWithoutResult(s -> em.persist(new JpaItem(nextId())));
+	}
 
-        // The follower read ran in its own transaction and didn't see the outer writes...
-        assertThat(staleCount).isLessThanOrEqualTo(before);
-        // ...and the outer transaction stayed read-write and committed both rows.
-        assertThat(currentCount()).isEqualTo(before + 2);
-    }
+	private static long currentCount() {
+		return jdbc.queryForObject("SELECT count(*) FROM jpa_items", Long.class);
+	}
+
+	@Test
+	void defaultReadsHistoricalSnapshot() {
+		insertRow();
+		assertThat(catalog.count()).isLessThan(currentCount());
+	}
+
+	@Test
+	void asOfIntervalReadsHistoricalSnapshot() {
+		insertRow();
+		assertThat(catalog.countFiveSecondsAgo()).isLessThan(currentCount());
+	}
+
+	@Test
+	void nestedInReadWriteTransactionDoesNotJoinIt() {
+		long before = currentCount();
+		Long staleCount = new TransactionTemplate(txManager).execute(status -> {
+			em.persist(new JpaItem(nextId()));
+			em.flush();
+			Long n = catalog.count();
+			em.persist(new JpaItem(nextId()));
+			return n;
+		});
+
+		// The follower read ran in its own transaction and didn't see the outer writes...
+		assertThat(staleCount).isLessThanOrEqualTo(before);
+		// ...and the outer transaction stayed read-write and committed both rows.
+		assertThat(currentCount()).isEqualTo(before + 2);
+	}
+
 }

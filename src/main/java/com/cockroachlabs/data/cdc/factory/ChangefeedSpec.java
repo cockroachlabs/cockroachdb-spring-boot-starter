@@ -11,150 +11,169 @@ import org.jspecify.annotations.Nullable;
 
 public final class ChangefeedSpec {
 
-    private static final Pattern IDENTIFIER = Pattern.compile("^[a-zA-Z_][a-zA-Z0-9_]*$");
+	private static final Pattern IDENTIFIER = Pattern.compile("^[a-zA-Z_][a-zA-Z0-9_]*$");
 
-    private final String table;
-    private final List<String> columns;
-    private final String webhookUrl;
-    private final Map<String, String> options;
-    private final boolean skipTlsVerify;
+	private final String table;
 
-    private ChangefeedSpec(Builder builder) {
-        if (builder.webhookUrl == null || builder.webhookUrl.isBlank()) {
-            throw new IllegalStateException("webhookUrl is required");
-        }
-        this.table = builder.table;
-        this.columns = List.copyOf(builder.columns);
-        this.webhookUrl = builder.webhookUrl;
-        this.options = Map.copyOf(builder.options);
-        this.skipTlsVerify = builder.skipTlsVerify;
-    }
+	private final List<String> columns;
 
-    public static Builder forTable(String table) {
-        validateIdentifier(table, "table");
-        return new Builder(table);
-    }
+	private final String webhookUrl;
 
-    public String toSQL() {
-        StringBuilder sql = new StringBuilder("CREATE CHANGEFEED FOR TABLE ");
-        sql.append(table);
+	private final Map<String, String> options;
 
-        if (!columns.isEmpty()) {
-            sql.append("(");
-            sql.append(String.join(", ", columns));
-            sql.append(")");
-        }
+	private final boolean skipTlsVerify;
 
-        sql.append(" INTO '");
-        String sinkUrl = "webhook-" + webhookUrl;
-        if (skipTlsVerify && !sinkUrl.contains("insecure_tls_skip_verify")) {
-            sinkUrl += (sinkUrl.contains("?") ? "&" : "?") + "insecure_tls_skip_verify=true";
-        }
-        sql.append(escapeSqlString(sinkUrl));
-        sql.append("'");
+	private ChangefeedSpec(Builder builder) {
+		if (builder.webhookUrl == null || builder.webhookUrl.isBlank()) {
+			throw new IllegalStateException("webhookUrl is required");
+		}
+		this.table = builder.table;
+		this.columns = List.copyOf(builder.columns);
+		this.webhookUrl = builder.webhookUrl;
+		this.options = Map.copyOf(builder.options);
+		this.skipTlsVerify = builder.skipTlsVerify;
+	}
 
-        if (!options.isEmpty()) {
-            sql.append(" WITH ");
-            List<String> optParts = new ArrayList<>();
-            for (Map.Entry<String, String> entry : options.entrySet()) {
-                if (entry.getValue().isEmpty()) {
-                    optParts.add(entry.getKey());
-                } else {
-                    optParts.add(entry.getKey() + " = '" + escapeSqlString(entry.getValue()) + "'");
-                }
-            }
-            sql.append(String.join(", ", optParts));
-        }
+	public static Builder forTable(String table) {
+		validateIdentifier(table, "table");
+		return new Builder(table);
+	}
 
-        return sql.toString();
-    }
+	public String toSQL() {
+		StringBuilder sql = new StringBuilder("CREATE CHANGEFEED FOR TABLE ");
+		sql.append(table);
 
-    public String getTable() { return table; }
+		if (!columns.isEmpty()) {
+			sql.append("(");
+			sql.append(String.join(", ", columns));
+			sql.append(")");
+		}
 
-    public List<String> getColumns() { return columns; }
+		sql.append(" INTO '");
+		String sinkUrl = "webhook-" + webhookUrl;
+		if (skipTlsVerify && !sinkUrl.contains("insecure_tls_skip_verify")) {
+			sinkUrl += (sinkUrl.contains("?") ? "&" : "?") + "insecure_tls_skip_verify=true";
+		}
+		sql.append(escapeSqlString(sinkUrl));
+		sql.append("'");
 
-    public String getWebhookUrl() { return webhookUrl; }
+		if (!options.isEmpty()) {
+			sql.append(" WITH ");
+			List<String> optParts = new ArrayList<>();
+			for (Map.Entry<String, String> entry : options.entrySet()) {
+				if (entry.getValue().isEmpty()) {
+					optParts.add(entry.getKey());
+				}
+				else {
+					optParts.add(entry.getKey() + " = '" + escapeSqlString(entry.getValue()) + "'");
+				}
+			}
+			sql.append(String.join(", ", optParts));
+		}
 
-    public Map<String, String> getOptions() { return options; }
+		return sql.toString();
+	}
 
-    private static void validateIdentifier(String name, String label) {
-        if (!IDENTIFIER.matcher(name).matches()) {
-            throw new IllegalArgumentException(
-                    "Invalid " + label + ": '" + name + "' (must match [a-zA-Z_][a-zA-Z0-9_]*)");
-        }
-    }
+	public String getTable() {
+		return table;
+	}
 
-    private static String escapeSqlString(String value) {
-        return value.replace("'", "''");
-    }
+	public List<String> getColumns() {
+		return columns;
+	}
 
-    public static final class Builder {
+	public String getWebhookUrl() {
+		return webhookUrl;
+	}
 
-        private final String table;
-        private final List<String> columns = new ArrayList<>();
-        private @Nullable String webhookUrl;
-        private final Map<String, String> options = new LinkedHashMap<>();
-        private boolean skipTlsVerify = false;
+	public Map<String, String> getOptions() {
+		return options;
+	}
 
-        private Builder(String table) {
-            this.table = table;
-        }
+	private static void validateIdentifier(String name, String label) {
+		if (!IDENTIFIER.matcher(name).matches()) {
+			throw new IllegalArgumentException(
+					"Invalid " + label + ": '" + name + "' (must match [a-zA-Z_][a-zA-Z0-9_]*)");
+		}
+	}
 
-        public Builder columns(String... cols) {
-            for (String col : cols) {
-                validateIdentifier(col, "column");
-            }
-            this.columns.addAll(Arrays.asList(cols));
-            return this;
-        }
+	private static String escapeSqlString(String value) {
+		return value.replace("'", "''");
+	}
 
-        public Builder webhookUrl(String url) {
-            this.webhookUrl = url;
-            return this;
-        }
+	public static final class Builder {
 
-        public Builder withDiff() {
-            options.put("diff", "");
-            return this;
-        }
+		private final String table;
 
-        public Builder withUpdatedTimestamps() {
-            options.put("updated", "");
-            return this;
-        }
+		private final List<String> columns = new ArrayList<>();
 
-        public Builder withResolved(Duration interval) {
-            options.put("resolved", interval.getSeconds() + "s");
-            return this;
-        }
+		private @Nullable String webhookUrl;
 
-        public Builder withAuthHeader(String headerValue) {
-            options.put("webhook_auth_header", headerValue);
-            return this;
-        }
+		private final Map<String, String> options = new LinkedHashMap<>();
 
-        public Builder withFormat(String format) {
-            options.put("format", format);
-            return this;
-        }
+		private boolean skipTlsVerify = false;
 
-        public Builder withEnvelope(String envelope) {
-            options.put("envelope", envelope);
-            return this;
-        }
+		private Builder(String table) {
+			this.table = table;
+		}
 
-        public Builder skipTlsVerify() {
-            this.skipTlsVerify = true;
-            return this;
-        }
+		public Builder columns(String... cols) {
+			for (String col : cols) {
+				validateIdentifier(col, "column");
+			}
+			this.columns.addAll(Arrays.asList(cols));
+			return this;
+		}
 
-        public Builder option(String key, String value) {
-            options.put(key, value);
-            return this;
-        }
+		public Builder webhookUrl(String url) {
+			this.webhookUrl = url;
+			return this;
+		}
 
-        public ChangefeedSpec build() {
-            return new ChangefeedSpec(this);
-        }
-    }
+		public Builder withDiff() {
+			options.put("diff", "");
+			return this;
+		}
+
+		public Builder withUpdatedTimestamps() {
+			options.put("updated", "");
+			return this;
+		}
+
+		public Builder withResolved(Duration interval) {
+			options.put("resolved", interval.getSeconds() + "s");
+			return this;
+		}
+
+		public Builder withAuthHeader(String headerValue) {
+			options.put("webhook_auth_header", headerValue);
+			return this;
+		}
+
+		public Builder withFormat(String format) {
+			options.put("format", format);
+			return this;
+		}
+
+		public Builder withEnvelope(String envelope) {
+			options.put("envelope", envelope);
+			return this;
+		}
+
+		public Builder skipTlsVerify() {
+			this.skipTlsVerify = true;
+			return this;
+		}
+
+		public Builder option(String key, String value) {
+			options.put(key, value);
+			return this;
+		}
+
+		public ChangefeedSpec build() {
+			return new ChangefeedSpec(this);
+		}
+
+	}
+
 }

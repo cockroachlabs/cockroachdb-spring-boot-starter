@@ -17,58 +17,62 @@ import static org.mockito.Mockito.*;
 
 /**
  * How exceptions from a {@code @VirtualCluster} method reach its caller: a real
- * {@link DataSourceTransactionManager} runs the transaction over a mocked JDBC connection.
+ * {@link DataSourceTransactionManager} runs the transaction over a mocked JDBC
+ * connection.
  */
 class VirtualClusterAspectTest {
 
-    @VirtualCluster("analytics")
-    void report() {
-    }
+	@VirtualCluster("analytics")
+	void report() {
+	}
 
-    private final DataSource dataSource = mock(DataSource.class);
-    private final Connection connection = mock(Connection.class);
-    private final ProceedingJoinPoint pjp = mock(ProceedingJoinPoint.class);
+	private final DataSource dataSource = mock(DataSource.class);
 
-    private VirtualClusterAspect aspect;
-    private VirtualCluster annotation;
+	private final Connection connection = mock(Connection.class);
 
-    @BeforeEach
-    void setUp() throws Exception {
-        when(dataSource.getConnection()).thenReturn(connection);
-        when(connection.createStatement()).thenReturn(mock(Statement.class));
-        MethodSignature sig = mock(MethodSignature.class);
-        when(sig.getMethod()).thenReturn(getClass().getDeclaredMethod("report"));
-        when(pjp.getSignature()).thenReturn(sig);
-        annotation = getClass().getDeclaredMethod("report").getAnnotation(VirtualCluster.class);
-        aspect = new VirtualClusterAspect(
-                new DataSourceTransactionManager(dataSource), new JdbcTemplate(dataSource));
-    }
+	private final ProceedingJoinPoint pjp = mock(ProceedingJoinPoint.class);
 
-    @Test
-    void checkedExceptionReachesTheCallerAsTheSameInstance() throws Throwable {
-        IOException checked = new IOException("disk on fire");
-        when(pjp.proceed()).thenThrow(checked);
+	private VirtualClusterAspect aspect;
 
-        assertThatThrownBy(() -> aspect.around(pjp, annotation)).isSameAs(checked);
-        verify(connection).rollback();
-        verify(connection, never()).commit();
-    }
+	private VirtualCluster annotation;
 
-    @Test
-    void uncheckedExceptionReachesTheCallerAsTheSameInstance() throws Throwable {
-        IllegalStateException unchecked = new IllegalStateException("bug");
-        when(pjp.proceed()).thenThrow(unchecked);
+	@BeforeEach
+	void setUp() throws Exception {
+		when(dataSource.getConnection()).thenReturn(connection);
+		when(connection.createStatement()).thenReturn(mock(Statement.class));
+		MethodSignature sig = mock(MethodSignature.class);
+		when(sig.getMethod()).thenReturn(getClass().getDeclaredMethod("report"));
+		when(pjp.getSignature()).thenReturn(sig);
+		annotation = getClass().getDeclaredMethod("report").getAnnotation(VirtualCluster.class);
+		aspect = new VirtualClusterAspect(new DataSourceTransactionManager(dataSource), new JdbcTemplate(dataSource));
+	}
 
-        assertThatThrownBy(() -> aspect.around(pjp, annotation)).isSameAs(unchecked);
-        verify(connection).rollback();
-        verify(connection, never()).commit();
-    }
+	@Test
+	void checkedExceptionReachesTheCallerAsTheSameInstance() throws Throwable {
+		IOException checked = new IOException("disk on fire");
+		when(pjp.proceed()).thenThrow(checked);
 
-    @Test
-    void successCommitsAndReturnsTheResult() throws Throwable {
-        when(pjp.proceed()).thenReturn("ok");
+		assertThatThrownBy(() -> aspect.around(pjp, annotation)).isSameAs(checked);
+		verify(connection).rollback();
+		verify(connection, never()).commit();
+	}
 
-        assertThat(aspect.around(pjp, annotation)).isEqualTo("ok");
-        verify(connection).commit();
-    }
+	@Test
+	void uncheckedExceptionReachesTheCallerAsTheSameInstance() throws Throwable {
+		IllegalStateException unchecked = new IllegalStateException("bug");
+		when(pjp.proceed()).thenThrow(unchecked);
+
+		assertThatThrownBy(() -> aspect.around(pjp, annotation)).isSameAs(unchecked);
+		verify(connection).rollback();
+		verify(connection, never()).commit();
+	}
+
+	@Test
+	void successCommitsAndReturnsTheResult() throws Throwable {
+		when(pjp.proceed()).thenReturn("ok");
+
+		assertThat(aspect.around(pjp, annotation)).isEqualTo("ok");
+		verify(connection).commit();
+	}
+
 }

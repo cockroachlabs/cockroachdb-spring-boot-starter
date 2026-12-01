@@ -12,31 +12,31 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.context.annotation.Bean;
 
 /**
- * Registers the Continuum Cloud Actuator surfaces ({@code /actuator/continuum}
- * endpoint and a health indicator) when Spring Boot Actuator and the health
- * contributor API are on the classpath and a {@link CloudClient} bean exists.
+ * Registers the Continuum Cloud Actuator surfaces ({@code /actuator/continuum} endpoint
+ * and a health indicator) when Spring Boot Actuator and the health contributor API are on
+ * the classpath and a {@link CloudClient} bean exists.
  *
- * <p>Class presence is checked by name so this configuration loads harmlessly in
- * apps without Actuator.
+ * <p>
+ * Class presence is checked by name so this configuration loads harmlessly in apps
+ * without Actuator.
  */
 @AutoConfiguration(after = CockroachDBContinuumCloudAutoConfiguration.class)
-@ConditionalOnClass(name = {
-        "org.springframework.boot.actuate.endpoint.annotation.Endpoint",
-        "org.springframework.boot.health.contributor.HealthIndicator"
-})
+@ConditionalOnClass(name = { "org.springframework.boot.actuate.endpoint.annotation.Endpoint",
+		"org.springframework.boot.health.contributor.HealthIndicator" })
 @ConditionalOnBean(CloudClient.class)
 public class CockroachDBContinuumCloudActuatorAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean
-    public ContinuumCloudEndpoint continuumCloudEndpoint(CloudClient cloud,
-                                                         ObjectProvider<VirtualClusterManager> vclusters) {
-        return new ContinuumCloudEndpoint(cloud, vclusters);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public ContinuumCloudEndpoint continuumCloudEndpoint(CloudClient cloud,
+			ObjectProvider<VirtualClusterManager> vclusters) {
+		return new ContinuumCloudEndpoint(cloud, vclusters);
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    public ContinuumCloudHealthIndicator continuumCloudHealthIndicator(CloudClient cloud) {
-        return new ContinuumCloudHealthIndicator(cloud);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public ContinuumCloudHealthIndicator continuumCloudHealthIndicator(CloudClient cloud) {
+		return new ContinuumCloudHealthIndicator(cloud);
+	}
+
 }

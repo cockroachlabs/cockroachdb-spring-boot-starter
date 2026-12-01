@@ -3,6 +3,7 @@ plugins {
     id 'maven-publish'
     id 'io.spring.dependency-management' version '1.1.7'
     id 'net.ltgt.errorprone' version '5.2.0'
+    id 'io.spring.javaformat' version '0.0.48'
 }
 
 group = 'com.cockroachlabs'
@@ -146,6 +147,62 @@ tasks.register('examples') {
 
 tasks.named('build') {
     dependsOn 'guides', 'examples'
+}
+
+// Code formatting, the Spring way: Spring Java Format (tabs, 120 columns, deliberately
+// not configurable), the formatter Spring Boot uses. `./gradlew format` formats the
+// starter, the guides and the examples, and `check` runs `checkFormat`, which fails on
+// unformatted code. A local build (no CI variable) runs `format` first, so nobody has to
+// remember to; on CI the check catches what was never built locally.
+// The IntelliJ IDEA, Eclipse and VS Code plugins format the same way.
+//
+// Enforcement stays off until the codebase is reformatted in a formatting-only commit (#17).
+def formatEnforced = true
+def onCi = System.getenv('CI') != null
+
+// The guides and examples are separate builds and don't apply the plugin (readers see
+// the guides' build files), so this build formats their sources too.
+def formatConfig = io.spring.javaformat.config.JavaFormatConfig.findFrom(projectDir)
+def guideAndExampleSources = files('guides', 'examples').asFileTree.matching {
+    include '**/src/**/*.java'
+    exclude '**/build/**'
+}
+
+def formatGuidesAndExamples = tasks.register('formatGuidesAndExamples', io.spring.javaformat.gradle.tasks.Format) {
+    description = 'Apply Spring Java formatting for the guides and examples'
+    source = guideAndExampleSources
+}
+def checkFormatGuidesAndExamples = tasks.register('checkFormatGuidesAndExamples', io.spring.javaformat.gradle.tasks.CheckFormat) {
+    description = 'Run Spring Java formatting checks for the guides and examples'
+    source = guideAndExampleSources
+    reportLocation = layout.buildDirectory.file('reports/format/guidesAndExamples/check-format.txt').get().asFile
+}
+tasks.named('format') { dependsOn formatGuidesAndExamples }
+tasks.named('checkFormat') { dependsOn checkFormatGuidesAndExamples }
+
+tasks.matching { it.name in ['format', 'checkFormat'] }.configureEach {
+    group = 'formatting'
+}
+tasks.withType(io.spring.javaformat.gradle.tasks.FormatterTask).configureEach {
+    group = 'formatting'
+    encoding = 'UTF-8'
+    indentationStyle.convention(formatConfig.indentationStyle)
+    javaBaseline.convention(formatConfig.javaBaseline)
+}
+
+tasks.withType(io.spring.javaformat.gradle.tasks.CheckFormat).configureEach {
+    enabled = formatEnforced
+}
+
+if (formatEnforced && !onCi) {
+    tasks.named('check') { dependsOn 'format' }
+    ['compileJava', 'javadoc', 'sourcesJar', 'checkFormatMain'].each { name ->
+        tasks.named(name) { dependsOn 'formatMain' }
+    }
+    ['compileTestJava', 'checkFormatTest'].each { name ->
+        tasks.named(name) { dependsOn 'formatTest' }
+    }
+    checkFormatGuidesAndExamples.configure { dependsOn formatGuidesAndExamples }
 }
 
 publishing {

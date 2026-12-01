@@ -3,11 +3,11 @@ package com.cockroachlabs.data.annotation;
 import java.lang.annotation.*;
 
 /**
- * Marks a field as a CockroachDB computed (generated) column.
- * CockroachDB requires computed columns to be STORED.
+ * Marks a field as a CockroachDB computed (generated) column. CockroachDB requires
+ * computed columns to be STORED.
  *
  * <pre>{@code
- * @ComputedColumn(expression = "price * quantity")
+ * &#64;ComputedColumn(expression = "price * quantity")
  * private Integer total;
  * }</pre>
  */
@@ -16,9 +16,10 @@ import java.lang.annotation.*;
 @Documented
 public @interface ComputedColumn {
 
-    /** SQL expression for the computed column. */
-    String expression();
+	/** SQL expression for the computed column. */
+	String expression();
 
-    /** Whether the column is stored. CockroachDB requires {@code true}. */
-    boolean stored() default true;
+	/** Whether the column is stored. CockroachDB requires {@code true}. */
+	boolean stored() default true;
+
 }

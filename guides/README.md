@@ -143,6 +143,7 @@ Rules for the text:
 
 - Show the whole file the first time it appears, so a reader can paste it.
 - A step may show an intermediate version of a file, but the **last** version of each file the guide shows must match `complete/` exactly, character for character, including indentation and imports.
+- Java code in `initial/` and `complete/` is formatted with Spring Java Format (tabs), like the starter. Run `./gradlew format` from the root before copying code into the text, so the text matches too.
 - When you show program output, say which parts vary from run to run.
 - Explain why each step matters, not only what to type. The reader should come away understanding the database behavior behind the feature.
 

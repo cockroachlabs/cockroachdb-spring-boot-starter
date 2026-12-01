@@ -16,75 +16,82 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties("cockroachdb.continuum")
 public class CockroachDBContinuumProperties {
 
-    private Aegis aegis = new Aegis();
-    private Agent agent = new Agent();
+	private Aegis aegis = new Aegis();
 
-    public Aegis getAegis() {
-        return aegis;
-    }
+	private Agent agent = new Agent();
 
-    public void setAegis(Aegis aegis) {
-        this.aegis = aegis;
-    }
+	public Aegis getAegis() {
+		return aegis;
+	}
 
-    public Agent getAgent() {
-        return agent;
-    }
+	public void setAegis(Aegis aegis) {
+		this.aegis = aegis;
+	}
 
-    public void setAgent(Agent agent) {
-        this.agent = agent;
-    }
+	public Agent getAgent() {
+		return agent;
+	}
 
-    public static class Aegis {
+	public void setAgent(Agent agent) {
+		this.agent = agent;
+	}
 
-        private boolean enabled = true;
-        private String endpoint = "";
-        private String token = "";
+	public static class Aegis {
 
-        public boolean isEnabled() {
-            return enabled;
-        }
+		private boolean enabled = true;
 
-        public void setEnabled(boolean enabled) {
-            this.enabled = enabled;
-        }
+		private String endpoint = "";
 
-        public String getEndpoint() {
-            return endpoint;
-        }
+		private String token = "";
 
-        public void setEndpoint(String endpoint) {
-            this.endpoint = endpoint;
-        }
+		public boolean isEnabled() {
+			return enabled;
+		}
 
-        public String getToken() {
-            return token;
-        }
+		public void setEnabled(boolean enabled) {
+			this.enabled = enabled;
+		}
 
-        public void setToken(String token) {
-            this.token = token;
-        }
-    }
+		public String getEndpoint() {
+			return endpoint;
+		}
 
-    public static class Agent {
+		public void setEndpoint(String endpoint) {
+			this.endpoint = endpoint;
+		}
 
-        private boolean enabled = true;
-        private boolean allowDestructive = false;
+		public String getToken() {
+			return token;
+		}
 
-        public boolean isEnabled() {
-            return enabled;
-        }
+		public void setToken(String token) {
+			this.token = token;
+		}
 
-        public void setEnabled(boolean enabled) {
-            this.enabled = enabled;
-        }
+	}
 
-        public boolean isAllowDestructive() {
-            return allowDestructive;
-        }
+	public static class Agent {
 
-        public void setAllowDestructive(boolean allowDestructive) {
-            this.allowDestructive = allowDestructive;
-        }
-    }
+		private boolean enabled = true;
+
+		private boolean allowDestructive = false;
+
+		public boolean isEnabled() {
+			return enabled;
+		}
+
+		public void setEnabled(boolean enabled) {
+			this.enabled = enabled;
+		}
+
+		public boolean isAllowDestructive() {
+			return allowDestructive;
+		}
+
+		public void setAllowDestructive(boolean allowDestructive) {
+			this.allowDestructive = allowDestructive;
+		}
+
+	}
+
 }

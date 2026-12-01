@@ -23,42 +23,40 @@ import org.springframework.transaction.PlatformTransactionManager;
 @EnableConfigurationProperties(CockroachDBAIProperties.class)
 public class CockroachDBAIAutoConfiguration {
 
-    private static final Logger log = LoggerFactory.getLogger(CockroachDBAIAutoConfiguration.class);
+	private static final Logger log = LoggerFactory.getLogger(CockroachDBAIAutoConfiguration.class);
 
-    @Bean
-    @ConditionalOnMissingBean
-    public AIMetrics aiMetrics() {
-        return new AIMetrics.InMemory();
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public AIMetrics aiMetrics() {
+		return new AIMetrics.InMemory();
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    public VectorSearchTemplate vectorSearchTemplate(JdbcTemplate jdbcTemplate,
-                                                     PlatformTransactionManager txManager,
-                                                     AIMetrics metrics,
-                                                     CockroachDBAIProperties properties) {
-        if (properties.getVectorSearch().isEnableVectorIndex()) {
-            try {
-                jdbcTemplate.execute(VectorIndexHelper.enableVectorIndexSetting());
-                log.info("Enabled feature.vector_index.enabled cluster setting");
-            } catch (Exception ex) {
-                log.warn("Could not enable feature.vector_index.enabled: {}", ex.getMessage());
-            }
-        }
-        return new VectorSearchTemplate(jdbcTemplate, txManager, metrics);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public VectorSearchTemplate vectorSearchTemplate(JdbcTemplate jdbcTemplate, PlatformTransactionManager txManager,
+			AIMetrics metrics, CockroachDBAIProperties properties) {
+		if (properties.getVectorSearch().isEnableVectorIndex()) {
+			try {
+				jdbcTemplate.execute(VectorIndexHelper.enableVectorIndexSetting());
+				log.info("Enabled feature.vector_index.enabled cluster setting");
+			}
+			catch (Exception ex) {
+				log.warn("Could not enable feature.vector_index.enabled: {}", ex.getMessage());
+			}
+		}
+		return new VectorSearchTemplate(jdbcTemplate, txManager, metrics);
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    public VectorSearchAspect vectorSearchAspect(VectorSearchTemplate vectorSearchTemplate,
-                                                  AIMetrics metrics) {
-        return new VectorSearchAspect(vectorSearchTemplate, metrics);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public VectorSearchAspect vectorSearchAspect(VectorSearchTemplate vectorSearchTemplate, AIMetrics metrics) {
+		return new VectorSearchAspect(vectorSearchTemplate, metrics);
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    public SemanticSearchAspect semanticSearchAspect(VectorSearchTemplate vectorSearchTemplate,
-                                                      AIMetrics metrics) {
-        return new SemanticSearchAspect(vectorSearchTemplate, metrics);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public SemanticSearchAspect semanticSearchAspect(VectorSearchTemplate vectorSearchTemplate, AIMetrics metrics) {
+		return new SemanticSearchAspect(vectorSearchTemplate, metrics);
+	}
+
 }

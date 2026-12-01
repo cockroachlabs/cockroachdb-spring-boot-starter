@@ -9,7 +9,7 @@ import java.util.OptionalLong;
  */
 public record TableStorage(String schema, String table, OptionalLong rows, OptionalLong bytes) {
 
-    public String qualifiedName() {
-        return schema + "." + table;
-    }
+	public String qualifiedName() {
+		return schema + "." + table;
+	}
 }

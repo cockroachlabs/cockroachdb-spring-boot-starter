@@ -21,49 +21,42 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class CockroachDBRuntimeHintsTest {
 
-    private final RuntimeHints hints = new RuntimeHints();
+	private final RuntimeHints hints = new RuntimeHints();
 
-    CockroachDBRuntimeHintsTest() {
-        new CockroachDBRuntimeHints().registerHints(hints, getClass().getClassLoader());
-    }
+	CockroachDBRuntimeHintsTest() {
+		new CockroachDBRuntimeHints().registerHints(hints, getClass().getClassLoader());
+	}
 
-    @Test
-    void registersAnnotationsForReflection() {
-        assertThat(RuntimeHintsPredicates.reflection()
-                .onType(CockroachDBTransactional.class).test(hints)).isTrue();
-        assertThat(RuntimeHintsPredicates.reflection()
-                .onType(FollowerRead.class).test(hints)).isTrue();
-        assertThat(RuntimeHintsPredicates.reflection()
-                .onType(ComputedColumn.class).test(hints)).isTrue();
-        assertThat(RuntimeHintsPredicates.reflection()
-                .onType(CockroachDBCDC.class).test(hints)).isTrue();
-    }
+	@Test
+	void registersAnnotationsForReflection() {
+		assertThat(RuntimeHintsPredicates.reflection().onType(CockroachDBTransactional.class).test(hints)).isTrue();
+		assertThat(RuntimeHintsPredicates.reflection().onType(FollowerRead.class).test(hints)).isTrue();
+		assertThat(RuntimeHintsPredicates.reflection().onType(ComputedColumn.class).test(hints)).isTrue();
+		assertThat(RuntimeHintsPredicates.reflection().onType(CockroachDBCDC.class).test(hints)).isTrue();
+	}
 
-    @Test
-    void registersAspectsForReflection() {
-        assertThat(RuntimeHintsPredicates.reflection()
-                .onType(CockroachDBTransactionAdvisor.class).test(hints)).isTrue();
-    }
+	@Test
+	void registersAspectsForReflection() {
+		assertThat(RuntimeHintsPredicates.reflection().onType(CockroachDBTransactionAdvisor.class).test(hints))
+			.isTrue();
+	}
 
-    @Test
-    void registersCDCDtosForSerialization() {
-        assertThat(RuntimeHintsPredicates.reflection()
-                .onType(CDCEnvelope.class).test(hints)).isTrue();
-    }
+	@Test
+	void registersCDCDtosForSerialization() {
+		assertThat(RuntimeHintsPredicates.reflection().onType(CDCEnvelope.class).test(hints)).isTrue();
+	}
 
-    @Test
-    void registersServicesForReflection() {
-        assertThat(RuntimeHintsPredicates.reflection()
-                .onType(CockroachDBTransactionTemplate.class).test(hints)).isTrue();
-        assertThat(RuntimeHintsPredicates.reflection()
-                .onType(CockroachDBProperties.class).test(hints)).isTrue();
-    }
+	@Test
+	void registersServicesForReflection() {
+		assertThat(RuntimeHintsPredicates.reflection().onType(CockroachDBTransactionTemplate.class).test(hints))
+			.isTrue();
+		assertThat(RuntimeHintsPredicates.reflection().onType(CockroachDBProperties.class).test(hints)).isTrue();
+	}
 
-    @Test
-    void registersProxies() {
-        assertThat(RuntimeHintsPredicates.proxies()
-                .forInterfaces(RegionResolver.class).test(hints)).isTrue();
-        assertThat(RuntimeHintsPredicates.proxies()
-                .forInterfaces(CockroachDBMetrics.class).test(hints)).isTrue();
-    }
+	@Test
+	void registersProxies() {
+		assertThat(RuntimeHintsPredicates.proxies().forInterfaces(RegionResolver.class).test(hints)).isTrue();
+		assertThat(RuntimeHintsPredicates.proxies().forInterfaces(CockroachDBMetrics.class).test(hints)).isTrue();
+	}
+
 }

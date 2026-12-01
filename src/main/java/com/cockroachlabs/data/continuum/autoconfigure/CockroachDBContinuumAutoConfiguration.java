@@ -22,60 +22,60 @@ import org.springframework.transaction.PlatformTransactionManager;
 import javax.sql.DataSource;
 
 /**
- * Auto-configuration for the Cockroach Continuum surfaces: vCluster tagging,
- * Plenum storage insights, Aegis (simulated by default), and the agent/MCP tool
- * surface. Runs after {@link CockroachDBAutoConfiguration} so the shared
- * {@code JdbcTemplate} is available.
+ * Auto-configuration for the Cockroach Continuum surfaces: vCluster tagging, Plenum
+ * storage insights, Aegis (simulated by default), and the agent/MCP tool surface. Runs
+ * after {@link CockroachDBAutoConfiguration} so the shared {@code JdbcTemplate} is
+ * available.
  */
 @AutoConfiguration(after = CockroachDBAutoConfiguration.class)
 @ConditionalOnClass(DataSource.class)
 @EnableConfigurationProperties(CockroachDBContinuumProperties.class)
 public class CockroachDBContinuumAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean
-    public VirtualClusterAspect virtualClusterAspect(PlatformTransactionManager txManager,
-                                                     JdbcTemplate jdbcTemplate) {
-        return new VirtualClusterAspect(txManager, jdbcTemplate);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public VirtualClusterAspect virtualClusterAspect(PlatformTransactionManager txManager, JdbcTemplate jdbcTemplate) {
+		return new VirtualClusterAspect(txManager, jdbcTemplate);
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    public StorageInsights cockroachStorageInsights(JdbcTemplate jdbcTemplate) {
-        return new StorageInsights(jdbcTemplate);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public StorageInsights cockroachStorageInsights(JdbcTemplate jdbcTemplate) {
+		return new StorageInsights(jdbcTemplate);
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    @ConditionalOnProperty(prefix = "cockroachdb.continuum.aegis", name = "enabled",
-            havingValue = "true", matchIfMissing = true)
-    public AegisClient aegisClient(CockroachDBContinuumProperties props) {
-        CockroachDBContinuumProperties.Aegis a = props.getAegis();
-        if (!a.getEndpoint().isBlank()) {
-            return new HttpAegisClient(a.getEndpoint(), a.getToken());
-        }
-        return new SimulatedAegisClient();
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	@ConditionalOnProperty(prefix = "cockroachdb.continuum.aegis", name = "enabled", havingValue = "true",
+			matchIfMissing = true)
+	public AegisClient aegisClient(CockroachDBContinuumProperties props) {
+		CockroachDBContinuumProperties.Aegis a = props.getAegis();
+		if (!a.getEndpoint().isBlank()) {
+			return new HttpAegisClient(a.getEndpoint(), a.getToken());
+		}
+		return new SimulatedAegisClient();
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    @ConditionalOnBean(AegisClient.class)
-    public AegisExhaust aegisExhaust(AegisClient aegisClient) {
-        return new AegisExhaust(aegisClient);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	@ConditionalOnBean(AegisClient.class)
+	public AegisExhaust aegisExhaust(AegisClient aegisClient) {
+		return new AegisExhaust(aegisClient);
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    @ConditionalOnProperty(prefix = "cockroachdb.continuum.agent", name = "enabled",
-            havingValue = "true", matchIfMissing = true)
-    public CrdbOpsTools crdbOpsTools(JdbcTemplate jdbcTemplate, StorageInsights storageInsights) {
-        return new CrdbOpsTools(jdbcTemplate, storageInsights);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	@ConditionalOnProperty(prefix = "cockroachdb.continuum.agent", name = "enabled", havingValue = "true",
+			matchIfMissing = true)
+	public CrdbOpsTools crdbOpsTools(JdbcTemplate jdbcTemplate, StorageInsights storageInsights) {
+		return new CrdbOpsTools(jdbcTemplate, storageInsights);
+	}
 
-    @Bean
-    @ConditionalOnMissingBean
-    @ConditionalOnBean(CrdbOpsTools.class)
-    public CrdbAgent crdbAgent(CrdbOpsTools crdbOpsTools, CockroachDBContinuumProperties props) {
-        return CrdbAgent.from(crdbOpsTools).allowDestructive(props.getAgent().isAllowDestructive());
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	@ConditionalOnBean(CrdbOpsTools.class)
+	public CrdbAgent crdbAgent(CrdbOpsTools crdbOpsTools, CockroachDBContinuumProperties props) {
+		return CrdbAgent.from(crdbOpsTools).allowDestructive(props.getAgent().isAllowDestructive());
+	}
+
 }

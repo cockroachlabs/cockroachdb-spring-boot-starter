@@ -14,44 +14,47 @@ import org.springframework.boot.test.context.TestComponent;
 @TestComponent
 class TransferDemo implements CommandLineRunner {
 
-    private final TransferService transfers;
+	private final TransferService transfers;
 
-    TransferDemo(TransferService transfers) {
-        this.transfers = transfers;
-    }
+	TransferDemo(TransferService transfers) {
+		this.transfers = transfers;
+	}
 
-    @Override
-    public void run(String... args) {
-        BigDecimal before = transfers.totalBalance();
+	@Override
+	public void run(String... args) {
+		BigDecimal before = transfers.totalBalance();
 
-        CockroachDBConcurrencyRunner.Result result =
-                CockroachDBConcurrencyRunner.run(8, 25, this::randomTransfer);
+		CockroachDBConcurrencyRunner.Result result = CockroachDBConcurrencyRunner.run(8, 25, this::randomTransfer);
 
-        System.out.println();
-        System.out.println("Transfers succeeded: " + result.successes());
-        System.out.println("Transfers failed:    " + result.failures());
-        System.out.println("Attempts made:       " + transfers.attempts());
-        System.out.println("Total balance:       " + transfers.totalBalance() + " (started at " + before + ")");
-        result.errors().stream().findFirst().ifPresent(e ->
-                System.out.println("First failure:       " + e.getClass().getSimpleName()
-                        + " (SQLSTATE " + sqlState(e) + ")"));
-        System.out.println();
-    }
+		System.out.println();
+		System.out.println("Transfers succeeded: " + result.successes());
+		System.out.println("Transfers failed:    " + result.failures());
+		System.out.println("Attempts made:       " + transfers.attempts());
+		System.out.println("Total balance:       " + transfers.totalBalance() + " (started at " + before + ")");
+		result.errors()
+			.stream()
+			.findFirst()
+			.ifPresent(e -> System.out
+				.println("First failure:       " + e.getClass().getSimpleName() + " (SQLSTATE " + sqlState(e) + ")"));
+		System.out.println();
+	}
 
-    private static String sqlState(Throwable e) {
-        for (Throwable cause = e; cause != null; cause = cause.getCause()) {
-            if (cause instanceof SQLException sql) {
-                return sql.getSQLState();
-            }
-        }
-        return "unknown";
-    }
+	private static String sqlState(Throwable e) {
+		for (Throwable cause = e; cause != null; cause = cause.getCause()) {
+			if (cause instanceof SQLException sql) {
+				return sql.getSQLState();
+			}
+		}
+		return "unknown";
+	}
 
-    private void randomTransfer() {
-        if (ThreadLocalRandom.current().nextBoolean()) {
-            transfers.transfer(1, 2, BigDecimal.ONE);
-        } else {
-            transfers.transfer(2, 1, BigDecimal.ONE);
-        }
-    }
+	private void randomTransfer() {
+		if (ThreadLocalRandom.current().nextBoolean()) {
+			transfers.transfer(1, 2, BigDecimal.ONE);
+		}
+		else {
+			transfers.transfer(2, 1, BigDecimal.ONE);
+		}
+	}
+
 }

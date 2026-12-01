@@ -8,9 +8,10 @@ import org.testcontainers.cockroachdb.CockroachContainer;
 @TestConfiguration(proxyBeanMethods = false)
 class TestcontainersConfiguration {
 
-    @Bean
-    @ServiceConnection
-    CockroachContainer cockroach() {
-        return new CockroachContainer("cockroachdb/cockroach:v26.3.3");
-    }
+	@Bean
+	@ServiceConnection
+	CockroachContainer cockroach() {
+		return new CockroachContainer("cockroachdb/cockroach:v26.3.3");
+	}
+
 }

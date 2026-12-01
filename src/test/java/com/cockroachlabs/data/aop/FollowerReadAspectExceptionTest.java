@@ -18,64 +18,69 @@ import static org.mockito.Mockito.*;
 
 /**
  * How exceptions from a {@code @FollowerRead} method reach its caller: a real
- * {@link DataSourceTransactionManager} runs the transaction over a mocked JDBC connection.
+ * {@link DataSourceTransactionManager} runs the transaction over a mocked JDBC
+ * connection.
  */
 class FollowerReadAspectExceptionTest {
 
-    @FollowerRead
-    void followerRead() {
-    }
+	@FollowerRead
+	void followerRead() {
+	}
 
-    private final DataSource dataSource = mock(DataSource.class);
-    private final Connection connection = mock(Connection.class);
-    private final CockroachDBMetrics metrics = mock(CockroachDBMetrics.class);
-    private final ProceedingJoinPoint pjp = mock(ProceedingJoinPoint.class);
+	private final DataSource dataSource = mock(DataSource.class);
 
-    private FollowerReadAspect aspect;
+	private final Connection connection = mock(Connection.class);
 
-    @BeforeEach
-    void setUp() throws Exception {
-        when(dataSource.getConnection()).thenReturn(connection);
-        when(connection.createStatement()).thenReturn(mock(Statement.class));
-        Signature sig = mock(Signature.class);
-        when(sig.toShortString()).thenReturn("Catalog.count(..)");
-        when(pjp.getSignature()).thenReturn(sig);
-        aspect = new FollowerReadAspect(
-                new DataSourceTransactionManager(dataSource), new JdbcTemplate(dataSource), metrics);
-    }
+	private final CockroachDBMetrics metrics = mock(CockroachDBMetrics.class);
 
-    private FollowerRead annotation() throws NoSuchMethodException {
-        return getClass().getDeclaredMethod("followerRead").getAnnotation(FollowerRead.class);
-    }
+	private final ProceedingJoinPoint pjp = mock(ProceedingJoinPoint.class);
 
-    @Test
-    void checkedExceptionReachesTheCallerAsTheSameInstance() throws Throwable {
-        IOException checked = new IOException("disk on fire");
-        when(pjp.proceed()).thenThrow(checked);
+	private FollowerReadAspect aspect;
 
-        assertThatThrownBy(() -> aspect.around(pjp, annotation())).isSameAs(checked);
-        verify(connection).rollback();
-        verify(connection, never()).commit();
-        verify(metrics).recordFollowerRead(anyLong(), eq(false));
-    }
+	@BeforeEach
+	void setUp() throws Exception {
+		when(dataSource.getConnection()).thenReturn(connection);
+		when(connection.createStatement()).thenReturn(mock(Statement.class));
+		Signature sig = mock(Signature.class);
+		when(sig.toShortString()).thenReturn("Catalog.count(..)");
+		when(pjp.getSignature()).thenReturn(sig);
+		aspect = new FollowerReadAspect(new DataSourceTransactionManager(dataSource), new JdbcTemplate(dataSource),
+				metrics);
+	}
 
-    @Test
-    void uncheckedExceptionReachesTheCallerAsTheSameInstance() throws Throwable {
-        IllegalStateException unchecked = new IllegalStateException("bug");
-        when(pjp.proceed()).thenThrow(unchecked);
+	private FollowerRead annotation() throws NoSuchMethodException {
+		return getClass().getDeclaredMethod("followerRead").getAnnotation(FollowerRead.class);
+	}
 
-        assertThatThrownBy(() -> aspect.around(pjp, annotation())).isSameAs(unchecked);
-        verify(connection).rollback();
-        verify(connection, never()).commit();
-        verify(metrics).recordFollowerRead(anyLong(), eq(false));
-    }
+	@Test
+	void checkedExceptionReachesTheCallerAsTheSameInstance() throws Throwable {
+		IOException checked = new IOException("disk on fire");
+		when(pjp.proceed()).thenThrow(checked);
 
-    @Test
-    void successCommitsAndReturnsTheResult() throws Throwable {
-        when(pjp.proceed()).thenReturn(42);
+		assertThatThrownBy(() -> aspect.around(pjp, annotation())).isSameAs(checked);
+		verify(connection).rollback();
+		verify(connection, never()).commit();
+		verify(metrics).recordFollowerRead(anyLong(), eq(false));
+	}
 
-        assertThat(aspect.around(pjp, annotation())).isEqualTo(42);
-        verify(connection).commit();
-        verify(metrics).recordFollowerRead(anyLong(), eq(true));
-    }
+	@Test
+	void uncheckedExceptionReachesTheCallerAsTheSameInstance() throws Throwable {
+		IllegalStateException unchecked = new IllegalStateException("bug");
+		when(pjp.proceed()).thenThrow(unchecked);
+
+		assertThatThrownBy(() -> aspect.around(pjp, annotation())).isSameAs(unchecked);
+		verify(connection).rollback();
+		verify(connection, never()).commit();
+		verify(metrics).recordFollowerRead(anyLong(), eq(false));
+	}
+
+	@Test
+	void successCommitsAndReturnsTheResult() throws Throwable {
+		when(pjp.proceed()).thenReturn(42);
+
+		assertThat(aspect.around(pjp, annotation())).isEqualTo(42);
+		verify(connection).commit();
+		verify(metrics).recordFollowerRead(anyLong(), eq(true));
+	}
+
 }

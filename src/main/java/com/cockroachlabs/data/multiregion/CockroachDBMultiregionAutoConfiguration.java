@@ -12,20 +12,21 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 
 /**
- * Checks at startup that {@code @GlobalTable} and {@code @RegionalByRow} annotations agree with
- * the multi-region configuration of their tables and database. On by default in
- * {@code warn} mode; {@code cockroachdb.multiregion.mode=none} turns it off.
+ * Checks at startup that {@code @GlobalTable} and {@code @RegionalByRow} annotations
+ * agree with the multi-region configuration of their tables and database. On by default
+ * in {@code warn} mode; {@code cockroachdb.multiregion.mode=none} turns it off.
  */
 @AutoConfiguration(afterName = "org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration")
-@ConditionalOnClass({EntityManagerFactory.class, SessionFactoryImplementor.class})
+@ConditionalOnClass({ EntityManagerFactory.class, SessionFactoryImplementor.class })
 @ConditionalOnProperty(prefix = "cockroachdb.multiregion", name = "mode", matchIfMissing = true)
 @EnableConfigurationProperties(CockroachDBProperties.class)
 public class CockroachDBMultiregionAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean
-    public MultiregionVerifier cockroachDBMultiregionVerifier(
-            CockroachDBProperties properties, ObjectProvider<EntityManagerFactory> entityManagerFactories) {
-        return new MultiregionVerifier(properties.getMultiregion().getMode(), entityManagerFactories);
-    }
+	@Bean
+	@ConditionalOnMissingBean
+	public MultiregionVerifier cockroachDBMultiregionVerifier(CockroachDBProperties properties,
+			ObjectProvider<EntityManagerFactory> entityManagerFactories) {
+		return new MultiregionVerifier(properties.getMultiregion().getMode(), entityManagerFactories);
+	}
+
 }

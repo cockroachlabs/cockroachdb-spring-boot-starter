@@ -7,8 +7,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 // tag::repo[]
 public interface IdeaRepository extends JpaRepository<Idea, UUID> {
 
-    // tag::leaderboard-finder[]
-    List<Idea> findAllByOrderByVotesDesc();
-    // end::leaderboard-finder[]
+	// tag::leaderboard-finder[]
+	List<Idea> findAllByOrderByVotesDesc();
+	// end::leaderboard-finder[]
+
 }
 // end::repo[]

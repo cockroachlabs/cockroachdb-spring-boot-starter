@@ -11,17 +11,13 @@ import org.springframework.context.annotation.Bean;
 
 @AutoConfiguration
 @ConditionalOnClass(MeterRegistry.class)
-@ConditionalOnProperty(
-        prefix = "cockroachdb.metrics",
-        name = "enabled",
-        havingValue = "true",
-        matchIfMissing = true
-)
+@ConditionalOnProperty(prefix = "cockroachdb.metrics", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class CockroachDBMetricsAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean(CockroachDBMetrics.class)
-    public CockroachDBMetrics cockroachDBMicrometerMetrics(MeterRegistry registry) {
-        return new MicrometerCockroachDBMetrics(registry);
-    }
+	@Bean
+	@ConditionalOnMissingBean(CockroachDBMetrics.class)
+	public CockroachDBMetrics cockroachDBMicrometerMetrics(MeterRegistry registry) {
+		return new MicrometerCockroachDBMetrics(registry);
+	}
+
 }

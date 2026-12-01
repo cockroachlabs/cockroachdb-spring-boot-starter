@@ -23,46 +23,47 @@ import java.util.UUID;
 @EntityListeners(RegionalByRowListener.class)
 public class RegionalIdea {
 
-    @Id
-    private UUID id;
+	@Id
+	private UUID id;
 
-    @Column(nullable = false)
-    private String text;
+	@Column(nullable = false)
+	private String text;
 
-    @Column(nullable = false)
-    private int votes;
+	@Column(nullable = false)
+	private int votes;
 
-    @CrdbRegion
-    @Column(name = "crdb_region")
-    private String region;
+	@CrdbRegion
+	@Column(name = "crdb_region")
+	private String region;
 
-    protected RegionalIdea() {
-    }
+	protected RegionalIdea() {
+	}
 
-    public RegionalIdea(UUID id, String text, int votes) {
-        this.id = id;
-        this.text = text;
-        this.votes = votes;
-    }
+	public RegionalIdea(UUID id, String text, int votes) {
+		this.id = id;
+		this.text = text;
+		this.votes = votes;
+	}
 
-    public UUID getId() {
-        return id;
-    }
+	public UUID getId() {
+		return id;
+	}
 
-    public String getText() {
-        return text;
-    }
+	public String getText() {
+		return text;
+	}
 
-    public int getVotes() {
-        return votes;
-    }
+	public int getVotes() {
+		return votes;
+	}
 
-    public String getRegion() {
-        return region;
-    }
+	public String getRegion() {
+		return region;
+	}
 
-    public void setRegion(String region) {
-        this.region = region;
-    }
+	public void setRegion(String region) {
+		this.region = region;
+	}
+
 }
 // end::regional-entity[]

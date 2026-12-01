@@ -11,39 +11,40 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 public class RegionContextFilter extends OncePerRequestFilter {
 
-    private final CockroachDBProperties properties;
-    private final @Nullable RegionResolver resolver;
+	private final CockroachDBProperties properties;
 
-    public RegionContextFilter(CockroachDBProperties properties,
-                               @Nullable RegionResolver resolver) {
-        this.properties = properties;
-        this.resolver = resolver;
-    }
+	private final @Nullable RegionResolver resolver;
 
-    @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                                    HttpServletResponse response,
-                                    FilterChain chain) throws ServletException, IOException {
-        try {
-            String region = resolveFromRequest(request);
-            if (region != null && !region.isBlank()) {
-                RegionContext.set(region);
-            }
-            chain.doFilter(request, response);
-        } finally {
-            RegionContext.clear();
-        }
-    }
+	public RegionContextFilter(CockroachDBProperties properties, @Nullable RegionResolver resolver) {
+		this.properties = properties;
+		this.resolver = resolver;
+	}
 
-    private @Nullable String resolveFromRequest(HttpServletRequest request) {
-        String headerName = properties.getRegion().getHeaderName();
-        String fromHeader = request.getHeader(headerName);
-        if (fromHeader != null && !fromHeader.isBlank()) {
-            return fromHeader;
-        }
-        if (resolver != null) {
-            return resolver.resolve();
-        }
-        return null;
-    }
+	@Override
+	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
+			throws ServletException, IOException {
+		try {
+			String region = resolveFromRequest(request);
+			if (region != null && !region.isBlank()) {
+				RegionContext.set(region);
+			}
+			chain.doFilter(request, response);
+		}
+		finally {
+			RegionContext.clear();
+		}
+	}
+
+	private @Nullable String resolveFromRequest(HttpServletRequest request) {
+		String headerName = properties.getRegion().getHeaderName();
+		String fromHeader = request.getHeader(headerName);
+		if (fromHeader != null && !fromHeader.isBlank()) {
+			return fromHeader;
+		}
+		if (resolver != null) {
+			return resolver.resolve();
+		}
+		return null;
+	}
+
 }

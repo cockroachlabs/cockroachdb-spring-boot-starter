@@ -15,33 +15,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Import(TestcontainersConfiguration.class)
 class TransferServiceTests {
 
-    @Autowired
-    TransferService transfers;
+	@Autowired
+	TransferService transfers;
 
-    @Test
-    void concurrentTransfersAllSucceed() {
-        BigDecimal totalBefore = transfers.totalBalance();
-        int attemptsBefore = transfers.attempts();
+	@Test
+	void concurrentTransfersAllSucceed() {
+		BigDecimal totalBefore = transfers.totalBalance();
+		int attemptsBefore = transfers.attempts();
 
-        CockroachDBConcurrencyRunner.Result result =
-                CockroachDBConcurrencyRunner.run(8, 25, this::randomTransfer);
+		CockroachDBConcurrencyRunner.Result result = CockroachDBConcurrencyRunner.run(8, 25, this::randomTransfer);
 
-        // Every transfer eventually committed...
-        assertThat(result.failures()).isZero();
-        assertThat(result.successes()).isEqualTo(200);
+		// Every transfer eventually committed...
+		assertThat(result.failures()).isZero();
+		assertThat(result.successes()).isEqualTo(200);
 
-        // ...no money was created or lost...
-        assertThat(transfers.totalBalance()).isEqualByComparingTo(totalBefore);
+		// ...no money was created or lost...
+		assertThat(transfers.totalBalance()).isEqualByComparingTo(totalBefore);
 
-        // ...and some of them only got there by being retried.
-        assertThat(transfers.attempts() - attemptsBefore).isGreaterThan(200);
-    }
+		// ...and some of them only got there by being retried.
+		assertThat(transfers.attempts() - attemptsBefore).isGreaterThan(200);
+	}
 
-    private void randomTransfer() {
-        if (ThreadLocalRandom.current().nextBoolean()) {
-            transfers.transfer(1, 2, BigDecimal.ONE);
-        } else {
-            transfers.transfer(2, 1, BigDecimal.ONE);
-        }
-    }
+	private void randomTransfer() {
+		if (ThreadLocalRandom.current().nextBoolean()) {
+			transfers.transfer(1, 2, BigDecimal.ONE);
+		}
+		else {
+			transfers.transfer(2, 1, BigDecimal.ONE);
+		}
+	}
+
 }

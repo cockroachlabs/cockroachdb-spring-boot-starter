@@ -11,46 +11,47 @@ import java.util.UUID;
 @Table(name = "ideas")
 public class Idea {
 
-    @Id
-    private UUID id;
+	@Id
+	private UUID id;
 
-    @Column(nullable = false)
-    private String text;
+	@Column(nullable = false)
+	private String text;
 
-    @Column(nullable = false)
-    private int votes;
+	@Column(nullable = false)
+	private int votes;
 
-    protected Idea() {
-    }
+	protected Idea() {
+	}
 
-    public Idea(UUID id, String text, int votes) {
-        this.id = id;
-        this.text = text;
-        this.votes = votes;
-    }
+	public Idea(UUID id, String text, int votes) {
+		this.id = id;
+		this.text = text;
+		this.votes = votes;
+	}
 
-    public UUID getId() {
-        return id;
-    }
+	public UUID getId() {
+		return id;
+	}
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
+	public void setId(UUID id) {
+		this.id = id;
+	}
 
-    public String getText() {
-        return text;
-    }
+	public String getText() {
+		return text;
+	}
 
-    public void setText(String text) {
-        this.text = text;
-    }
+	public void setText(String text) {
+		this.text = text;
+	}
 
-    public int getVotes() {
-        return votes;
-    }
+	public int getVotes() {
+		return votes;
+	}
 
-    public void setVotes(int votes) {
-        this.votes = votes;
-    }
+	public void setVotes(int votes) {
+		this.votes = votes;
+	}
+
 }
 // end::entity[]

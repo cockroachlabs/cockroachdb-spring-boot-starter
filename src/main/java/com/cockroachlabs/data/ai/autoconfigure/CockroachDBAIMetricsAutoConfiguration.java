@@ -14,9 +14,10 @@ import org.springframework.context.annotation.Bean;
 @ConditionalOnProperty(prefix = "cockroachdb.ai", name = "enabled", havingValue = "true")
 public class CockroachDBAIMetricsAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean(AIMetrics.class)
-    public AIMetrics aiMicrometerMetrics(MeterRegistry registry) {
-        return new MicrometerAIMetrics(registry);
-    }
+	@Bean
+	@ConditionalOnMissingBean(AIMetrics.class)
+	public AIMetrics aiMicrometerMetrics(MeterRegistry registry) {
+		return new MicrometerAIMetrics(registry);
+	}
+
 }

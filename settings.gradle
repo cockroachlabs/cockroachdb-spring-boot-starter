@@ -1,3 +1,11 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        // Spring Java Format publishes its Gradle plugin to Maven Central.
+        mavenCentral()
+    }
+}
+
 plugins {
     // Downloads missing JDK toolchains (GraalVM 25 to build, JDK 17 to test).
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'

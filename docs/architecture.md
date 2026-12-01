@@ -52,6 +52,16 @@ The other side of the rule: **don't null-check a value whose type is non-null.**
 
 Mind where a type-use annotation goes: `String @Nullable []` (a nullable array), `float @Nullable []`, `String @Nullable ... columns`, and `Outer.@Nullable Inner` for a nested type. `@Nullable` on a local variable is never needed: NullAway infers it.
 
+### Formatted the Spring way
+
+Java code (the starter, the guides and the examples) is formatted with [Spring Java Format](https://github.com/spring-io/spring-javaformat), the formatter Spring Boot uses: tabs for indentation, lines wrapped at 120 characters. It is deliberately not configurable, so there is no style to debate.
+
+`./gradlew format` formats all of it. In an IDE, the [Spring Java Format plugin](https://github.com/spring-io/spring-javaformat#intellij-idea) for IntelliJ IDEA (or the Eclipse and VS Code ones) makes *Reformat Code* produce the same result as the build.
+
+Until the codebase is reformatted in a formatting-only pull request ([#17](https://github.com/cockroachlabs/cockroachdb-spring-boot-starter/issues/17)), `./gradlew format` rewrites nearly every file. Don't commit that as part of another change.
+
+The formatter only changes whitespace and line breaks, never what the code does. Even so, reformatting code a change doesn't otherwise touch is a change of its own ([rules.md](rules.md#2-reformatting-is-never-mixed-with-functional-changes)).
+
 ### Turn on only what's needed
 
 Each feature area (transactions, metrics, CDC, AI, Continuum) has its own auto-configuration, gated by classpath conditions and `cockroachdb.*` properties. Transaction retries are on by default because every CockroachDB application needs them; heavier features such as CDC and AI are off until an application enables them.
@@ -171,6 +181,7 @@ CDC handlers are discovered at startup via `@CockroachDBCDC` annotation scanning
 
 ```bash
 ./gradlew build          # Compile + test the starter, every guide and every example
+./gradlew format         # Format all Java code
 ./gradlew publishToMavenLocal   # Install to ~/.m2
 ```
 
@@ -186,4 +197,5 @@ These apply to the starter itself and shape what guides can assume ([guides.md](
 - Built with GraalVM 25 and compiled with `--release 17`, so the published jar runs on any Java 17+ JVM.
 - Main sources are checked by [NullAway](https://github.com/uber/NullAway) (through Error Prone, in JSpecify mode, for `com.cockroachlabs`), and a violation fails the build. Tests are not checked. `NullSafetyConventionsTest` checks by reflection what NullAway can't: that every package is `@NullMarked`, that overrides of Spring APIs keep Spring's nullness (return values included), and that `@Around` advice returns `@Nullable Object`. See [Null safety, the Spring way](#null-safety-the-spring-way). ArchUnit can't take this over yet: it doesn't import type-use annotations such as `@Nullable` ([TNG/ArchUnit#1382](https://github.com/TNG/ArchUnit/issues/1382)).
 - Tests run on JDK 17 by default; CI runs them on 17, 21 and 25.
+- Java code is formatted by Spring Java Format. The root build formats the guides' and examples' code too, so their own builds don't apply the plugin. See [Formatted the Spring way](#formatted-the-spring-way).
 - Integration tests use Testcontainers (`testcontainers-cockroachdb`) and need only a container runtime.

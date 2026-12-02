@@ -17,6 +17,12 @@ public class MicrometerCockroachDBMetrics implements CockroachDBMetrics {
 
 	private final Timer txDuration;
 
+	private final Counter followerReadTotal;
+
+	private final Counter followerReadFailure;
+
+	private final Timer followerReadDuration;
+
 	public MicrometerCockroachDBMetrics(MeterRegistry registry) {
 		this.txTotal = Counter.builder("cockroachdb.transactions.total")
 			.description("Total CockroachDB transactions")
@@ -32,6 +38,15 @@ public class MicrometerCockroachDBMetrics implements CockroachDBMetrics {
 			.register(registry);
 		this.txDuration = Timer.builder("cockroachdb.transactions.duration")
 			.description("Transaction duration including retries")
+			.register(registry);
+		this.followerReadTotal = Counter.builder("cockroachdb.follower.reads")
+			.description("Total follower reads executed")
+			.register(registry);
+		this.followerReadFailure = Counter.builder("cockroachdb.follower.reads.failure")
+			.description("Follower reads that threw an exception")
+			.register(registry);
+		this.followerReadDuration = Timer.builder("cockroachdb.follower.reads.duration")
+			.description("Follower-read transaction duration")
 			.register(registry);
 	}
 
@@ -71,6 +86,20 @@ public class MicrometerCockroachDBMetrics implements CockroachDBMetrics {
 		if (count == 0)
 			return 0;
 		return txDuration.totalTime(TimeUnit.MILLISECONDS) / count;
+	}
+
+	@Override
+	public void recordFollowerRead(long startNanos, boolean success) {
+		followerReadTotal.increment();
+		followerReadDuration.record(System.nanoTime() - startNanos, TimeUnit.NANOSECONDS);
+		if (!success) {
+			followerReadFailure.increment();
+		}
+	}
+
+	@Override
+	public long getFollowerReadCount() {
+		return (long) followerReadTotal.count();
 	}
 
 }

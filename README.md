@@ -512,7 +512,7 @@ When Spring Boot Actuator is on the classpath, the starter auto-registers Microm
 
 | Metric | Type | Description |
 |--------|------|-------------|
-| `cockroachdb.transactions` | Counter | Total transactions attempted |
+| `cockroachdb.transactions.total` | Counter | Total transactions attempted |
 | `cockroachdb.transactions.success` | Counter | Successful transactions |
 | `cockroachdb.transactions.failure` | Counter | Failed transactions (retries exhausted, or any other exception) |
 | `cockroachdb.transactions.retries` | Counter | Retry attempts (40001) |
@@ -764,6 +764,8 @@ When Actuator is on the classpath, the starter tracks:
 | Metric | Type | Description |
 |--------|------|-------------|
 | `cockroachdb.follower.reads` | Counter | Total follower reads executed |
+| `cockroachdb.follower.reads.failure` | Counter | Follower reads that threw an exception |
+| `cockroachdb.follower.reads.duration` | Timer | Follower-read transaction duration |
 
 ### 9. Vector Search (AI / RAG)
 

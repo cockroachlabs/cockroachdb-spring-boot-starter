@@ -15,7 +15,7 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 
 /**
  * Runs a test class only when the local 9-node cluster ({@code ./cluster.sh up}) is
- * reachable, so {@code ./mvnw package} still works without it.
+ * reachable, so {@code ./gradlew build} still works without it.
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

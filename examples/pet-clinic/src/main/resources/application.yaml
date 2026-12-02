@@ -2,7 +2,7 @@ spring:
   application:
     name: petclinic
   # The default profile is the New York clinic. Run one instance per region:
-  #   ./mvnw spring-boot:run -Dspring-boot.run.profiles=nyc|sfo|lon
+  #   ../../gradlew bootRun --args='--spring.profiles.active=nyc|sfo|lon'
   profiles:
     default: nyc
   datasource:

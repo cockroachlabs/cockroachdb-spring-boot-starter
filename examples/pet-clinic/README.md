@@ -56,8 +56,11 @@ EXPLAIN ANALYZE SELECT * FROM appointments
 
 ## Running it
 
-Requirements: Java 17 or newer (CI tests 17, 21 and 25), and Docker or Podman. With Podman, give the VM at least 6 GiB of memory
+Requirements: Java 17 or newer, and Docker or Podman. With Podman, give the VM at least 6 GiB of memory
 (`podman machine set --memory 8192`); nine nodes do not fit in the 2 GiB default.
+
+Run every command from this directory (`examples/pet-clinic`). The example has no Gradle wrapper of its own,
+so it uses the repository's (`../../gradlew`).
 
 ```bash
 ./cluster.sh up
@@ -70,15 +73,15 @@ when available and falls back to plain `podman`/`docker run` otherwise, so no co
 Then start one app instance per region, each in its own terminal:
 
 ```bash
-./mvnw spring-boot:run -Dspring-boot.run.profiles=nyc
+../../gradlew bootRun --args='--spring.profiles.active=nyc'
 ```
 
 ```bash
-./mvnw spring-boot:run -Dspring-boot.run.profiles=sfo
+../../gradlew bootRun --args='--spring.profiles.active=sfo'
 ```
 
 ```bash
-./mvnw spring-boot:run -Dspring-boot.run.profiles=lon
+../../gradlew bootRun --args='--spring.profiles.active=lon'
 ```
 
 Each profile connects straight to a gateway node in its own region. Sign in as `nyc`, `sfo` or `lon`
@@ -110,15 +113,15 @@ The local cluster has no simulated WAN latency, so cross-region hops cost micros
 ## Tests
 
 ```bash
-./mvnw test
+../../gradlew test
 ```
 
 The integration tests run against the local cluster as the London instance and skip themselves when the
 cluster is down. They cover follower-read staleness, eight receptionists racing for one slot (exactly one
 wins), and a booked slot disappearing from availability once the follower-read window passes.
 
-Code is formatted with [spring-javaformat](https://github.com/spring-io/spring-javaformat), the same as
-spring-petclinic. The build fails on unformatted code; fix it with `./mvnw spring-javaformat:apply`.
+Code is formatted with [Spring Java Format](https://github.com/spring-io/spring-javaformat), like the rest of
+this repository: run `./gradlew format` from the repository root.
 
 ## Notes and workarounds
 

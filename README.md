@@ -24,6 +24,13 @@ Short, executable tutorials, each one focused on a single feature and sized to f
 
 See [guides/README.md](guides/README.md) for how to follow a guide and how to write a new one.
 
+## Example apps
+
+Complete applications built on the starter, under [`examples/`](examples/). The root build compiles and tests each one against the starter in this checkout.
+
+- [Ideas Board](examples/ideas-board/README.md): retries, follower reads, metrics, CDC and vector search in one small app.
+- [PetClinic Global](examples/pet-clinic/README.md): Spring's PetClinic as a multi-region app, three clinics on three continents sharing one 9-node, 3-region CockroachDB cluster.
+
 ## Features
 
 - **Transaction retries** — `@Transactional` methods are retried on serialization conflicts (SQLSTATE `40001`) with exponential backoff; `@CockroachDBTransactional` is `@Transactional` plus per-method retry settings

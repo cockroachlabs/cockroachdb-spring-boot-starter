@@ -23,7 +23,7 @@ class VetController {
 
 	/** The vet directory spans all regions; a few seconds of staleness is fine. */
 	@GetMapping("/vets")
-	@FollowerRead(staleParam = "")
+	@FollowerRead
 	public String showVetList(Model model) {
 		model.addAttribute("clinics", clinics.findAllByOrderByCode());
 		model.addAttribute("vetsByClinic",

@@ -5,7 +5,7 @@ import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.UUID;
 
-import com.cockroachlabs.data.annotation.CockroachDB;
+import com.cockroachlabs.data.annotation.CockroachDBTransactional;
 import com.cockroachlabs.petclinic.clinic.Clinic;
 import com.cockroachlabs.petclinic.clinic.ClinicRepository;
 import com.cockroachlabs.petclinic.owner.OwnerRepository;
@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
  * Booking an appointment MUST talk to the leaseholder.
  * <p>
  * The availability page may be ~5 seconds stale, so booking never trusts it.
- * {@code @CockroachDB} opens a fresh SERIALIZABLE read-write transaction -- no
+ * {@code @CockroachDBTransactional} opens a SERIALIZABLE read-write transaction -- no
  * {@code AS OF SYSTEM TIME} -- so the slot check and the insert are served by the
  * leaseholder of the slot's range, in the clinic's home region. Two receptionists racing
  * for the same slot from different continents get exactly one booking: the loser either
@@ -46,7 +46,7 @@ public class BookingService {
 		this.appointments = appointments;
 	}
 
-	@CockroachDB
+	@CockroachDBTransactional
 	public Appointment book(UUID clinicId, UUID vetId, UUID ownerId, UUID petId, Instant startsAt, String description,
 			String bookedBy) {
 		Clinic clinic = clinics.getClinic(clinicId);

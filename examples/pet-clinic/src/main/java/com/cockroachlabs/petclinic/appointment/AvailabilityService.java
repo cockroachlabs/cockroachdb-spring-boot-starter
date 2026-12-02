@@ -51,7 +51,7 @@ public class AvailabilityService {
 		this.jdbc = jdbc;
 	}
 
-	@FollowerRead(staleParam = "")
+	@FollowerRead
 	public Availability availability(UUID clinicId, LocalDate date) {
 		long start = System.nanoTime();
 		Clinic clinic = clinics.getClinic(clinicId);

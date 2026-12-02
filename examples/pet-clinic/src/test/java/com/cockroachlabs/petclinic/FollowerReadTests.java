@@ -22,6 +22,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -61,6 +63,12 @@ class FollowerReadTests {
 	@Autowired
 	ClinicRepository clinics;
 
+	@Autowired
+	PlatformTransactionManager transactionManager;
+
+	@Autowired
+	JdbcClient jdbc;
+
 	@Test
 	void transactionReadsAtTheFollowerReadTimestamp() {
 		Duration staleness = Duration.between(probe.readTimestamp(), Instant.now());
@@ -69,9 +77,16 @@ class FollowerReadTests {
 	}
 
 	@Test
-	void staleParameterSwitchesBetweenFollowerAndCurrentReads() {
-		assertThat(Duration.between(probe.conditional(true), Instant.now())).isGreaterThan(FOLLOWER_LAG);
-		assertThat(Duration.between(probe.conditional(false), Instant.now())).isLessThan(Duration.ofSeconds(1));
+	void followerReadInsideATransactionLeavesTheCallerCurrentAndWritable() {
+		new TransactionTemplate(transactionManager).executeWithoutResult((status) -> {
+			assertThat(Duration.between(probe.readTimestamp(), Instant.now())).isGreaterThan(FOLLOWER_LAG);
+
+			// The caller's transaction was suspended, not joined: still current and
+			// read-write.
+			Instant callerTimestamp = jdbc.sql("SELECT transaction_timestamp()").query(Instant.class).single();
+			assertThat(Duration.between(callerTimestamp, Instant.now())).isLessThan(Duration.ofSeconds(1));
+			assertThat(jdbc.sql("SHOW transaction_read_only").query(String.class).single()).isEqualTo("off");
+		});
 	}
 
 	@Test
@@ -133,17 +148,12 @@ class FollowerReadTests {
 			this.appointments = appointments;
 		}
 
-		@FollowerRead(staleParam = "")
+		@FollowerRead
 		public Instant readTimestamp() {
 			return transactionTimestamp();
 		}
 
 		@FollowerRead
-		public Instant conditional(boolean stale) {
-			return transactionTimestamp();
-		}
-
-		@FollowerRead(staleParam = "")
 		public boolean appointmentExists(UUID id) {
 			return appointments.existsById(id);
 		}

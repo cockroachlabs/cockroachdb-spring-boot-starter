@@ -26,7 +26,7 @@ Every region holds a replica of every clinic's appointments, so browsing San Fra
 London is answered by a London replica. The page shows how stale the data is.
 
 **Booking an appointment MUST talk to the leaseholder.** `BookingService.book` is annotated with
-`@CockroachDB`: a fresh `SERIALIZABLE` read-write transaction (no `AS OF SYSTEM TIME`) that locks and
+`@CockroachDBTransactional`: a `SERIALIZABLE` read-write transaction (no `AS OF SYSTEM TIME`) that locks and
 re-checks the slot, then inserts. That work is served by the leaseholder in the clinic's home region, and
 40001 serialization conflicts are retried automatically. A unique index on
 `(crdb_region, vet_id, starts_at)` makes double booking impossible. Including `crdb_region` keeps the
@@ -124,17 +124,12 @@ spring-petclinic. The build fails on unformatted code; fix it with `./mvnw sprin
 
 - **Flyway on CockroachDB v26.** Flyway reads `crdb_internal` to detect the server version, and v26
   restricts that by default. Only Flyway's connection sets `allow_unsafe_internals`; see `application.yaml`.
-- **40001 retries under JPA.** Hibernate reports serialization failures as `JpaSystemException`, which
-  the starter's retry loop does not recognize. `SqlStateTranslationConfig` translates by SQLSTATE so
-  they become retryable `TransientDataAccessException`s.
-- **Don't set a starter region.** The starter's region support issues `SET crdb_region = ...`, which
-  CockroachDB rejects (`crdb_region` is a column, not a session variable). This app sets each row's
-  `crdb_region` explicitly from its clinic and never sets `cockroachdb.region.default`, `RegionContext`,
-  or the `X-CockroachDB-Region` header.
-- **Never call a `@FollowerRead` method inside another transaction.** In starter 0.1.2 it joins the
-  caller's transaction and issues `SET TRANSACTION AS OF SYSTEM TIME` there, which silently makes the
-  caller's transaction historical and read-only (its next write fails with
-  `cannot execute UPDATE in a read-only transaction`). Here every follower read is called straight from a
-  controller, outside any transaction.
-- `@GlobalTable` is a documentation-only marker today; the `LOCALITY` clauses in the Flyway scripts do
-  the real work.
+- **The app sets regions per row, not through the starter.** Each row's `crdb_region` is set explicitly
+  from its clinic, so the app never sets `cockroachdb.region.default-region`, `RegionContext`, or the
+  `X-CockroachDB-Region` header.
+- **`@FollowerRead` always starts its own transaction.** It runs `REQUIRES_NEW`, so calling one inside
+  another transaction suspends the caller's transaction rather than making it historical and read-only.
+  Here every follower read is called straight from a controller anyway.
+- `@GlobalTable` and `@RegionalByRow` don't change the schema; the `LOCALITY` clauses in the Flyway
+  scripts do the real work. The starter checks the annotations against the live schema at startup and
+  logs any mismatch (`cockroachdb.multiregion.mode`, `warn` by default).

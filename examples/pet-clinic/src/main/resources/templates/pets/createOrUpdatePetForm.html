@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body}, 'owners')}">
+<body>
+<h2 class="page-title" th:text="${pet.isNew()} ? 'New pet' : 'Edit pet'">Pet</h2>
+<p class="mb-4">Owner: <strong th:text="${owner.firstName + ' ' + owner.lastName}"></strong>
+  &middot; the pet is homed with its owner in <span class="badge" th:text="${owner.region}"></span></p>
+<form th:object="${pet}" method="post" class="panel max-w-xl space-y-4">
+  <div>
+    <label class="field-label" for="name">Name</label>
+    <input class="field" th:field="*{name}" th:errorclass="is-invalid">
+    <p class="field-error" th:errors="*{name}"></p>
+  </div>
+  <div>
+    <label class="field-label" for="birthDate">Birth date</label>
+    <input class="field" type="date" th:field="*{birthDate}" th:errorclass="is-invalid">
+    <p class="field-error" th:errors="*{birthDate}"></p>
+  </div>
+  <div>
+    <label class="field-label" for="type">Type</label>
+    <select class="field" th:field="*{type}" th:errorclass="is-invalid">
+      <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}"></option>
+    </select>
+    <p class="field-error" th:errors="*{type}"></p>
+  </div>
+  <button class="btn btn-primary" type="submit" th:text="${pet.isNew()} ? 'Add pet' : 'Update pet'">Save</button>
+</form>
+</body>
+</html>

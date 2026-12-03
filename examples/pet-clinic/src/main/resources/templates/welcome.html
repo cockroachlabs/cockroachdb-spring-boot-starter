@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body}, 'home')}">
+<body>
+<section class="mb-8">
+  <p class="mb-2 text-sm font-semibold tracking-widest text-magenta uppercase">Cockroach Continuum &times; Spring</p>
+  <h2 class="text-3xl sm:text-4xl">Welcome to PetClinic Global</h2>
+  <p class="mt-2 text-lg text-ink-soft">Three clinics, one database, three continents.</p>
+</section>
+
+<div class="mb-10 grid gap-4 md:grid-cols-3">
+  <div class="panel flex flex-col" th:each="clinic : ${clinics}"
+       th:classappend="${clinic.code == instance.clinic()} ? 'border-cockroach ring-2 ring-cockroach/30'">
+    <div class="flex items-start justify-between gap-2">
+      <h3 class="text-lg" th:text="${clinic.name}">PetClinic</h3>
+      <span th:if="${clinic.code == instance.clinic()}"
+            class="rounded-full bg-cockroach px-2 py-0.5 text-xs font-semibold text-white">You are here</span>
+    </div>
+    <p class="text-sm text-ink-soft" th:text="${clinic.city}">City</p>
+    <p class="mt-3 mb-4 text-sm">
+      Data homed in <span class="badge" th:text="${clinic.region}">region</span><br>
+      Open <span th:text="${clinic.opensAt}">08:00</span>&ndash;<span th:text="${clinic.closesAt}">17:00</span>
+      (<span th:text="${clinic.timeZone}">tz</span>)
+    </p>
+    <a class="btn btn-sm btn-outline mt-auto self-start" th:href="@{/clinics/{code}/availability(code=${clinic.code})}">Check availability</a>
+  </div>
+</div>
+
+<h3 class="mb-3 text-xl">What to look for</h3>
+<ul class="grid gap-3 sm:grid-cols-2">
+  <li class="rounded-lg bg-white p-4 shadow-sm"><strong>GLOBAL tables</strong> &mdash; clinics, pet types, specialties and <em>logins</em> read locally in every region.</li>
+  <li class="rounded-lg bg-white p-4 shadow-sm"><strong>REGIONAL BY ROW tables</strong> &mdash; owners, pets, vets and appointments are homed in their clinic's region.</li>
+  <li class="rounded-lg bg-white p-4 shadow-sm"><strong>Availability is a follower read</strong> &mdash; served by the nearest replica, a few seconds stale, never leaving your region.</li>
+  <li class="rounded-lg bg-white p-4 shadow-sm"><strong>Booking talks to the leaseholder</strong> &mdash; a fresh serializable transaction re-checks the slot, so no double bookings.</li>
+</ul>
+</body>
+</html>

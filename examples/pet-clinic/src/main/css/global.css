@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* Thymeleaf templates live outside Tailwind's default scan path. */
+@source "../resources/templates/**/*.html";
+
+/*
+ * Cockroach Labs / Continuum brand, taken from the Continuum course theme
+ * (cockroachlabs-light.css): ink body text, purple headings, blue links,
+ * magenta selection and the lavender callout background.
+ */
+@theme {
+    --color-ink: #190F33;
+    --color-ink-soft: #3B3355;
+    --color-cockroach: #6933FF;
+    --color-cockroach-dark: #5226CC;
+    --color-link: #0055FF;
+    --color-magenta: #B921F1;
+    --color-lavender: #E1D6FF;
+    --color-lavender-soft: #F4F0FF;
+    --color-lime: #AEDE54;
+    --color-spring: #6DB33F;
+
+    --font-sans: "Source Sans 3", "Source Sans Pro", Lato, ui-sans-serif, system-ui, sans-serif;
+    --font-display: Poppins, ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    body {
+        @apply bg-lavender-soft font-sans text-ink antialiased;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display font-semibold text-cockroach;
+    }
+
+    a {
+        @apply text-link;
+    }
+
+    ::selection {
+        @apply bg-magenta text-white;
+    }
+
+    code {
+        @apply rounded bg-lavender/60 px-1 py-0.5 font-mono text-[0.85em] text-ink;
+    }
+}
+
+@layer components {
+    .page-title {
+        @apply mb-4 text-2xl sm:text-3xl;
+    }
+
+    .panel {
+        @apply rounded-xl border border-lavender bg-white p-5 shadow-sm;
+    }
+
+    .btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg px-4 py-2 text-sm font-semibold no-underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cockroach focus-visible:ring-offset-2;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1 text-xs;
+    }
+
+    .btn-primary {
+        @apply bg-cockroach text-white hover:bg-cockroach-dark;
+    }
+
+    .btn-outline {
+        @apply border border-cockroach bg-white text-cockroach hover:bg-lavender;
+    }
+
+    .btn-ghost {
+        @apply border border-ink/20 bg-white text-ink hover:bg-lavender-soft;
+    }
+
+    .badge {
+        @apply inline-flex items-center rounded-full bg-lavender px-2 py-0.5 font-mono text-xs font-medium text-ink;
+    }
+
+    .badge-tag {
+        @apply inline-flex items-center rounded-full bg-link/10 px-2 py-0.5 text-xs font-medium text-link;
+    }
+
+    .field-label {
+        @apply mb-1 block text-sm font-semibold text-ink;
+    }
+
+    .field {
+        @apply block w-full rounded-lg border border-ink/20 bg-white px-3 py-2 text-ink shadow-sm focus:border-cockroach focus:ring-2 focus:ring-cockroach/30 focus:outline-none;
+    }
+
+    .field.is-invalid {
+        @apply border-red-500 focus:border-red-500 focus:ring-red-500/30;
+    }
+
+    .field-error {
+        @apply mt-1 text-sm text-red-600;
+    }
+
+    .data-table {
+        @apply w-full text-left text-sm;
+    }
+
+    .data-table th {
+        @apply border-b border-lavender px-3 py-2 font-semibold text-ink-soft;
+    }
+
+    .data-table td {
+        @apply border-b border-lavender/70 px-3 py-2;
+    }
+
+    .alert {
+        @apply mb-4 rounded-lg border-l-4 px-4 py-3 text-sm;
+    }
+
+    .alert-success {
+        @apply border-emerald-500 bg-emerald-50 text-emerald-900;
+    }
+
+    .alert-info {
+        @apply border-link bg-link/5 text-ink;
+    }
+
+    .alert-warning {
+        @apply border-amber-500 bg-amber-50 text-amber-900;
+    }
+
+    .alert-danger {
+        @apply border-red-500 bg-red-50 text-red-900;
+    }
+
+    .nav-link {
+        @apply rounded-md px-3 py-2 text-sm font-medium text-white/80 no-underline hover:bg-white/10 hover:text-white;
+    }
+
+    .nav-link.active {
+        @apply bg-white/10 text-lime;
+    }
+
+    /* The Continuum mark is drawn with currentColor; a mask keeps it tintable from an <img>-free span. */
+    .logo-mark {
+        @apply inline-block bg-current;
+        mask: url("../images/new-logo-mark.svg") no-repeat center / contain;
+    }
+}

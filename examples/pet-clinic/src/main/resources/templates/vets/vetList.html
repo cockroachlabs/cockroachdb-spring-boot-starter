@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body}, 'vets')}">
+<body>
+<h2 class="page-title">Veterinarians</h2>
+<p class="mb-6 rounded-lg border-l-4 border-link bg-lavender/50 px-4 py-3 text-sm">
+  The vet directory is a follower read: every region answers from its local replicas.
+</p>
+<div class="grid gap-4 lg:grid-cols-3">
+  <section th:each="clinic : ${clinics}" class="panel">
+    <h3 class="mb-1 text-lg" th:text="${clinic.name + ', ' + clinic.city}"></h3>
+    <span class="badge mb-3" th:text="${clinic.region}"></span>
+    <table class="data-table">
+      <thead><tr><th class="pl-0">Name</th><th>Specialties</th></tr></thead>
+      <tbody>
+      <tr th:each="vet : ${vetsByClinic.getOrDefault(clinic.id, {})}">
+        <td class="pl-0 whitespace-nowrap" th:text="${'Dr. ' + vet.name}"></td>
+        <td>
+          <span class="flex flex-wrap gap-1">
+            <span th:each="s : ${vet.specialties}" class="badge-tag" th:text="${s.name}"></span>
+            <span th:if="${vet.specialties.isEmpty()}" class="text-ink-soft">none</span>
+          </span>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>

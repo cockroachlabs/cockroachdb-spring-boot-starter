@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body}, 'login')}">
+<body>
+<div class="mx-auto max-w-md">
+  <div class="mb-6 flex items-center gap-3">
+    <span class="logo-mark size-10 text-cockroach" aria-hidden="true"></span>
+    <h2 class="text-3xl">Sign in</h2>
+  </div>
+  <p class="mb-4 text-ink-soft">
+    Credentials are checked against the <code>users</code> table, which is <code>LOCALITY GLOBAL</code>:
+    every region holds a consistent copy, so login is a local read wherever you are.
+  </p>
+  <div class="alert alert-danger" th:if="${param.error}">Invalid username or password.</div>
+  <div class="alert alert-info" th:if="${param.logout}">You have been signed out.</div>
+  <form th:action="@{/login}" method="post" class="panel space-y-4">
+    <div>
+      <label class="field-label" for="username">Username</label>
+      <input class="field" id="username" name="username" autocomplete="username" autofocus>
+    </div>
+    <div>
+      <label class="field-label" for="password">Password</label>
+      <input class="field" id="password" name="password" type="password" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary w-full" type="submit">Sign in</button>
+  </form>
+  <p class="mt-4 text-sm text-ink-soft">
+    Demo receptionists: <code>nyc</code>, <code>sfo</code>, <code>lon</code> &mdash; password <code>petclinic</code>.
+  </p>
+</div>
+</body>
+</html>

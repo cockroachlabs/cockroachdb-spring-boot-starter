@@ -1,0 +1,68 @@
+name: examples-it-pet-clinic
+
+# Runs the PetClinic example's integration tests against its real 9-node,
+# 3-region CockroachDB cluster (three nodes each in us-east1, us-west1 and
+# europe-west1). The tests skip themselves when that cluster isn't running, so
+# this is the only place they execute in CI; the main CI build compiles the
+# example against the starter in this checkout and runs its tests as skipped.
+#
+# Like the Ideas Board workflows, this runs the example as a standalone Gradle
+# build against the PUBLISHED starter from the anonymous Pages Maven feed.
+on:
+  pull_request:
+    paths:
+      - 'examples/pet-clinic/**'
+      - '.github/workflows/examples-it-pet-clinic.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'examples/pet-clinic/**'
+      - '.github/workflows/examples-it-pet-clinic.yml'
+  workflow_dispatch:
+
+jobs:
+  pet-clinic-it:
+    name: PetClinic integration tests (9-node, 3-region cluster)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # Temurin 17 matches the example's declared Java toolchain
+      # (examples/pet-clinic/build.gradle), so it both runs Gradle and satisfies
+      # the toolchain with no auto-provisioning.
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v4
+
+      # The runner has Docker, so cluster.sh uses docker compose with compose.yaml.
+      - name: Start 9-node, 3-region CockroachDB cluster
+        working-directory: examples/pet-clinic
+        run: ./cluster.sh up
+
+      # Builds the Tailwind stylesheet and runs the tests against the cluster.
+      # The example has no wrapper of its own; use the root gradlew.
+      - name: Build & test
+        working-directory: examples/pet-clinic
+        run: ../../gradlew build --no-daemon
+
+      - name: Cluster status and logs on failure
+        if: failure()
+        working-directory: examples/pet-clinic
+        run: |
+          ./cluster.sh status || true
+          docker compose -p petclinic logs --tail 50 || true
+
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pet-clinic-it-reports
+          path: examples/pet-clinic/build/reports/tests/
+          if-no-files-found: ignore
+
+      - name: Stop cluster
+        if: always()
+        working-directory: examples/pet-clinic
+        run: ./cluster.sh destroy
